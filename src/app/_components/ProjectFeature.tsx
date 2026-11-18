@@ -1,46 +1,85 @@
-// Editorial project row (D-018): only owner-approved display text and supplied links.
-// No stack, features, or screenshots until they are verified or supplied. Server Component.
-type ProjectLink = {
-  label: string;
-  href: string;
-};
+// Project card (Phase 06): links to the project's case study. Shows only verified links and a
+// genuine image, or a labeled placeholder; never a synthetic screenshot. Server Component.
+import Image from 'next/image';
+import Link from 'next/link';
+import type { Project } from '@/content/projects';
+
+// Preview image, or the neutral placeholder when no owner-supplied image exists.
+export function ProjectMedia({ project, sizes }: { project: Project; sizes: string }) {
+  if (project.image === undefined) {
+    return (
+      <div className="placeholder" role="img" aria-label="Project screenshot pending">
+        <span className="placeholder__label" aria-hidden="true">
+          Project screenshot pending
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      className="project-image"
+      src={project.image}
+      alt={project.imageAlt}
+      width={project.imageWidth}
+      height={project.imageHeight}
+      sizes={sizes}
+    />
+  );
+}
+
+// External links open in the same tab (D-020). A missing link renders nothing.
+export function ProjectLinks({ project }: { project: Project }) {
+  if (!project.liveUrl && !project.githubUrl) {
+    return null;
+  }
+
+  return (
+    <ul className="project__links">
+      {project.liveUrl ? (
+        <li>
+          <a className="text-link" href={project.liveUrl}>
+            Live demo
+          </a>
+        </li>
+      ) : null}
+      {project.githubUrl ? (
+        <li>
+          <a className="text-link" href={project.githubUrl}>
+            GitHub
+          </a>
+        </li>
+      ) : null}
+    </ul>
+  );
+}
 
 type ProjectFeatureProps = {
+  project: Project;
   index: string;
-  title: string;
-  status: string;
-  purpose?: string;
-  links: readonly ProjectLink[];
+  headingLevel: 'h2' | 'h3';
 };
 
-export function ProjectFeature({ index, title, status, purpose, links }: ProjectFeatureProps) {
-  const titleId = `project-${index}-title`;
+export function ProjectFeature({ project, index, headingLevel: Heading }: ProjectFeatureProps) {
+  const titleId = `project-${project.slug}-title`;
 
   return (
     <article className="project" aria-labelledby={titleId}>
       <div className="project__body">
         <p className="project__meta">
           <span>Project {index}</span>
-          <span>{status}</span>
         </p>
-        <h3 id={titleId} className="project__title">
-          {title}
-        </h3>
-        {purpose ? <p className="project__purpose">{purpose}</p> : null}
-        <ul className="project__links">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a className="text-link" href={link.href}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Heading id={titleId} className="project__title">
+          {/* Stretched link: the whole card opens the case study without nesting links. */}
+          <Link className="project__title-link" href={`/projects/${project.slug}`}>
+            {project.title}
+          </Link>
+        </Heading>
+        {project.summary ? <p className="project__purpose">{project.summary}</p> : null}
+        <ProjectLinks project={project} />
       </div>
-      <div className="placeholder" role="img" aria-label="Project screenshot pending">
-        <span className="placeholder__label" aria-hidden="true">
-          Project screenshot pending
-        </span>
+      <div className="project__media">
+        <ProjectMedia project={project} sizes="(min-width: 1024px) 58vw, 100vw" />
       </div>
     </article>
   );

@@ -253,10 +253,33 @@ a:focus-visible {
   line-height: var(--leading-lead);
 }
 
-/* ---------- Project feature (D-018) ---------- */
+/* ---------- Project card (D-018, Phase 06) ---------- */
+.projects__list {
+  display: grid;
+  gap: var(--space-20);
+}
+
 .project {
+  position: relative;
   display: grid;
   gap: var(--space-12);
+}
+
+/* Stretched link: the title link covers the card; the external links sit above it. */
+.project__title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--motion-fast) var(--ease-out);
+}
+
+.project__title-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.project__title-link:hover {
+  color: var(--color-accent-primary);
 }
 
 .project__meta {
@@ -284,6 +307,8 @@ a:focus-visible {
 }
 
 .project__links {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-6);
@@ -310,6 +335,59 @@ a:focus-visible {
   line-height: var(--leading-caption);
   letter-spacing: 0.04em;
   text-align: center;
+}
+
+/* Owner-supplied project images only (P6-A). */
+.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Projects index and case study (Phase 06) ---------- */
+.projects,
+.case-study {
+  padding-block: var(--space-20);
+}
+
+.case-study__title {
+  margin: var(--space-8) 0 var(--space-6);
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-h1);
+  letter-spacing: -0.02em;
+}
+
+.case-study .intro__text {
+  margin-bottom: var(--space-6);
+}
+
+.case-study__media {
+  margin-top: var(--space-12);
+}
+
+.case-study__section {
+  margin-top: var(--space-20);
+  padding-top: var(--space-12);
+  border-top: var(--border-hairline);
+}
+
+.case-study__text {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.case-study__gallery {
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* ---------- Footer ---------- */
@@ -378,8 +456,12 @@ a:focus-visible {
     grid-column: 1 / span 5;
   }
 
-  .project .placeholder {
+  .project__media {
     grid-column: 6 / span 7;
+  }
+
+  .case-study__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

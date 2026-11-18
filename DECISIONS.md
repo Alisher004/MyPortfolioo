@@ -161,7 +161,7 @@ Record important product, design, and technical decisions with context and statu
 - **Consequences:** The page has only Hero, Introduction and Selected work. The navigation links only to sections that exist.
 
 ## D-018 — CodeBilim preview: limited, owner-approved display content
-- **Status:** Accepted (owner decisions P5-A and P5-C, 2026-11-18).
+- **Status:** Accepted (owner decisions P5-A and P5-C, 2026-11-18). **Partly superseded by D-022 (Phase 06, 2026-11-18):** CodeBilim is unpublished, so the preview is no longer shown, and the unverified live and GitHub links were removed from the home page. The rest of this entry is kept as history.
 - **Context:** CodeBilim details in `CONTENT_FACTS.md` are supplied starting context, not independently verified.
 - **Decision:** The CodeBilim preview shows only:
   - the title `CodeBilim`;
@@ -208,3 +208,31 @@ Record important product, design, and technical decisions with context and statu
   - `sandbox-exec` is deprecated by Apple.
   - The sandbox was verified by specific tests only; it is not an absolute guarantee for every possible system operation.
   - The Phase 05 profiles and their results are recorded in `PROJECT_STATUS.md` ("Phase 05 — execution log").
+
+## D-022 — Phase 06: projects architecture without a published project
+- **Status:** Accepted (owner decisions P6-A, P6-REPLAN and the P6-H4 corrections, 2026-11-18).
+- **Context:**
+  - Phase 06 requires CodeBilim content "from verified evidence".
+  - The repository was not reachable without sign-in (P6-C, 2026-11-18), and the live site was not inspected.
+  - No owner screenshots were supplied.
+- **Decision:**
+  - **Publication:** CodeBilim stays in `src/content/projects.ts` with `published: false` and `featured: false`. It is not shown in the public interface, and `/projects/codebilim` is not generated. It can be published later by changing these flags once verified content exists.
+  - **Links:** `liveUrl` and `githubUrl` are shown only after they are verified. The unverified home-page links `Live site` and `Source on GitHub` are removed. External links open in the same tab (D-020 unchanged).
+  - **Images:**
+    - `image` is a local path. If it is set, `imageAlt`, `imageWidth` and `imageHeight` are required.
+    - Each `gallery` image requires `src`, `alt`, `width` and `height`.
+    - Without an owner-supplied image, the `Project screenshot pending` placeholder is shown. No synthetic or borrowed screenshot is used.
+  - **Navigation:** `/projects`, the header's `Work` link and the home page's Selected work section and CTA appear only when a published (and, for the home page, featured) project exists. With none published, `/projects` returns 404.
+  - **Architecture:**
+    - Server Components and `next/link`; no new dependency and no MDX.
+    - One card component (`ProjectFeature`) and one case-study route (`/projects/[slug]`, `generateStaticParams` with `dynamicParams = false`).
+    - The separate code, diagram, gallery and related-project components planned in P6-A were not built, to keep the scope minimal (P6-REPLAN §6).
+  - **404 page (P6-H4 corrections):**
+    - A custom `src/app/not-found.tsx` replaces Next's default white 404 page.
+    - Its owner-approved text is "Page not found", "The page you are looking for does not exist." and "Back to home".
+    - `/projects` sets its metadata title explicitly to "Page not found" while nothing is published, so the 404 shows "Page not found — ALISHER.DEV".
+  - **Acceptance:** the criterion "Accurate, structured case studies" is recorded as **NOT MET**, because no case study is public. Architecture readiness is assessed separately.
+- **Consequences:**
+  - The public site shows no project.
+  - Phase 06 builds and browser checks ran only in the scratch copy, each separately approved, with the D-014 and D-021 controls (`build.sb`, `serve.sb`, `env -i`). D-021 is not widened by this decision.
+  - The unpublished CodeBilim entry is included in the server-side bundle, not in browser-delivered files.

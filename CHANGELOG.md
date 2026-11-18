@@ -200,3 +200,29 @@ Meaningful project-control and product changes, in chronological order (oldest f
 - All three acceptance criteria remain PARTIAL. The deferred sections (D-017) and the untested areas (other browsers, real devices, screen readers, contrast, external URLs, browser check of the project build) are unchanged.
 - `.next/dev`, the production `.next` backup and the empty scratch folder `p5j/` are unchanged; no action was taken.
 - Only the documentation changed. No remote, push or deploy. Phase 06 has not started.
+
+## 2026-11-19 — Phase 06: projects architecture implemented and checked in the scratch copy (uncommitted)
+- The owner gave `APPROVE PHASE 06` on 2026-11-18. Each step was approved separately. Decisions are recorded as D-022; D-018 is partly superseded.
+- P6-C: an unauthenticated `git clone --depth 1` of the CodeBilim repository stopped at a sign-in prompt (exit 128). Nothing was downloaded. The live site was not inspected.
+- P6-G: 8 code files (4 modified, 4 new, including the later `not-found.tsx`), all uncommitted:
+  - new `src/content/projects.ts`, `/projects` and `/projects/[slug]`;
+  - CodeBilim is unpublished, so the home page shows hero, Introduction and footer only;
+  - the header shows the wordmark only;
+  - the unverified CodeBilim links were removed.
+- P6-H0: the code files were synchronised to the Phase 05 scratch copy and compared by SHA-256.
+  - The first attempt stopped because 4 Markdown documents also differed.
+  - The retry compared code and config only. The Markdown differences were left as a known difference.
+- P6-H1–H4, run in the scratch copy only, under `sandbox-exec`, with no external network:
+  - TypeScript and ESLint passed.
+  - The production build passed with final BUILD_ID `kidQ17zK7q5_Lp6SyTYjE`.
+  - The final Chromium check passed: 12 route/viewport combinations, 24 screenshots reviewed, 0 JavaScript or console errors, no horizontal overflow.
+- Corrections found by the browser checks, each separately approved:
+  - a custom 404 page (`not-found.tsx`) replaced Next's white default page;
+  - the `/projects` 404 title was fixed in two steps, first to `{}`, which was not enough, then to an explicit "Page not found".
+- Agent errors and side effects are recorded in `PROJECT_STATUS.md` ("Phase 06 — execution log"):
+  - three files were rewritten whole instead of edited;
+  - one `npx --version` ran outside the sandbox without the §6.3 flags (`~/.npm` was verified unchanged);
+  - one TypeScript run lost its output;
+  - `next start` route-cache writes were not anticipated.
+- The project's production `.next` (Phase 05 build) was not rebuilt.
+- `PROJECT_STATUS.md`, `DECISIONS.md`, `CONTENT_FACTS.md` and this file were updated (P6-K). No commit, push, deploy or remote. Remaining: P6-L audit, P6-M commit, the completion report.

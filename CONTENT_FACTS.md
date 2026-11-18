@@ -24,6 +24,15 @@ These are supplied content directions; confirm final copy during the content pha
 - Previous audit reportedly identified incomplete student learning flows and potential security/deployment risks.
 - Do not assume Google Sign-In, all student flows, test suites, or deployed functionality work until verified.
 
+## CodeBilim — reference checks (Phase 06)
+- **Repository URL (2026-11-18, P6-C):**
+  - An unauthenticated `git clone --depth 1` of `https://github.com/Alisher004/codebilim` stopped with a sign-in prompt (exit 128).
+  - The repository was **not reachable without sign-in** at that time. It cannot be told whether it is private, renamed, removed or at a different URL.
+  - No source code was inspected.
+- **Live URL:** not checked (**NOT VERIFIED**).
+- **Owner's role:** the owner states that they built CodeBilim alone. This is owner-stated and **NOT VERIFIED**.
+- **Result:** no CodeBilim fact above is verified. CodeBilim is unpublished in the portfolio (D-022).
+
 ## Verified by local workspace inspection
 - Initial project workspace was empty.
 - No project screenshots or other project-specific image assets were present.

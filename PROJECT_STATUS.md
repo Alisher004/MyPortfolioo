@@ -3,11 +3,16 @@
 - **Project:** ALISHER.DEV
 - **Workspace:** `/Users/macintosh/Desktop/ALISHER.DEV`
 - **Governing instructions:** `CLAUDE.md` (D-007)
-- **Current phase:** 05 — Core Design Implementation: **ACCEPTED WITH DOCUMENTED LIMITATIONS** (owner decision `PHASE 05 ACCEPTED`, 2026-11-18 21:49 Asia/Bishkek; approved with `APPROVE PHASE 05` on 2026-11-18 at 19:36).
+- **Current phase:** 06 — Projects and Case Study System: **IN PROGRESS** (approved with `APPROVE PHASE 06` on 2026-11-18).
+  - Done: P6-G (implementation, 8 files, uncommitted), the P6-H0 synchronisations, the P6-H1–H4 checks in the scratch copy (final runs PASS, 2026-11-18), and P6-K (this documentation update, 2026-11-19).
+  - Not done: P6-L (final audit, READ-ONLY), P6-M (commit, separately approved), the Phase 06 completion report and owner acceptance.
+  - CodeBilim is unpublished (`published: false`, `featured: false`); no project is shown publicly. The criterion "Accurate, structured case studies" is **NOT MET** by owner decision (P6-REPLAN).
+  - See "Phase 06 — execution log" below.
+- **Phase 05 (previous phase):** 05 — Core Design Implementation: **ACCEPTED WITH DOCUMENTED LIMITATIONS** (owner decision `PHASE 05 ACCEPTED`, 2026-11-18 21:49 Asia/Bishkek; approved with `APPROVE PHASE 05` on 2026-11-18 at 19:36). *(Until P6-K this line was labelled "**Current phase:**".)*
   - The status label follows the Phase 04 convention. It does **not** mean the acceptance criteria passed: all three remain **PARTIAL** as recorded.
   - The limitations and the deferred sections (D-017) are unchanged. See "Phase 05 acceptance" below.
   - Commits: `f2b3226a` (implementation and documentation), `e17e91de` (completion report). No remote, push or deploy.
-  - Phase 06 has not started; it requires `APPROVE PHASE 06`.
+  - Phase 06 has not started; it requires `APPROVE PHASE 06`. *(Superseded 2026-11-18: Phase 06 approved with `APPROVE PHASE 06`; sentence kept as history.)*
   - *History (before acceptance): "**Current phase:** 05 — Core Design Implementation: **IN PROGRESS**. Approved with `APPROVE PHASE 05` on 2026-11-18 at 19:36 (Asia/Bishkek). Done: P5-A through P5-F, and P5-G (documentation). Production build in the project (P5-E) PASS; post-build verification (P5-I) PASS. Both are recorded in "Phase 05 — execution log". Not done: the commit (separately approved) and the completion report."*
   - *History (P5-G, superseded 2026-11-18): "P5-G (documentation) is in progress" and "Not done: the production `.next` in the project has not been rebuilt; the commit (P5-H) has not been made; the completion report has not been delivered."*
   - See "Phase 05 — execution log" below.
@@ -20,8 +25,8 @@
 - **Earlier wording of the line above (S24, 2026-11-18, kept as history):** "COMPLETION REPORT DELIVERED, AWAITING OWNER ACCEPTANCE … Phase 04 is **not** declared complete."
 - **Earlier wording of the line above (G10, 2026-11-18, kept as history):** "IN PROGRESS … Not complete. Remaining: S20b-dev in the project (not run), G11 (commit), S24 (completion report)."
 - **Previous header (kept as history, superseded 2026-11-18):** "Current phase: 00 … ACCEPTED WITH DOCUMENTED DEVIATIONS … Phase 04 is next on the roadmap and requires a separate `APPROVE PHASE 04`" and "Next phase on the roadmap: 04 — Application Foundation: BLOCKED … Resumes only on `APPROVE PHASE 04`." Phase 00 remains ACCEPTED WITH DOCUMENTED DEVIATIONS (2026-11-15).
-- **Progress:** Phases 01–03 treated as completed work under Option A; Phase 00 accepted with documented deviations (2026-11-15); Phase 04 accepted with documented limitations (2026-11-18); Phase 05 accepted with documented limitations (2026-11-18); no overall percentage claimed.
-- **Last updated:** 2026-11-18 (Asia/Bishkek)
+- **Progress:** Phases 01–03 treated as completed work under Option A; Phase 00 accepted with documented deviations (2026-11-15); Phase 04 accepted with documented limitations (2026-11-18); Phase 05 accepted with documented limitations (2026-11-18); Phase 06 in progress (2026-11-18); no overall percentage claimed.
+- **Last updated:** 2026-11-19 (Asia/Bishkek)
 
 ## Discovery
 - Workspace was empty at initial inspection.
@@ -691,6 +696,114 @@ Evidence: `PHASE_05_COMPLETION_REPORT.md` ("Acceptance criteria").
 ### Next phase
 Phase 06 — Projects and Case Study System has **not started**. It starts only with the exact command `APPROVE PHASE 06`.
 
+*Update 2026-11-18:* Phase 06 was approved with `APPROVE PHASE 06`. See "Phase 06 — execution log".
+
+## Phase 06 — execution log (recorded 2026-11-19, P6-K)
+Phase 06 was approved with `APPROVE PHASE 06` on 2026-11-18. Every step below was approved separately. Nothing in Phase 06 is committed; no push, deploy or remote.
+
+### P6-A and P6-REPLAN — owner decisions
+Recorded as D-022 (`DECISIONS.md`). In short:
+- CodeBilim is `published: false` and `featured: false`. It is not shown in the public interface, and `/projects/codebilim` is not published.
+- `/projects`, the header's `Work` link and the home page's Selected work section appear only when a published project exists.
+- Unverified `liveUrl` and `githubUrl` are not shown. The unverified home-page links `Live site` and `Source on GitHub` were removed (this partly supersedes D-018).
+- No real screenshots were supplied; the `Project screenshot pending` placeholder stays.
+- Architecture: content in `src/content/projects.ts`, Server Components, `next/link`, no new dependency, no MDX. Scope was kept minimal (P6-REPLAN §6): the separate code, diagram, gallery and related-project components planned in P6-A were not built.
+- The criterion "Accurate, structured case studies" is **NOT MET**, because no case study is public. Architecture readiness is assessed separately.
+
+### P6-C — CodeBilim repository clone: STOP
+- One `git clone --depth 1` of `https://github.com/Alisher004/codebilim` into the scratch directory, with credential helpers and prompts disabled.
+- Result: `fatal: could not read Username for 'https://github.com': terminal prompts disabled` (exit 128). The repository was **not reachable without sign-in** on 2026-11-18. Whether it is private, renamed, removed or at a different URL cannot be told apart; no further network attempt was made.
+- Nothing was downloaded. An empty scratch folder `p6c/` remains.
+- A local-archive plan (P6-C2/P6-C3) was prepared but not executed. It was removed from this version of Phase 06 because nothing about CodeBilim is published (P6-REPLAN). The live-site inspection (P6-E) was not run.
+
+### P6-G — implementation (uncommitted)
+The final state has **8 files** (4 modified, 4 new). SHA-256 prefixes at P6-K:
+
+| File | Status | SHA-256 |
+|---|---|---|
+| `src/content/projects.ts` | new | `4b83f430011f43c7` |
+| `src/app/projects/page.tsx` | new | `95db10b893168a39` |
+| `src/app/projects/[slug]/page.tsx` | new | `68a9e03592c2a82a` |
+| `src/app/not-found.tsx` | new (P6-H4 correction) | `17490b60a0e0816a` |
+| `src/app/_components/ProjectFeature.tsx` | modified | `c9c58a224468b3c3` |
+| `src/app/_components/SiteHeader.tsx` | modified | `806a1f2a05e8c196` |
+| `src/app/page.tsx` | modified | `16daf13c321d85c8` |
+| `src/app/globals.css` | modified | `43db9eb0dab3e9b1` |
+
+- `projects.ts`: a typed `Project` model. A preview image requires `imageAlt`, `imageWidth` and `imageHeight`; gallery images require `src`, `alt`, `width` and `height`. It also has `liveUrl?`, `githubUrl?`, `featured`, `published`, `summary?` and `sections?`.
+- `/projects` returns 404 while nothing is published. `/projects/[slug]` uses `generateStaticParams` (published projects only) and `dynamicParams = false`.
+- `ProjectFeature` is the single project card: a stretched link to the case study, `next/image` or the placeholder, and only the links that exist. External links open in the same tab (D-020).
+- The home page shows hero, Introduction and footer only; the header shows the wordmark only.
+- These files have passed the checks below. They have **not** yet passed the P6-L final audit.
+
+### P6-H0 — synchronisation to the scratch copy
+- The checks run in the existing Phase 05 scratch copy (`p5e_build/repo`), not in the project. No GitHub clone of CodeBilim exists or was used.
+- First attempt: **STOP** before copying. The plan expected the copy to differ from the project in the 7 code files only, but 4 Markdown documents also differed (the copy predates the Phase 05 documentation commits). This was an agent planning error.
+- Retry (owner-approved, 7 files): PASS. The manifest check was limited to code and config files (17/17 MATCH). The 4 Markdown differences are a **known, intentional difference** and were left as they are:
+  - `CHANGELOG.md`, `DECISIONS.md` and `PROJECT_STATUS.md` differ;
+  - `PHASE_05_COMPLETION_REPORT.md` is missing in the copy.
+- Later single-file synchronisations, each compared by SHA-256 between the project and the copy: `not-found.tsx`, then `projects/page.tsx` twice (FIX and FIX-2). All PASS.
+- `node_modules` content is identical in the project and the copy (`035cc0bc909d77b2`). The project's sorted stat fingerprint stayed `17de41db006b2f95`.
+
+### P6-H1 to P6-H4 — checks in the scratch copy
+All checks ran in the scratch copy under `sandbox-exec` (`build.sb` or `serve.sb`, no external network) with `env -i`. npm/npx calls passed `--logs-dir`, `--logs-max=0`, `--update-notifier=false` and a scratch `--cache` (CLAUDE.md §6.3). Each command ran once per approval.
+
+| Step | First runs | Final run (after the 404 and title fixes) |
+|---|---|---|
+| H1 TypeScript (`tsc --noEmit --incremental false`) | PASS (H1); R2 output lost (agent error, see below); R3 PASS | **PASS**, exit 0, no output (FIX-2) |
+| H2 ESLint (`eslint .`) | PASS (H2, R2) | **PASS**, exit 0, 0 errors, 0 warnings (FIX-2). The 12-file count is derived from the config, not reported by ESLint |
+| H3 production build (`next build`, scratch copy only) | PASS (H3, R2, FIX) | **PASS**, exit 0, BUILD_ID `kidQ17zK7q5_Lp6SyTYjE` (FIX-2) |
+| H4 Chromium (`next start` on `127.0.0.1:47320`) | H4: white Next default 404 found; R2: `/projects` title wrong; FIX: title still wrong | **PASS** (FIX-2) |
+
+**H3-FIX-2 build evidence (file level, not a browser check):**
+- Routes: `/` and `/_not-found` and `/projects` static; `/projects/[slug]` SSG with 0 prerendered paths and `fallback: false`.
+- `/projects`: `.meta` status 404. In its `.html` and `.rsc`, "Page not found — ALISHER.DEV" appears as in `/_not-found`; "ALISHER.DEV — Frontend Developer" and "Projects — ALISHER.DEV" do not appear.
+- CodeBilim: absent from the browser-delivered HTML, RSC payloads and `static/`. It is present only in the server-side SSR bundle and its source map (the unpublished entry in `projects.ts`), which is not sent to browsers.
+- `.next` changed only through the build. Next's normal clean-up of the dist directory removed the earlier `server/route-cache/` files.
+
+**H4-FIX-2 browser evidence:**
+- 4 routes × 3 viewports (1440×900, 768×1024, 390×844) = 12 combinations.
+- `/` 200 with title "ALISHER.DEV — Frontend Developer". `/projects`, `/projects/codebilim` and `/not-a-real-route` 404 with title "Page not found — ALISHER.DEV", in all three viewports.
+- JavaScript errors 0, console errors 0, warnings 0. The 12 "Failed to load resource … 404" entries are the browser's report of the 404 responses and were classified separately.
+- No horizontal overflow, off-screen elements, clipped text or overlap. Background `#090909`; wordmark contrast 18.21:1.
+- No `nav`, Selected work, CTA, project card, CodeBilim, GitHub or Vercel link.
+- "Back to home" opened `/` from each 404 route.
+- All 24 screenshots (viewport and full page) were reviewed visually.
+- The server (PID 51943) was stopped with SIGTERM (exit 143); port 47320 was free and no Chromium process remained.
+- The project was unchanged (HEAD, staged, status, working tree, production `.next`, `.next/dev`, `node_modules`).
+
+**Corrections made during the checks (each separately approved):**
+1. H4 found Next's default white 404 page on `/projects`, with the wordmark almost invisible. Fix: new `src/app/not-found.tsx` using the existing styles. Owner-approved text: "Page not found", "The page you are looking for does not exist.", "Back to home".
+2. H4-R2 found the `/projects` title "Projects — ALISHER.DEV" on the 404 page. FIX replaced the static `metadata` with a conditional `generateMetadata` returning `{}`. H4-FIX showed the layout's default title instead.
+3. FIX-2 returns `{ title: 'Page not found' }` while nothing is published (and `{ title: 'Projects' }` otherwise). H3-FIX-2 and H4-FIX-2 confirmed "Page not found — ALISHER.DEV".
+
+### Agent errors and side effects in Phase 06 (CLAUDE.md: recorded, not hidden)
+- **P6-G:** three existing files (`ProjectFeature.tsx`, `SiteHeader.tsx`, `page.tsx`) were rewritten whole with the Write tool instead of targeted edits (CLAUDE.md §6.1). The changes stayed within the approved files.
+- **P6-H0:** the first synchronisation plan did not check the Markdown differences (STOP above).
+- **P6-H4:** the plan did not anticipate that `next start` writes `.next/server/route-cache/` (18 files). The owner then decided to keep them, but the next build removed them through Next's normal clean-up; this was not anticipated either. The server wrote route-cache files again in later browser runs, as expected.
+- **P6-H1-R2:**
+  - `npx --version` was run once outside the sandbox and without `--logs-dir` and `--update-notifier=false` (CLAUDE.md §6.3). `~/.npm/_logs` and `_update-notifier-last-checked` were checked afterwards and were unchanged.
+  - A script error lost the TypeScript stdout and exit code, so the run was BLOCKED.
+  - It also left three scratch residues: an empty `p5e_build/tmp/.p6h1r2-stderr-probe-unused`, an empty `p5e_build/tmp/npm-cache/`, and an updated `p5e_build/tmp/node-compile-cache/`.
+  - The residues were kept by owner decision. Later runs set `NODE_DISABLE_COMPILE_CACHE=1`, and the residues stayed unchanged.
+- **P6-H4-FIX-PLAN / P6-H3-FIX:**
+  - The plan used `/projects/[slug]` as evidence for the `{}` approach, but that route is unmatched (`dynamicParams = false`), unlike `/projects`.
+  - The H3-FIX file check looked only for the "Projects" title, not for the layout's default title.
+  - Both were corrected by FIX-2.
+- **P6-H3-R2:** a script printed `/projects` `initialStatus` as 200 because it filled a missing manifest field with 200. The report corrected it from the `.meta` file (404).
+
+### Scratch state (not durable; nothing deleted)
+- `p5e_build/repo`: Phase 06 code and the FIX-2 build (`kidQ17zK7q5_Lp6SyTYjE`) plus server route-cache files. The Phase 05 clone build used in P5-F no longer exists there (replaced by the Phase 06 builds).
+- Evidence folders: `p6h0/`, `p6h0/retry/`, `p6h0b/`, `p6h1/`, `p6h2/`, `p6h3/`, `p6h4/`, `p6h4r2/`, `p6h4fix/`, `p6h4fix2/` (screenshots, `result.json`, logs). The empty `p6c/` remains.
+- The Phase 05 items are unchanged: the production `.next` backup and the empty `p5j/`.
+- The project's production `.next` (`c17e3a4572fb2c9b`, Phase 05 build) and `.next/dev` were not rebuilt or changed in Phase 06. The project build does **not** contain the Phase 06 code.
+
+### Open Phase 06 items
+1. P6-L — final audit (READ-ONLY), separately approved.
+2. P6-M — commit of the 8 code files and these documents, separately approved.
+3. The Phase 06 completion report and owner acceptance.
+4. Untested: Safari/WebKit, Firefox, real devices, screen readers, contrast measurement beyond the computed wordmark and text ratios.
+
 ## Phase tracking
 | Phase | Name | Status | Notes |
 |---|---|---|---|
@@ -700,7 +813,7 @@ Phase 06 — Projects and Case Study System has **not started**. It starts only 
 | 03 | Design System | DONE | Tokens, component rules, responsive system, states, and motion handoff documented. |
 | 04 | Application Foundation | ACCEPTED WITH DOCUMENTED LIMITATIONS (2026-11-18) | Not every acceptance criterion passed: project `next dev` BLOCKED (clone-only PASS WITH LIMITATION); glyph criterion met only through a fallback (verified in Chromium on macOS only); `/tmp/.x` deviation. See "Phase 04 acceptance". Earlier status (S24, history): "COMPLETION REPORT DELIVERED — AWAITING OWNER ACCEPTANCE (2026-11-18)". Approved by `APPROVE PHASE 04` on 2026-11-15. Verified: install (G6), native binaries (S17), type check, lint, build (G9), `next start` (S20b-start). `next dev`: clone dry-run PASS WITH LIMITATION only; project run not done. G11 commit `e08db9a8`. S24 report delivered. Not declared complete. Browser font rendering UNVERIFIED. Earlier status (G10, 2026-11-18, history): "IN PROGRESS (since 2026-11-15) … Remaining: S20b-dev decision, G11 commit, S24." See "Phase 04 — execution log". Earlier note (history, superseded 2026-11-18): "BLOCKED … install not yet attempted in Phase 04; dependencies, font loading, dev server, type check, lint, and production build remain unverified. Partial `node_modules/` found (D-008); Git initialization added to scope (D-009)." |
 | 05 | Core Design Implementation | ACCEPTED WITH DOCUMENTED LIMITATIONS (2026-11-18) | Owner decision `PHASE 05 ACCEPTED` (21:49). Acceptance criteria 3/3 PARTIAL (not PASS); deferred sections (D-017) and the untested areas unchanged. Commits `f2b3226a`, `e17e91de`; no push or deploy. See "Phase 05 acceptance". Earlier status (history): "IN PROGRESS (since 2026-11-18) | Approved by `APPROVE PHASE 05` on 2026-11-18 at 19:36. Home page implemented in the project (uncommitted). Clone build and Chromium checks PASS. Production build in the project PASS (P5-E, BUILD_ID `VihWjTG9u-oz0jTVPqxj4`); post-build verification PASS (P5-I). Remaining: the commit and the completion report. See "Phase 05 — execution log". Earlier wording (P5-G, history): "P5-G (documentation) in progress … The project's production `.next` has **not** been rebuilt." Earlier status (history): "NOT STARTED"." |
-| 06 | Projects and Case Study System | NOT STARTED | CodeBilim needs evidence review. |
+| 06 | Projects and Case Study System | IN PROGRESS (since 2026-11-18) | Approved by `APPROVE PHASE 06`. P6-G implemented (8 files, uncommitted); P6-H1–H4 final runs PASS in the scratch copy (BUILD_ID `kidQ17zK7q5_Lp6SyTYjE`); P6-K documentation done. CodeBilim unpublished; "Accurate, structured case studies" NOT MET (owner decision). Remaining: P6-L audit, P6-M commit, completion report. See "Phase 06 — execution log". Earlier note (history): "NOT STARTED — CodeBilim needs evidence review." |
 | 07 | Engineering Showcase | NOT STARTED | — |
 | 08 | Motion and Micro-interactions | NOT STARTED | — |
 | 09 | Content Completion | NOT STARTED | Owner facts/links may be required. |
@@ -737,6 +850,11 @@ The content gaps (Experience, About, Contact, screenshots, verified CodeBilim fa
 **Update 2026-11-18 (after P5-E/P5-I):** the production `.next` blocker is resolved: the project build passed (BUILD_ID `VihWjTG9u-oz0jTVPqxj4`) and the post-build verification passed. `.next/dev` is still kept unchanged. The P5-C files and the Phase 05 documentation are still uncommitted.
 
 **Update 2026-11-18 (acceptance):** Phase 05 is ACCEPTED WITH DOCUMENTED LIMITATIONS (owner decision `PHASE 05 ACCEPTED`; criteria PARTIAL). No Phase 05 blocker is pending. The content gaps (D-017, D-018) remain.
+
+**Update 2026-11-19 (P6-K):** Phase 06 is in progress. Open items:
+- CodeBilim evidence: the repository was not reachable without sign-in (P6-C), and the live site was not inspected. CodeBilim stays unpublished (D-022).
+- The 8 Phase 06 code files and the P6-K documents are uncommitted; P6-L and P6-M are pending.
+- The project's production `.next` is the Phase 05 build; the Phase 06 code was built and checked only in the scratch copy.
 
 ## Phase 00 completion checklist
 - [x] Confirm workspace root and empty state
@@ -804,6 +922,8 @@ Phase 04 is not complete until the owner accepts it. Phase 05 has not started.
 **Update 2026-11-18 (after P5-E/P5-I):** the production `.next` was rebuilt and verified (PASS). The remaining Phase 05 steps are the commit (separately approved) and the completion report. Phase 06 has not started. The P5-G list below is kept as history.
 
 **Update 2026-11-18 (acceptance):** Phase 05 was accepted with documented limitations (owner decision `PHASE 05 ACCEPTED`). Next: Phase 06 — Projects and Case Study System, only with the exact command `APPROVE PHASE 06`. It has not started.
+
+**Update 2026-11-19 (P6-K):** Phase 06 was approved and is in progress. Remaining: P6-L (final audit, READ-ONLY), P6-M (commit, separately approved), the completion report and owner acceptance. Phase 07 has not started and requires `APPROVE PHASE 07`.
 
 **Update 2026-11-18 (P5-G):** Phase 05 was approved at 19:36 and is in progress. Remaining:
 - the decision on the project's production `.next` and `.next/dev`;
