@@ -3,16 +3,22 @@
 - **Project:** ALISHER.DEV
 - **Workspace:** `/Users/macintosh/Desktop/ALISHER.DEV`
 - **Governing instructions:** `CLAUDE.md` (D-007)
-- **Current phase:** 04 — Application Foundation: **ACCEPTED WITH DOCUMENTED LIMITATIONS** (owner decision, 2026-11-18). **Not every acceptance criterion passed**:
+- **Current phase:** 05 — Core Design Implementation: **IN PROGRESS**. Approved with `APPROVE PHASE 05` on 2026-11-18 at 19:36 (Asia/Bishkek).
+  - Done: P5-A through P5-F, and P5-G (documentation).
+  - Production build in the project (P5-E) PASS; post-build verification (P5-I) PASS. Both are recorded in "Phase 05 — execution log".
+  - Not done: the commit (separately approved) and the completion report.
+  - *History (P5-G, superseded 2026-11-18): "P5-G (documentation) is in progress" and "Not done: the production `.next` in the project has not been rebuilt; the commit (P5-H) has not been made; the completion report has not been delivered."*
+  - See "Phase 05 — execution log" below.
+- **Phase 04 (previous phase):** 04 — Application Foundation: **ACCEPTED WITH DOCUMENTED LIMITATIONS** (owner decision, 2026-11-18). **Not every acceptance criterion passed**:
   - `next dev` in the project is BLOCKED; only a clone result exists (PASS WITH LIMITATION);
   - the glyph criterion is met only through a fallback, verified in Chromium on macOS only;
   - the `/tmp/.x` write outside the project is a recorded deviation.
 
-  See "Phase 04 acceptance" below. Phase 05 has not started and requires `APPROVE PHASE 05`.
+  See "Phase 04 acceptance" below. Phase 05 has not started and requires `APPROVE PHASE 05`. *(Superseded 2026-11-18 19:36: Phase 05 approved; sentence kept as history.)*
 - **Earlier wording of the line above (S24, 2026-11-18, kept as history):** "COMPLETION REPORT DELIVERED, AWAITING OWNER ACCEPTANCE … Phase 04 is **not** declared complete."
 - **Earlier wording of the line above (G10, 2026-11-18, kept as history):** "IN PROGRESS … Not complete. Remaining: S20b-dev in the project (not run), G11 (commit), S24 (completion report)."
 - **Previous header (kept as history, superseded 2026-11-18):** "Current phase: 00 … ACCEPTED WITH DOCUMENTED DEVIATIONS … Phase 04 is next on the roadmap and requires a separate `APPROVE PHASE 04`" and "Next phase on the roadmap: 04 — Application Foundation: BLOCKED … Resumes only on `APPROVE PHASE 04`." Phase 00 remains ACCEPTED WITH DOCUMENTED DEVIATIONS (2026-11-15).
-- **Progress:** Phases 01–03 treated as completed work under Option A; Phase 00 accepted with documented deviations (2026-11-15); Phase 04 accepted with documented limitations (2026-11-18); no overall percentage claimed.
+- **Progress:** Phases 01–03 treated as completed work under Option A; Phase 00 accepted with documented deviations (2026-11-15); Phase 04 accepted with documented limitations (2026-11-18); Phase 05 in progress (since 2026-11-18); no overall percentage claimed.
 - **Last updated:** 2026-11-18 (Asia/Bishkek)
 
 ## Discovery
@@ -482,6 +488,178 @@ Phase 05 — Core Design Implementation: layout, navigation, hero, introduction,
 ### Next phase
 Phase 05 — Core Design Implementation has **not started**. It starts only with the exact command `APPROVE PHASE 05`.
 
+## Phase 05 — execution log (recorded 2026-11-18, P5-G)
+- **Approval:** `APPROVE PHASE 05` on 2026-11-18 at 19:36 (Asia/Bishkek).
+- **Workflow:** every step (P5-A…) was approved separately.
+- **Times:** Asia/Bishkek.
+- **Evidence:** the evidence files are in the agent scratch directory under `/private/tmp`. That directory is not durable: a reboot deletes it.
+
+### P5-A — owner decisions (19:39)
+The decisions are recorded as D-017–D-020 (see `DECISIONS.md`). In summary:
+- Experience, About and Contact are not added.
+- The CodeBilim preview is limited.
+- The Engineering preview is deferred to Phase 07.
+- The hero headline is fixed.
+- `lang="en"` is unchanged.
+- Decision numbering starts at D-017.
+
+### P5-B — implementation plan (19:41; revised 19:44): PLAN READY
+- Plan only, no files changed.
+- The owner's revision:
+  - removed the fixed phase for Experience, About and Contact;
+  - made Introduction an h2 followed by a paragraph;
+  - confirmed: header and footer in `layout.tsx`, `© 2026 Alisher`, URLs supplied and not verified, same-tab links.
+- The CodeBilim purpose text was left for the owner to approve. At P5-C the owner approved `An IT learning platform.` (D-018).
+
+### P5-C — implementation (19:48; link correction 19:53)
+Six files changed in the project. None is committed yet.
+
+| File | Change | SHA-256 (after the correction) |
+|---|---|---|
+| `src/app/page.tsx` | Replaced: Hero, Introduction, Selected work | `ffba33567c9cfe6b…` |
+| `src/app/layout.tsx` | Skip link, `SiteHeader`, `SiteFooter` added; metadata, fonts and `lang="en"` unchanged | `5adc0fe1890dd26c…` |
+| `src/app/globals.css` | `.foundation-*` rules removed; layout, link, focus, section, project, placeholder, footer and responsive rules added; tokens unchanged | `b245f68f938e27e2…` |
+| `src/app/_components/SiteHeader.tsx` | New | `957f492477a10c73…` |
+| `src/app/_components/SiteFooter.tsx` | New | `36636199a05d6b2e…` |
+| `src/app/_components/ProjectFeature.tsx` | New | `cf7a9d92b4f717fe…` |
+
+Minor deviations from the plan, each reported at P5-C:
+- one shared `.section-title` class instead of two identical classes;
+- `text-wrap: balance` instead of `max-width: 14ch` on the hero title;
+- the `.site-nav__list` class;
+- the skip link becomes visible on `:focus`.
+
+### P5-D — TypeScript and ESLint (19:52, revalidation 19:54): PASS
+1. **First run.** `tsc --noEmit` passed (exit 0). ESLint failed with 3 `@next/next/no-html-link-for-pages` errors, all for internal `<a>` links to `/`, `/#work` and `/#top` in `SiteHeader` and `SiteFooter`.
+2. **Correction (owner-approved).** The three links were changed to `next/link`, and the D-020 wording was clarified.
+3. **Revalidation.** `tsc --noEmit` exit 0; `eslint .` exit 0, with 0 errors and 0 warnings. Each command ran once.
+
+`tsconfig.tsbuildinfo` (ignored by Git) changed; no other file changed. The commands ran with `env -i` and the D-014 controls; HOME and the caches pointed to the read-only `/var/empty`.
+
+### P5-E — build in a clone (clone only): PASS
+**PRECHECK 1 (scratch only).** A `sandbox-exec` profile that blocks all writes and the network was tested. All denials worked: project, `.next`, `node_modules`, `next-env.d.ts`, home and npm cache writes; child-process and symlink escapes; DNS (by error code) and TCP (`EPERM`).
+
+**PRECHECK 2 (clone).**
+- Clone `p5e_build/repo` was made with `rsync --files-from` (27 files), without `node_modules`, `.next` or `.git`.
+- The precheck stopped on the incident below and resumed after it.
+- A build profile (`build.sb`, SHA-256 `1a27b42ccd120bbf…`) allows writes only to `<clone>/.next` and the scratch HOME and TMPDIR. 11 security tests passed.
+- IPC: `fork`, pipes and `worker_threads` work under the profile. The Unix-socket test was **inconclusive** because its path exceeded the 104-character `sun_path` limit. Loopback TCP is blocked by this profile.
+
+**PRECHECK 2A.** The clone's `next-env.d.ts` was set to the verified production content (`1862ac4b…`).
+
+**Readiness audit.**
+- Next writes the TypeScript build info to `.next/cache/.tsbuildinfo` and rewrites `next-env.d.ts` only if its content differs [V, source].
+- Turbopack rejects symlink targets that leave its filesystem root [V, binary strings]. The clone's `node_modules` symlink to the project therefore had to be replaced.
+
+**PRECHECK 3.** The symlink was replaced by an APFS copy-on-write clone made with `cp -cR`. It matches the project's `node_modules`: fingerprint `9b92a4a9 035cc0bc`, and the same 23,422 entries.
+
+**Build (20:27).** One `next build` in the clone, under `sandbox-exec -f build.sb`, `env -i` and the D-014 controls. No retry.
+- Exit 0. Next.js 16.4.6 (Turbopack); TypeScript passed inside the build.
+- Routes `/` and `/_not-found`, both static prerendered.
+- BUILD_ID `MI9vrDuMJtA5G4ucdIum4`, 179 files.
+- 0 sandbox violations by the build.
+- The clone's source, `tsconfig.json`, `next-env.d.ts` and `node_modules` were unchanged.
+- The project was unchanged. **The clone build did not update the project's production `.next`.**
+
+### P5-F — browser verification (clone, 20:32): PASS
+**Server.**
+- `next start -H 127.0.0.1 -p 47320` ran in the clone under a separate profile (`serve.sb`, SHA-256 `b4d214299af6a66e…`). The profile allows bind and inbound connections only on `localhost:47320`, plus the `build.sb` write rules. All profile tests passed: 16 inside the sandbox, plus an outside loopback client.
+- PID 17761 answered HTTP 200. It was stopped with one SIGTERM (exit 143); the port was then free.
+
+**Chromium.** HeadlessChrome 153, with the external network blocked. Viewports 1440×900, 1024×768, 768×1024 and 390×844 all passed:
+- no horizontal scroll, clipped text or overlap;
+- the header, the Work link and the CTA are visible;
+- the project is side-by-side at 1024 px and wider, and stacked below that.
+
+**Desktop functional checks.**
+- All 21 approved texts are present; the heading order is correct.
+- `Work`, the hero CTA and `Back to top` reach `#work` and `#top`.
+- Both CodeBilim URLs are exact, with no `target`.
+- The placeholder has `role="img"` and the label "Project screenshot pending".
+- Tab order and the 2px lime focus ring are correct; links are 44px tall; reduced motion gives 0s transitions.
+
+**Diagnostics.**
+- 0 console errors, failed requests or 4xx/5xx responses.
+- All 104 requests went to `127.0.0.1:47320`.
+- The latin subsets of the three font families loaded.
+
+**NOT TESTED:** Safari/WebKit, Firefox, real mobile devices or touch, screen readers, reachability of the external URLs, pixel-level contrast.
+
+The project's fingerprints were unchanged. In the clone, `next start` added 6 route-cache files to `.next`; the original 179 files were unchanged.
+
+### Incident — `next dev` run in the project (2026-11-18, about 20:04)
+- **What ran:** `next dev` (PID 9057, CLI) and `next-server` v16.4.6 (PID 9058) ran in the project. They started at 20:04:37 and had exited by about 20:05:25.
+- **Who started it:** the owner later clarified that they started it **manually** to preview the project. It was not started by Claude or by any other external process.
+- **Effect:**
+  - `.next/dev` was created: 149 files, 20,616,346 bytes, manifest hash `684bf74388bbd15d`. It was **kept, not deleted**.
+  - `next-env.d.ts` changed from `1862ac4b…` to `0f706298…` (dev imports).
+  - The production `.next` was unchanged: 179 files, `d48d5f1f…`, no `_events_*` files.
+- **Recovery:** with separate owner approval, the project's `next-env.d.ts` was restored to the verified production content. Its SHA-256 is `1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b` (288 bytes), which differs from the dev version only in the two import lines.
+- **Network:** this run was not guarded. The system log shows two hostname TCP path checks by PID 9058; whether a connection was made is unknown.
+
+### Measurement and method notes
+- **Fingerprints.** A `stat` fingerprint built from `find … -exec stat … {} +` without sorting is **not stable**: two consecutive runs gave different values. Earlier unsorted `node_modules` stat comparisons in this phase (`ca668e78…`, `b7ce5b9e…`, `faa6b0ce…`) are therefore not reliable; `find -newermt` checks showed 0 changed files. Future comparisons use the sorted fingerprint (`17de41db006b2f95` at the time of writing).
+- **Route cache.** In the clone, `next start` added route-cache files to `.next` (179 → 185 files); the original 179 files did not change.
+- **`sandbox-exec`.** It is deprecated by Apple. The P5-E and P5-F profiles were verified with the specific tests listed above; they are not an absolute guarantee for every possible system operation.
+- **Unix sockets.** The Unix-socket test was inconclusive because of the path-length limit.
+- **Agent errors in this phase (recorded):**
+  - `chmod u+x` was used on two scratch test scripts in P5-E PRECHECK 1, against the owner's instruction; it did not touch the project or the system.
+  - In the first P5-D run, ESLint ran twice (two output formats).
+  - The `no-html-link-for-pages` risk was flagged at P5-C but not prevented before P5-D.
+
+### Production `.next` — not updated (open)
+- The project's production `.next` still holds the G9 build (BUILD_ID `Q7BRhoVMZ26It-Q5Jr_cG`), which shows the old "Application foundation" page.
+- Rebuilding it in the project, and deciding what to do with `.next/dev`, each need a **separate decision and approval** (`CLAUDE.md` §6.1). P5-G does not authorize them.
+- *Superseded 2026-11-18:* the production `.next` was rebuilt in P5-E under separate owner approval (see below), and `.next/dev` was kept unchanged. The two lines above are kept as history.
+
+### P5-E — production build in the project: PASS (2026-11-18, 21:05)
+- **Approval and command:** separately authorized, one attempt.
+  - The command ran once, with no retry, from the project root.
+  - The sandbox profile was `prod_build.sb` (SHA-256 `b2cf90819ea879dea0363935cea8ff0a14d9592b3a96c5992d49371d5cc1becf`). It allows writes only to the project's `.next/` (not `.next/dev/`) and to the scratch HOME and TMPDIR, and it blocks the network.
+  - The environment was `env -i` plus the D-014 controls.
+  - A rollback backup of the old production `.next` existed but was not used.
+- **Result:**
+  - exit 0, Next.js 16.4.6 (Turbopack);
+  - compiled in 455 ms; TypeScript in 962 ms; static pages 3/3;
+  - routes `/` and `/_not-found`, both static.
+- **Output:**
+  - BUILD_ID changed from `Q7BRhoVMZ26It-Q5Jr_cG` to **`VihWjTG9u-oz0jTVPqxj4`**.
+  - The production `.next`, excluding `.next/dev`, now has **175 files** (28,387,289 bytes), content fingerprint **`c17e3a4572fb2c9b`**.
+  - As expected, the old build artefacts were replaced, including the 6 S20b-start route-cache files.
+- **Unchanged:**
+  - `.next/dev`: 149 files, content `684bf74388bbd15d`, stat `16b0297728caff37`;
+  - `next-env.d.ts` (`1862ac4b…`), `tsconfig.json`, the root `tsconfig.tsbuildinfo`, the source and worktree, `node_modules`, and the Git status;
+  - the backup (manifest `94b6196ad91491ef`, 179 files), which was not used.
+- **Sandbox and log:** 0 sandbox denials for the build processes; 0 `warn`, `error` or `deprecat` lines in the build log.
+- **Not done:** no commit, push or deploy.
+
+### P5-I — post-build verification (READ-ONLY): PASS
+- **Identity:**
+  - BUILD_ID and the production fingerprint match P5-E: `VihWjTG9u-oz0jTVPqxj4`, 175 files, `c17e3a4572fb2c9b`.
+  - `.next/lock` is absent.
+  - `.next/dev` is unchanged (`684bf74388bbd15d` / `16b0297728caff37`).
+- **Prerendered `/`:** `.next/server/app/index.html`, 13,164 bytes, SHA-256 prefix `22589bcab2ca21af`.
+  - The H1, the Introduction heading and text, the Selected work heading, the CodeBilim heading and purpose (`An IT learning platform.`), `Case study in preparation` and the `Project screenshot pending` placeholder are present.
+  - `lang="en"` is present and there is one h1.
+  - The old "Application foundation" text is absent.
+- **`required-server-files.json`:**
+  - parsed as JSON; top-level keys: `version`, `config`, `appDir`, `relativeAppDir`, `files`, `ignore`;
+  - `appDir` = `/Users/macintosh/Desktop/ALISHER.DEV` (the project path, not the clone);
+  - `relativeAppDir` = `""`;
+  - `dir` is not a top-level field in the Next.js 16.4.6 format, and it was absent in the old build too.
+  - The P5-E report could not find `appDir`. The cause was the agent's `grep` regex: it did not allow the space after `:` in the pretty-printed JSON. The build was not at fault.
+- **Integrity:**
+  - HEAD `d124644…`, Git status hash `1e7e42e9`, worktree `cbd0e7eaffedf762`, `next-env.d.ts`, `tsconfig.json` and `node_modules` all match the baseline.
+  - The backup is unchanged (`94b6196ad91491ef`, 179 files).
+  - No file changed during the audit.
+
+### Open Phase 05 items (updated 2026-11-18, after P5-I)
+1. The commit of the six P5-C files and of the Phase 05 documentation, with separate approval. The earlier list called this step "P5-H"; the labels P5-H to P5-J were later used for the production-build preparation, the post-build verification and this documentation step.
+2. The Phase 05 completion report and the owner's acceptance.
+3. The rollback backup of the old production `.next` is in the scratch directory, which is not durable. Whether to keep it is the owner's decision. `.next/dev` remains in the project.
+
+*Earlier open-items list (P5-G, kept as history):* 1. the decision on the production `.next` and `.next/dev`; 2. the commit (P5-H); 3. the completion report.
+
 ## Phase tracking
 | Phase | Name | Status | Notes |
 |---|---|---|---|
@@ -490,7 +668,7 @@ Phase 05 — Core Design Implementation has **not started**. It starts only with
 | 02 | Visual Research and Design Direction | DONE | Direction documented from owner specification; no separate reference screenshots were available. |
 | 03 | Design System | DONE | Tokens, component rules, responsive system, states, and motion handoff documented. |
 | 04 | Application Foundation | ACCEPTED WITH DOCUMENTED LIMITATIONS (2026-11-18) | Not every acceptance criterion passed: project `next dev` BLOCKED (clone-only PASS WITH LIMITATION); glyph criterion met only through a fallback (verified in Chromium on macOS only); `/tmp/.x` deviation. See "Phase 04 acceptance". Earlier status (S24, history): "COMPLETION REPORT DELIVERED — AWAITING OWNER ACCEPTANCE (2026-11-18)". Approved by `APPROVE PHASE 04` on 2026-11-15. Verified: install (G6), native binaries (S17), type check, lint, build (G9), `next start` (S20b-start). `next dev`: clone dry-run PASS WITH LIMITATION only; project run not done. G11 commit `e08db9a8`. S24 report delivered. Not declared complete. Browser font rendering UNVERIFIED. Earlier status (G10, 2026-11-18, history): "IN PROGRESS (since 2026-11-15) … Remaining: S20b-dev decision, G11 commit, S24." See "Phase 04 — execution log". Earlier note (history, superseded 2026-11-18): "BLOCKED … install not yet attempted in Phase 04; dependencies, font loading, dev server, type check, lint, and production build remain unverified. Partial `node_modules/` found (D-008); Git initialization added to scope (D-009)." |
-| 05 | Core Design Implementation | NOT STARTED | — |
+| 05 | Core Design Implementation | IN PROGRESS (since 2026-11-18) | Approved by `APPROVE PHASE 05` on 2026-11-18 at 19:36. Home page implemented in the project (uncommitted). Clone build and Chromium checks PASS. Production build in the project PASS (P5-E, BUILD_ID `VihWjTG9u-oz0jTVPqxj4`); post-build verification PASS (P5-I). Remaining: the commit and the completion report. See "Phase 05 — execution log". Earlier wording (P5-G, history): "P5-G (documentation) in progress … The project's production `.next` has **not** been rebuilt." Earlier status (history): "NOT STARTED". |
 | 06 | Projects and Case Study System | NOT STARTED | CodeBilim needs evidence review. |
 | 07 | Engineering Showcase | NOT STARTED | — |
 | 08 | Motion and Micro-interactions | NOT STARTED | — |
@@ -517,6 +695,15 @@ The content dependencies above are unchanged.
 **Update 2026-11-18 (S24):** G11 is done (commit `e08db9a8`), and the S24 completion report has been delivered. The open items are now the owner's Phase 04 acceptance decision, including the clone-only `next dev` result, and the items listed under "Phase 04 completion report (S24) → Remaining issues".
 
 **Update 2026-11-18 (acceptance):** Phase 04 was accepted with documented limitations. No Phase 04 blocker remains open as a pending decision. The carried-forward limitations are listed in "Phase 04 acceptance".
+
+**Update 2026-11-18 (P5-G):** Phase 05 open items:
+- the project's production `.next` is not rebuilt (separate decision and approval needed);
+- `.next/dev` from the owner's manual `next dev` run is kept;
+- the P5-C files and the P5-G documentation are uncommitted.
+
+The content gaps (Experience, About, Contact, screenshots, verified CodeBilim facts) remain, per D-017 and D-018.
+
+**Update 2026-11-18 (after P5-E/P5-I):** the production `.next` blocker is resolved: the project build passed (BUILD_ID `VihWjTG9u-oz0jTVPqxj4`) and the post-build verification passed. `.next/dev` is still kept unchanged. The P5-C files and the Phase 05 documentation are still uncommitted.
 
 ## Phase 00 completion checklist
 - [x] Confirm workspace root and empty state
@@ -580,3 +767,12 @@ Phase 04 is not complete until the owner accepts it. Phase 05 has not started.
 **Update 2026-11-18 (S24):** steps 2 (G11, commit `e08db9a8`) and 3 (S24 report) are done. Step 1, the S20b-dev decision, is part of the owner's Phase 04 acceptance. Phase 05 requires Phase 04 acceptance and then `APPROVE PHASE 05`.
 
 **Update 2026-11-18 (acceptance):** Phase 04 was accepted with documented limitations, and S20b-dev was settled by option (a). Next: Phase 05 — Core Design Implementation, only with the exact command `APPROVE PHASE 05`. It has not started.
+
+**Update 2026-11-18 (after P5-E/P5-I):** the production `.next` was rebuilt and verified (PASS). The remaining Phase 05 steps are the commit (separately approved) and the completion report. Phase 06 has not started. The P5-G list below is kept as history.
+
+**Update 2026-11-18 (P5-G):** Phase 05 was approved at 19:36 and is in progress. Remaining:
+- the decision on the project's production `.next` and `.next/dev`;
+- P5-H, the commit (separately approved);
+- the Phase 05 completion report.
+
+Phase 06 has not started.

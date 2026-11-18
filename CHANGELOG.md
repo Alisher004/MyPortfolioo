@@ -153,3 +153,44 @@ Meaningful project-control and product changes, in chronological order (oldest f
 - Font check (Chromium, macOS only): a local headless Chromium run on the production CSS and fonts. Display Ң ң came from Inter and mono Ң ң from Menlo. All other checked letters came from their own fonts. No external network was used and the project was unchanged. Safari/WebKit, Firefox and other platforms remain UNVERIFIED.
 - The `/tmp/.x` incident now records the exact command, the timeline and the prevention rule in `PROJECT_STATUS.md`. It remains a deviation.
 - Only `PROJECT_STATUS.md` and this file changed. `DECISIONS.md` was not changed. Not committed; no push, deploy or remote. Phase 05 has not started.
+
+## 2026-11-18 — Phase 05: home page, checks, clone build and browser verification
+- The owner gave `APPROVE PHASE 05` (19:36 Asia/Bishkek). Each step P5-A…P5-G was approved separately.
+- P5-A decisions are recorded as D-017–D-020; the build-safety decision is D-021 (`DECISIONS.md`):
+  - Experience, About, Contact and the Engineering preview are not added;
+  - the CodeBilim preview is limited, with `An IT learning platform.` as owner-approved display copy and the links supplied but not verified;
+  - the hero and introduction copy come verbatim from owner-supplied text.
+- P5-C: the home page was implemented in `src/app/page.tsx`, `layout.tsx`, `globals.css` and three new components in `src/app/_components/` (uncommitted).
+- P5-D:
+  - TypeScript passed.
+  - ESLint first failed with 3 `no-html-link-for-pages` errors. They were fixed by switching the internal links to `next/link`; the rerun passed with 0 errors and 0 warnings.
+- P5-E:
+  - `sandbox-exec` profiles were tested in the scratch directory.
+  - A clone with an APFS copy-on-write `node_modules` was built once with `next build` under the sandbox: exit 0, Turbopack, `/` and `/_not-found` static, 0 sandbox violations.
+  - The project's production `.next` was **not** rebuilt.
+- P5-F: the clone was served on `127.0.0.1:47320` under a loopback-only profile and checked in headless Chromium at 4 viewports. Everything passed: 0 console errors, 0 failed requests, keyboard and focus behaviour correct. Safari, Firefox, real devices, screen readers and the external URLs were not tested.
+- Incident (about 20:04):
+  - The owner manually ran `next dev` in the project to preview it.
+  - It created `.next/dev` (kept) and switched `next-env.d.ts` to dev imports.
+  - With separate approval, `next-env.d.ts` was restored to the verified production content (`1862ac4b…`).
+  - The production `.next` was unchanged.
+- Method notes: unsorted `stat` fingerprints were unstable and are replaced by sorted ones. `sandbox-exec` is deprecated. The Unix-socket test was inconclusive.
+- P5-G: `PROJECT_STATUS.md`, this file and `DECISIONS.md` were updated. Nothing committed; no push, deploy or remote. Phase 05 is still in progress.
+
+## 2026-11-18 — Phase 05: production build in the project and post-build verification
+- **P5-E production build: PASS.**
+  - One attempt, no retry, separately approved. Run under `sandbox-exec` (`prod_build.sb`): writes only to `.next/` excluding `.next/dev/`, plus scratch HOME and TMPDIR; no network.
+  - Next.js 16.4.6 (Turbopack), exit 0. Compiled in 455 ms; TypeScript 962 ms; static pages 3/3; routes `/` and `/_not-found`.
+  - New BUILD_ID `VihWjTG9u-oz0jTVPqxj4`. Production `.next` now has 175 files (28,387,289 bytes), content fingerprint `c17e3a4572fb2c9b`.
+  - `.next/dev` unchanged (149 files, `684bf74388bbd15d` / `16b0297728caff37`). Source, `next-env.d.ts`, `tsconfig.json`, `node_modules` and the Git status unchanged.
+  - The rollback backup was not used and is unchanged. 0 sandbox denials for the build processes.
+- **P5-I post-build verification (READ-ONLY): PASS.**
+  - The BUILD_ID and fingerprint match P5-E; `.next/lock` is absent.
+  - Prerendered `/` (`.next/server/app/index.html`, 13,164 bytes, SHA-256 prefix `22589bcab2ca21af`): the P5-C content and `lang="en"` are present, and the old "Application foundation" text is gone.
+  - `required-server-files.json` parsed as JSON:
+    - `appDir` is the project path and `relativeAppDir` is `""`;
+    - `dir` is not a top-level field in this format;
+    - the earlier "not found" result came from an agent `grep` regex that ignored the space after `:`.
+  - No file changed during the audit.
+- This entry updates `PROJECT_STATUS.md` and this file only. `DECISIONS.md` is unchanged: no new decision was needed, because D-021 already requires the separate approval that this build received.
+- No commit, push or deploy. Phase 05 remaining steps: the commit and the completion report.

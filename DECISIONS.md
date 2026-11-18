@@ -150,3 +150,61 @@ Record important product, design, and technical decisions with context and statu
   - The commits so far are `38f5838` (baseline, G4) and `d254129` (lockfile, fonts and Node engine, G7). Both are authored with the owner-approved repository identity.
   - No remote exists and nothing has been pushed.
   - The identity is stored in commit metadata; consider this before any repository is published.
+
+## D-017 — Phase 05 scope: only sections with owner-supplied content
+- **Status:** Accepted (owner decision P5-A, 2026-11-18). Phase 05 decisions are numbered from D-017. The proposed clone-equivalence decision mentioned in `PROJECT_STATUS.md` as "proposed D-016" is unchanged and not decided.
+- **Context:** `CONTENT_FACTS.md` and `CONTENT_GAPS.md` record no owner facts for experience, biography or contact, and no evidence-backed engineering content. `VISUAL_DIRECTION.md` says to omit content rather than show empty rows.
+- **Decision:**
+  - Experience, About and Contact are not added to the page or to the navigation in Phase 05. There are no empty sections and no "coming soon" labels.
+  - These sections are considered in phases after Phase 05, when their facts are available. The exact phase is approved separately.
+  - The Engineering preview is not part of Phase 05. It is considered in Phase 07.
+- **Consequences:** The page has only Hero, Introduction and Selected work. The navigation links only to sections that exist.
+
+## D-018 — CodeBilim preview: limited, owner-approved display content
+- **Status:** Accepted (owner decisions P5-A and P5-C, 2026-11-18).
+- **Context:** CodeBilim details in `CONTENT_FACTS.md` are supplied starting context, not independently verified.
+- **Decision:** The CodeBilim preview shows only:
+  - the title `CodeBilim`;
+  - the purpose `An IT learning platform.` This was approved by the owner as portfolio display copy at P5-C. It is **not** a verified project fact. The supplied wording "independently built by owner" is not used.
+  - the live link `https://codebilim-phi.vercel.app` and the GitHub link `https://github.com/Alisher004/codebilim`. Both were supplied by the owner and have **not been verified**. They open in the same tab.
+  - the status `Case study in preparation`;
+  - the screenshot placeholder `Project screenshot pending`.
+- **Consequences:** The stack, features and architecture are not shown until they are verified (Phase 06). No synthetic screenshot is used.
+
+## D-019 — Hero and Introduction copy
+- **Status:** Accepted (owner decisions P5-A and P5-B, 2026-11-18).
+- **Decision:**
+  - The hero headline is exactly: "Building digital experiences. Engineering thoughtful solutions."
+  - The Introduction has the label `01 — Introduction`, the heading (h2) `Introduction`, and a paragraph with the owner-supplied supporting statement, verbatim: "Frontend developer focused on building meaningful digital products through thoughtful engineering, clean architecture, and purposeful design."
+  - The footer shows `© 2026 Alisher`.
+  - `lang="en"` is unchanged.
+- **Consequences:** No new marketing copy was invented. The heading order is h1 → h2 → h2 → h3.
+
+## D-020 — Phase 05 UI architecture
+- **Status:** Accepted (owner decision P5-B, 2026-11-18; link wording clarified by the owner at the P5-C correction, 2026-11-18).
+- **Decision:**
+  - Use Server Components. **No new Client Component and no user-written client-side JavaScript are added.**
+  - Internal links use `next/link`, as required by Next's ESLint rule `no-html-link-for-pages`. `next/link` uses Next's client router, which is part of Next's own runtime, not a new dependency.
+  - Styles live in `src/app/globals.css`, using the existing tokens.
+  - Components live in `src/app/_components/`: `SiteHeader`, `SiteFooter` and `ProjectFeature`. The header and footer are rendered in `layout.tsx`.
+  - The navigation has one link (`Work` → `/#work`), which fits on mobile, so there is no disclosure menu. This is revisited when sections are added.
+  - External links open in the same tab.
+- **Consequences:** No new dependencies were added.
+
+## D-021 — Phase 05 build safety: environment controls and `sandbox-exec`
+- **Status:** Accepted with a limited scope (owner clarification, 2026-11-18). It records only what the owner separately authorized in Phase 05:
+  - the `sandbox-exec` PRECHECK tests, each separately authorized;
+  - one `next build` in the P5-E clone, separately authorized, which passed.
+- **Scope limits:**
+  - D-021 does **not** authorize a production build in the project.
+  - Every future build, every change to the project's production `.next`, and every other sandbox operation needs its own separate approval.
+  - D-021 is **not** a general or open-ended build policy.
+- **Context:** The Phase 04 network guard and runners were lost on 2026-11-18. With an AI-agent environment, `next build` attempts an npm advisories fetch.
+- **Decision:**
+  - Run Next.js build and serve commands with the D-014 command-scoped environment controls, from a cleared environment (`env -i`), so no agent markers are passed.
+  - Also run them under a macOS `sandbox-exec` profile that blocks the network and allows writes only to explicitly named paths.
+  - A profile is used only after scratch tests show that its denials work.
+- **Consequences:**
+  - `sandbox-exec` is deprecated by Apple.
+  - The sandbox was verified by specific tests only; it is not an absolute guarantee for every possible system operation.
+  - The Phase 05 profiles and their results are recorded in `PROJECT_STATUS.md` ("Phase 05 — execution log").
