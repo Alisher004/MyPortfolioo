@@ -133,3 +133,23 @@ Meaningful project-control and product changes, in chronological order (oldest f
 - A macOS reboot (around 16:43 Asia/Bishkek) cleared `/private/tmp`, deleting the whole agent scratch directory. That included the runners, the guard, the unit-suite evidence, the clones and all dry-run evidence (the r3.1 dry-run alone had 229 files). The evidence was not restored. Phase 04 results recorded in this documentation come from the session transcript, and the original files can no longer be re-checked.
 - G10: `PROJECT_STATUS.md` gained a Phase 04 execution log, a checklist and the status of build artefacts. `DECISIONS.md` gained D-011–D-015, a dated D-008 correction and status updates to D-006, D-008 and D-009. Historical entries were kept unchanged.
 - Only these three documentation files changed. No code, configuration, package, Git, build or deployment changes.
+
+## 2026-11-18 — Phase 04: G11 commit and S24 completion report
+- G11: commit `e08db9a8dcc14cff9c4142906b437899f0a57062` (19:21 Asia/Bishkek). It contains exactly 6 files: `src/app/fonts.ts`, `src/app/layout.tsx`, `src/app/globals.css`, `PROJECT_STATUS.md`, `CHANGELOG.md`, `DECISIONS.md` (+568/−9). It has no `Co-Authored-By` line and uses the repository-local identity. `git fsck` is clean. No remote, no push.
+- S24: the Phase 04 completion report was added to `PROJECT_STATUS.md`. Each acceptance criterion is recorded as it stands:
+  - type check, lint, build, `next start`, `npm ls`, documentation: PASS;
+  - `next dev`: PASS WITH LIMITATION (clone only; not run in the project);
+  - glyph check: not met as written, mitigated by the D-012 fallback;
+  - no unapproved writes outside the project: PASS WITH DEVIATION (`/tmp/.x`).
+- Phase 04 is **not** declared complete. It awaits owner acceptance. Phase 05 has not started.
+- This S24 documentation update is not committed (separate approval needed). No code, configuration, package, Git, build or deployment changes.
+
+## 2026-11-18 — Phase 04 accepted with documented limitations
+- The owner accepted Phase 04 as **ACCEPTED WITH DOCUMENTED LIMITATIONS**. Not every acceptance criterion passed.
+- S20b-dev, option (a):
+  - the clone result is accepted as a limitation (PASS WITH LIMITATION, clone only);
+  - `next dev` in the project stays **BLOCKED**, because the runner and guard were lost with the scratch directory;
+  - the runner is not reconstructed, and `next dev` was not run in the project.
+- Font check (Chromium, macOS only): a local headless Chromium run on the production CSS and fonts. Display Ң ң came from Inter and mono Ң ң from Menlo. All other checked letters came from their own fonts. No external network was used and the project was unchanged. Safari/WebKit, Firefox and other platforms remain UNVERIFIED.
+- The `/tmp/.x` incident now records the exact command, the timeline and the prevention rule in `PROJECT_STATUS.md`. It remains a deviation.
+- Only `PROJECT_STATUS.md` and this file changed. `DECISIONS.md` was not changed. Not committed; no push, deploy or remote. Phase 05 has not started.

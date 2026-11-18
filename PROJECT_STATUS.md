@@ -3,9 +3,16 @@
 - **Project:** ALISHER.DEV
 - **Workspace:** `/Users/macintosh/Desktop/ALISHER.DEV`
 - **Governing instructions:** `CLAUDE.md` (D-007)
-- **Current phase:** 04 — Application Foundation: **IN PROGRESS** (approved with `APPROVE PHASE 04` on 2026-11-15, 16:02 Asia/Bishkek). **Not complete.** Remaining: S20b-dev in the project (not run), G11 (commit), S24 (completion report). See "Phase 04 — execution log" below.
+- **Current phase:** 04 — Application Foundation: **ACCEPTED WITH DOCUMENTED LIMITATIONS** (owner decision, 2026-11-18). **Not every acceptance criterion passed**:
+  - `next dev` in the project is BLOCKED; only a clone result exists (PASS WITH LIMITATION);
+  - the glyph criterion is met only through a fallback, verified in Chromium on macOS only;
+  - the `/tmp/.x` write outside the project is a recorded deviation.
+
+  See "Phase 04 acceptance" below. Phase 05 has not started and requires `APPROVE PHASE 05`.
+- **Earlier wording of the line above (S24, 2026-11-18, kept as history):** "COMPLETION REPORT DELIVERED, AWAITING OWNER ACCEPTANCE … Phase 04 is **not** declared complete."
+- **Earlier wording of the line above (G10, 2026-11-18, kept as history):** "IN PROGRESS … Not complete. Remaining: S20b-dev in the project (not run), G11 (commit), S24 (completion report)."
 - **Previous header (kept as history, superseded 2026-11-18):** "Current phase: 00 … ACCEPTED WITH DOCUMENTED DEVIATIONS … Phase 04 is next on the roadmap and requires a separate `APPROVE PHASE 04`" and "Next phase on the roadmap: 04 — Application Foundation: BLOCKED … Resumes only on `APPROVE PHASE 04`." Phase 00 remains ACCEPTED WITH DOCUMENTED DEVIATIONS (2026-11-15).
-- **Progress:** Phases 01–03 treated as completed work under Option A; Phase 00 accepted with documented deviations (2026-11-15); Phase 04 in progress; no overall percentage claimed.
+- **Progress:** Phases 01–03 treated as completed work under Option A; Phase 00 accepted with documented deviations (2026-11-15); Phase 04 accepted with documented limitations (2026-11-18); no overall percentage claimed.
 - **Last updated:** 2026-11-18 (Asia/Bishkek)
 
 ## Discovery
@@ -308,6 +315,15 @@ All four are ignored by Git, so they do not affect commits.
 ### Incidents and agent errors in Phase 04 (CLAUDE.md: unexpected results are recorded)
 - **`.git` directory mtime, 2026-11-16 00:39:18.** A read-only check ran `git status` without `GIT_OPTIONAL_LOCKS=0`. It created and removed a temporary `index.lock`. No file inside `.git` changed. Later Git commands used `GIT_OPTIONAL_LOCKS=0`.
 - **`/tmp/.x` (2026-11-16).** A wrong redirect created an empty stray file outside the project and scratchpad. It was reported and deleted with owner approval.
+  - **Details (added 2026-11-18):**
+    - **Cause.** During a read-only `lsof` observation (S20b Rev 8.3 planning), the agent wrote `lsof … 2>/tmp/.x 2>&1` instead of `lsof … 2>&1`. The intent was to capture stderr. The shell applied the first redirect and created the empty file `/tmp/.x`.
+    - **Timeline.** The file was created on 2026-11-16 at 17:39 (0 bytes). The agent reported it immediately and did not delete it on its own. With owner approval, it was deleted at 17:58, after checking that it was a regular file, not a symlink, and 0 bytes. Absence was verified then and again on 2026-11-18.
+    - **Classification.** An unapproved write outside the project. It remains a recorded **deviation**, not a PASS.
+    - **Prevention:**
+      - redirect command output only into the agent scratch directory, never to `/tmp` or other paths;
+      - before running a command, read every `>`, `>>` and `2>` target;
+      - capture stderr with `2>&1` or with an explicit scratch file, never both.
+    - The later mistaken redirects (`/tmp/../dev/null`, `/private/var/empty/x`) created no file, but they show the same failure mode.
 - **Other mistaken redirects.** Lines writing to `/tmp/../dev/null` and `/private/var/empty/x` failed; no file was created (verified).
 - **False FAILs from the agent's own post-check code** in G2-ID, G3, G4 and the G5 dry-run, plus several harmless check-script mistakes (zsh pattern quoting, bash 3.2 features, wrong expected values). The changes themselves were correct and were re-verified read-only.
 - **G-B code-reading prediction.** The prediction that the generated `next/font` class would use the custom family was wrong under Turbopack. Only the real build (G-B-run) showed this.
@@ -322,11 +338,149 @@ All four are ignored by Git, so they do not affect commits.
 - [x] `npm run typecheck`, `npm run lint`, `next build` pass (G9)
 - [x] `next start` serves HTTP 200 with the expected title and `lang`, and the font files return 200 (S20b-start, project run)
 - [ ] `next dev` serves HTTP 200 **in the project**. Only a clone dry-run is done: PASS WITH LIMITATION. Whether the clone result may stand in for a project run is an open owner decision (see clone equivalence above).
+  - **2026-11-18:** the project check stays **BLOCKED**, and the item stays unchecked. The owner accepted the clone result as a documented limitation (option a). It is **not** a project verification.
 - [x] Side-effect audit (S21)
 - [x] Documentation updated (G10, this entry)
-- [ ] G11: commit the G8 files and the G10 documentation (requires separate approval)
-- [ ] S24: completion report and owner acceptance
+- [x] G11: commit the G8 files and the G10 documentation. Commit `e08db9a8dcc14cff9c4142906b437899f0a57062`, 2026-11-18 19:21:06 +0600, parent `d254129f`, exactly 6 files (+568/−9), no `Co-Authored-By`, repository-local identity, `git fsck` clean, no remote, no push.
+- [x] S24: completion report delivered to the owner (2026-11-18; see below)
+- [x] Owner acceptance of Phase 04 with its documented limitations (2026-11-18; see "Phase 04 acceptance")
 - [ ] Browser rendering of fonts, including the Ң ң fallback: **UNVERIFIED** (no browser test in Phase 04)
+  - **2026-11-18:** **verified in Chromium on macOS only** (HeadlessChrome 153; see "Phase 04 acceptance"). Safari/WebKit, Firefox and other platforms remain UNVERIFIED, so the item stays unchecked.
+
+## Phase 04 completion report (S24) — 2026-11-18
+**Definition used.**
+- Plan v6, S24: "Completion report, only when all acceptance checks pass."
+- Plan v6, §8 "When Phase 04 counts as complete": every criterion in the table below must actually run and pass, and "any failure stays recorded as a failure".
+- `CLAUDE.md` §3: the five completion conditions and the required report contents.
+- `PROJECT_PLAN.md` Phase 04 acceptance: "App runs; production build and type checks pass; structure documented."
+
+**Not every v6 criterion passed as written.** This report therefore does **not** declare Phase 04 complete. It records each criterion as it stands, and Phase 04 acceptance is left to the owner.
+
+**Status:** Phase 04 — Application Foundation. All tasks executed; completion report delivered; awaiting owner acceptance.
+
+### Acceptance criteria
+| Criterion (source) | Result | Evidence |
+|---|---|---|
+| Type check, lint, build exit 0 (v6 §8; `PROJECT_PLAN.md`) | **PASS** | G9 project run (2026-11-16): `tsc --noEmit`, ESLint (0 warnings) and `next build` all exit 0. The commands were run directly with the guard, not through `npm run`. |
+| `next start` serves HTTP 200 with the expected title and `lang`, and the font files return 200 (v6 §8; "App runs") | **PASS** | S20b-start project run (2026-11-17) |
+| `next dev` serves HTTP 200 (v6 §8; `PROJECT_PLAN.md` task "verify dev … builds") | **PASS WITH LIMITATION** | Shown in a clone dry-run only (S20b-dev r3.1, 2026-11-17). No `lstart` record for the detached flush. Raw evidence was lost on 2026-11-18. **`next dev` was not run in the project.** |
+| Glyph check passes for all three families (v6 §8) | **NOT MET as written; mitigated** | G-C: Inter covers all 72 checked letters. Manrope and JetBrains Mono lack Ң ң. The owner chose a per-character fallback (D-012): Inter supplies Ң for display text, system monospace fonts for mono text. Browser rendering is UNVERIFIED. |
+| `npm ls` exits cleanly (v6 §8) | **PASS** | G6: `npm ls --all` reported no errors |
+| No unapproved writes outside the project (v6 §8) | **PASS WITH DEVIATION** | S21 and the per-gate global audits found no project-attributable global changes. One unapproved write did happen: the empty stray file `/tmp/.x` (2026-11-16), later deleted with owner approval. The agent scratch directory is the allowed exception (`CLAUDE.md` §6.1). |
+| Structure documented (`PROJECT_PLAN.md`) | **PASS** | `DECISIONS.md` D-011–D-015 and this file |
+| Documentation updated (v6 §8; `CLAUDE.md` condition 4) | **PASS** | G10, committed in G11 `e08db9a8`; this S24 update is not yet committed |
+| Owner received the completion report (v6 §8; `CLAUDE.md` condition 5) | **PASS** | This report, 2026-11-18 |
+
+### Completed, skipped and limited work
+- **Completed (31 in the agreed status ledger; the main items are listed below):**
+  - Preparation: G-A0, G-A1, G-A2, G-A3 (C3), S4, the S5 decision, G-A1b, G-C, the fresh resolution, G-B, G-B-run, the S9 decisions, G5-prep.
+  - Git and dependencies: G1, G2, G2-ID, G3, G4, G5, G6, S17, G7, G8.
+  - Checks: G9 (its 10 approved steps), S21, S20b-start.
+  - Documentation and commit: G10, G11.
+  - The owner's ledger counts 31 items.
+- **Skipped or merged (3):** G1b (skipped; the partial `node_modules/` is not recoverable), G5b (merged into G5), G6-R (not needed).
+- **With limitation:**
+  - S20b-dev: clone-only result (PASS WITH LIMITATION).
+  - S20b-start unit suite: PASS WITH LIMITATION (T24 is a control).
+  - Glyph criterion: mitigated by a fallback.
+  - The `/tmp/.x` deviation.
+  - WASM absence is not claimed.
+  - Browser rendering is UNVERIFIED.
+  - Phase 04 scratch evidence was lost and cannot be re-checked.
+
+### Files created or modified in Phase 04 (in Git)
+| File | Change | Commit |
+|---|---|---|
+| 21 baseline files (docs, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, configs) | First tracked versions | `38f5838` (G4) |
+| `.gitignore` | +4 rules (G3) | `38f5838` |
+| `package.json`, `package-lock.json` | Fonts, `eslint ^9.7.0`, `engines`; lockfile `ce1c7473…` | `d254129` (G7) |
+| `src/app/fonts.ts`, `src/app/layout.tsx`, `src/app/globals.css` | Font integration (D-012) | `e08db9a8` (G11) |
+| `PROJECT_STATUS.md`, `CHANGELOG.md`, `DECISIONS.md` | G10 documentation | `e08db9a8` (G11) |
+| `PROJECT_STATUS.md`, `CHANGELOG.md` | S24 update (this entry) | **Not committed** (needs separate approval) |
+
+Generated and ignored: `node_modules/` (G6), `.next/`, `next-env.d.ts`, `tsconfig.tsbuildinfo` (see "Build artefacts"). Outside the project: the G1 backup archive in `~/Desktop/ALISHER.DEV-backups/`.
+
+### Remaining issues
+1. Decide whether the clone-only `next dev` result is accepted, or a `next dev` run in the project is approved.
+2. Ң ң fallback and font rendering in real browsers: UNVERIFIED.
+3. ESLint 9 deprecation (D-011).
+4. Phase 04 scratch evidence lost on 2026-11-18 cannot be re-checked.
+5. Build artefacts are kept; cleaning them needs separate approval.
+6. The S24 documentation update is uncommitted.
+7. No remote exists and nothing was pushed or deployed.
+
+### Next-phase preview
+Phase 05 — Core Design Implementation: layout, navigation, hero, introduction, featured projects, engineering and experience previews, about, contact, footer, responsive behaviour (`PROJECT_PLAN.md`).
+- Phase 05 may start only after the owner accepts Phase 04, and only with the exact command `APPROVE PHASE 05`.
+- This report does not ask for that approval while the Phase 04 acceptance decision is open.
+
+## Phase 04 acceptance — 2026-11-18
+**Owner decision:** Phase 04 is **ACCEPTED WITH DOCUMENTED LIMITATIONS**. For S20b-dev the owner chose **option (a)**: accept the clone result with its limitation. The runner is not reconstructed from the transcript, and `next dev` is not run in the project.
+
+**Not every acceptance criterion passed.** This acceptance does not turn any limitation into a PASS. The S24 sections above keep their original wording, including "not declared complete" and "awaiting owner acceptance". This section supersedes only their status.
+
+### Acceptance criteria at acceptance
+| Criterion | Final status | Note |
+|---|---|---|
+| Type check, lint, build exit 0 | PASS | G9 |
+| `next start` HTTP 200, title, `lang`, fonts 200 | PASS | S20b-start project run |
+| `next dev` HTTP 200 — **project** | **BLOCKED** | Not run in the project, see below |
+| `next dev` HTTP 200 — **clone** | **PASS WITH LIMITATION** | Clone result only; **not a project verification** |
+| Glyph check, all three families | **Not met as written; mitigated** | The Ң ң fallback was verified in Chromium on macOS only, see below |
+| `npm ls` clean | PASS | G6 |
+| No unapproved writes outside the project | **Deviation** | `/tmp/.x`, see "Incidents" (cause, timeline and prevention) |
+| Structure and documentation | PASS | G10, G11, S24 and this update; this update is not committed |
+
+### S20b-dev — final status
+- **Project:** BLOCKED. The project's `next dev` was never run.
+  - The runner `s20b_dev_r3.sh` (SHA-256 `fb5fbbf0…`), the guard `netguard-start.js` (`a021faaf…`) and the helpers `gsnap.sh` and `lib_v2.sh` were lost with the scratch directory on 2026-11-18. No copy exists in the project.
+  - No approved, hash-verified procedure is available now.
+  - The production `.next/cache` telemetry risk seen in r2 is mitigated only by timing in r3.1.
+  - The owner chose not to reconstruct the runner.
+- **Clone:** PASS WITH LIMITATION. The run used clone `g9dev3`, made with `rsync -a` from the project, on 2026-11-17.
+  - The HTTP 200, font and guard results apply to the clone, **not** to the project.
+  - No `lstart` was recorded for the detached-flush process.
+  - The 229 raw evidence files were lost in the 2026-11-18 reboot. The result rests on the session transcript and cannot be re-checked from the original files.
+- If the project's `next dev` must be verified later, it needs a new, separately approved procedure.
+
+### Font glyph rendering check — 2026-11-18 (Chromium, macOS)
+- **Method:**
+  - The production build's CSS (12 `@font-face` rules) and font files were copied from `.next/static` into the agent scratch directory; the project was only read.
+  - The test page used the production `<html>` classes, the `.foundation-shell h1` (display), `.foundation-label` (mono) and `.foundation-copy` (body) selectors, and the letters Ң ң Ө ө Ү ү plus Latin A.
+  - The page was served from `127.0.0.1` only and rendered by the local Chromium headless shell (HeadlessChrome 153, from the existing Playwright cache).
+  - Chromium ran with an isolated profile, external network blocked by proxy and DNS rules, and no new fonts downloaded.
+  - The font that actually drew each letter was read with CDP `CSS.getPlatformFontsForNode`.
+- **Result:**
+
+  | Stack | Ң ң | Ө ө Ү ү, A |
+  |---|---|---|
+  | Display | Inter (web) | Manrope (web) |
+  | Body | Inter (web) | Inter (web) |
+  | Mono | Menlo (system) | JetBrains Mono (web) |
+
+  - This matches D-012.
+  - The screenshot shows every letter, with no missing-glyph boxes.
+  - All 9 requests went to the local server.
+  - Project `.next` (`d48d5f1f…`), Git status, the Playwright cache and `~/Library` were unchanged; no browser process was left running.
+- **Evidence:** `result.json` (SHA-256 prefix `11d426b1`) and `shot.png` (`94265aab`) are in the agent scratch directory, which is not durable.
+- **UNVERIFIED:**
+  - Safari/WebKit, Firefox and other Chromium versions;
+  - Windows, Linux, iOS and Android. Mono Ң ң depends on Menlo or other system fonts, so it is not guaranteed outside macOS.
+  - `DECISIONS.md` D-012 still says "Rendering in a real browser is UNVERIFIED". That statement was written before this check. `DECISIONS.md` was not edited on owner instruction, and this section refines it for Chromium on macOS only.
+
+### Remaining limitations carried forward
+1. The project's `next dev` is BLOCKED; only the clone result exists.
+2. Font rendering is UNVERIFIED outside Chromium on macOS.
+3. `/tmp/.x` is a recorded deviation.
+4. Phase 04 scratch evidence is lost.
+5. Absence of WASM is not claimed. The netguard threat model and multicast limits apply.
+6. ESLint 9 deprecation (D-011).
+7. Build artefacts are kept.
+8. The S24 and acceptance documentation updates are not committed (separate approval needed).
+9. No remote, no push, no deploy.
+
+### Next phase
+Phase 05 — Core Design Implementation has **not started**. It starts only with the exact command `APPROVE PHASE 05`.
 
 ## Phase tracking
 | Phase | Name | Status | Notes |
@@ -335,7 +489,7 @@ All four are ignored by Git, so they do not affect commits.
 | 01 | Product Strategy and Content Discovery | DONE | Strategy, sitemap, inventory, and content gaps documented. |
 | 02 | Visual Research and Design Direction | DONE | Direction documented from owner specification; no separate reference screenshots were available. |
 | 03 | Design System | DONE | Tokens, component rules, responsive system, states, and motion handoff documented. |
-| 04 | Application Foundation | IN PROGRESS (since 2026-11-15) | Approved by `APPROVE PHASE 04` on 2026-11-15. Verified: install (G6), native binaries (S17), type check, lint, build (G9), `next start` (S20b-start). `next dev`: clone dry-run PASS WITH LIMITATION only; project run not done. Remaining: S20b-dev decision, G11 commit, S24. Browser font rendering UNVERIFIED. See "Phase 04 — execution log". Earlier note (history, superseded 2026-11-18): "BLOCKED … install not yet attempted in Phase 04; dependencies, font loading, dev server, type check, lint, and production build remain unverified. Partial `node_modules/` found (D-008); Git initialization added to scope (D-009)." |
+| 04 | Application Foundation | ACCEPTED WITH DOCUMENTED LIMITATIONS (2026-11-18) | Not every acceptance criterion passed: project `next dev` BLOCKED (clone-only PASS WITH LIMITATION); glyph criterion met only through a fallback (verified in Chromium on macOS only); `/tmp/.x` deviation. See "Phase 04 acceptance". Earlier status (S24, history): "COMPLETION REPORT DELIVERED — AWAITING OWNER ACCEPTANCE (2026-11-18)". Approved by `APPROVE PHASE 04` on 2026-11-15. Verified: install (G6), native binaries (S17), type check, lint, build (G9), `next start` (S20b-start). `next dev`: clone dry-run PASS WITH LIMITATION only; project run not done. G11 commit `e08db9a8`. S24 report delivered. Not declared complete. Browser font rendering UNVERIFIED. Earlier status (G10, 2026-11-18, history): "IN PROGRESS (since 2026-11-15) … Remaining: S20b-dev decision, G11 commit, S24." See "Phase 04 — execution log". Earlier note (history, superseded 2026-11-18): "BLOCKED … install not yet attempted in Phase 04; dependencies, font loading, dev server, type check, lint, and production build remain unverified. Partial `node_modules/` found (D-008); Git initialization added to scope (D-009)." |
 | 05 | Core Design Implementation | NOT STARTED | — |
 | 06 | Projects and Case Study System | NOT STARTED | CodeBilim needs evidence review. |
 | 07 | Engineering Showcase | NOT STARTED | — |
@@ -359,6 +513,10 @@ Phase 04 was originally blocked by npm registry access: an online install waited
 - the Phase 04 scratch evidence, lost on 2026-11-18, which cannot be re-checked.
 
 The content dependencies above are unchanged.
+
+**Update 2026-11-18 (S24):** G11 is done (commit `e08db9a8`), and the S24 completion report has been delivered. The open items are now the owner's Phase 04 acceptance decision, including the clone-only `next dev` result, and the items listed under "Phase 04 completion report (S24) → Remaining issues".
+
+**Update 2026-11-18 (acceptance):** Phase 04 was accepted with documented limitations. No Phase 04 blocker remains open as a pending decision. The carried-forward limitations are listed in "Phase 04 acceptance".
 
 ## Phase 00 completion checklist
 - [x] Confirm workspace root and empty state
@@ -418,3 +576,7 @@ Phase 04 (Application Foundation, BLOCKED) resumes only on `APPROVE PHASE 04`: i
 3. S24, the completion report.
 
 Phase 04 is not complete until the owner accepts it. Phase 05 has not started.
+
+**Update 2026-11-18 (S24):** steps 2 (G11, commit `e08db9a8`) and 3 (S24 report) are done. Step 1, the S20b-dev decision, is part of the owner's Phase 04 acceptance. Phase 05 requires Phase 04 acceptance and then `APPROVE PHASE 05`.
+
+**Update 2026-11-18 (acceptance):** Phase 04 was accepted with documented limitations, and S20b-dev was settled by option (a). Next: Phase 05 — Core Design Implementation, only with the exact command `APPROVE PHASE 05`. It has not started.
