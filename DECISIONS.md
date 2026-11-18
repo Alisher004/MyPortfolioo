@@ -2,6 +2,8 @@
 
 Record important product, design, and technical decisions with context and status. Application foundation decisions are recorded in D-006; dependency installation remains unverified (see D-008).
 
+**Note 2026-11-18 (G10):** the sentence above is kept as history. Dependencies were installed in Phase 04 (G6, 2026-11-15); see the D-008 status update. Phase 04 decisions are recorded in D-011–D-015. Phase 04 is still in progress; see `PROJECT_STATUS.md`.
+
 ## D-001 — Follow the explicit dark editorial design specification
 - **Status:** Accepted
 - **Context:** Owner supplied mandatory design direction and exact color tokens.
@@ -40,6 +42,7 @@ Record important product, design, and technical decisions with context and statu
 - **Evidence:** Official Next.js docs describe App Router setup, Node.js 20.9+ requirement and TypeScript support; the Next.js support policy lists 16.x as Active LTS. React's official version page lists 19.3 as latest.
 - **Consequence / limitation:** `npm install` could not reach the registry in this environment and offline package metadata is absent. Package versions in `package.json` are selected from official release/support information but could not be resolved to installed lockfile versions. Do not treat this foundation as build-verified until registry access is available.
 - **Update 2026-11-14 (Phase 00 correction round):** The registry is now reachable (`curl` HTTP 200; `npm view` works). All `package.json` ranges resolve (e.g. `next` 16.4.6, `react`/`react-dom` 19.3.1, `eslint-config-next` 16.4.6, `typescript` 5.9.3, `eslint` 9.39.5). No install has been attempted in Phase 04; the foundation remains unverified.
+- **Update 2026-11-18 (G10, Phase 04 evidence):** the two lines above are kept as history. Dependencies were installed with `npm ci --ignore-scripts` (G6, 2026-11-15; D-014). In G9 (2026-11-16), type check, lint, and production build passed in the project. In S20b-start (2026-11-17), `next start` passed in the project. `next dev` passed only in a clone dry-run, recorded as PASS WITH LIMITATION; no `next dev` run has been made in the project. Details are in `PROJECT_STATUS.md` ("Phase 04 — execution log").
 
 ## D-007 — Adopt the owner's master instruction and CLAUDE.md as primary governance
 - **Status:** Accepted (owner: `APPROVE PHASE 00`, Option A, 2026-11-14)
@@ -55,15 +58,95 @@ Record important product, design, and technical decisions with context and statu
 - **Evidence (read-only investigation, 2026-11-14):** 262 package directories, 222 empty and 40 populated; all file timestamps 19:00:06–19:00:22; no `node_modules/.package-lock.json` (written by npm only after a successful install); 1 zero-byte file; populated packages (e.g. `@typescript-eslint/*@8.72.2`) belong to this `package.json`'s dependency tree. Conclusion: an `npm install` for this project started at 19:00:06 and was interrupted after ~16 s. The exact command, error, and who ran it remain unconfirmed: no npm log for that run was retained.
 - **Decision:** Do not install, delete, or repair dependencies during Phase 00. The partial directory cannot be reliably repaired; replace it with a clean install within Phase 04, only after `APPROVE PHASE 04` and a separate explicit owner approval of the cleanup/deletion.
 - **Consequences:** The app cannot be run or built until Phase 04 resolves this. No claim is made that any dependency is installed.
+- **Correction 2026-11-18 (G10):** the "Evidence" counts above ("262 package directories, 222 empty and 40 populated") are wrong. They are kept as history. The 2026-11-14 counting loop used `case "$d" in node_modules/@*/) continue`. In a shell `case` pattern, `*` also matches `/`, so every scoped package (`@scope/name`) was skipped. A read-only re-inventory of the same, unchanged `node_modules/` (G-A0, 2026-11-15 16:15 Asia/Bishkek; fingerprint `6d04b926 / cd33ada3` before and after, 278 top-level entries, 1,277 files) counted packages at `node_modules/<name>` and `node_modules/@scope/<name>`:
+  - **328 package directories:** 262 unscoped plus 66 scoped, in 16 scopes.
+  - **46 with at least one file**, of which 44 have a `package.json`.
+  - **11 with no files, only empty subfolders.**
+  - **271 completely empty.**
+  - The file counts of the inventory add up to 1,277, and no file sits outside a package.
+  - The old "40" counted only unscoped packages: 31 with files plus 9 with only empty subfolders.
+  - S4 (2026-11-15) compared the 46 packages with files against registry archives. 41 were exact matches. 5 each had one file cut off mid-write (an exact prefix of the original), including the native `libvips-cpp.8.18.7.dylib` and `resolver.darwin-arm64.node`. This supports the "interrupted install" conclusion above.
+- **Status update 2026-11-18 (G10):** resolved in Phase 04. The partial `node_modules/` was replaced by `npm ci --ignore-scripts` in G6 (2026-11-15) after owner approval (D-014). It was not archived (G1b skipped by the owner) and cannot be restored. Only the counts and fingerprints above remain as evidence.
 
 ## D-009 — Initialize Git during Phase 04, not Phase 00
 - **Status:** Accepted (owner instruction, 2026-11-14)
 - **Context:** The workspace is not a Git repository. The owner chose to defer initialization until the project state is inspected in Phase 04.
 - **Decision:** Add Git initialization to Phase 04 tasks, performed only after inspection and within the approved phase. Commits, remotes, and pushes still require separate explicit approval.
 - **Consequences:** No version history exists until Phase 04; documentation and checksums are the change record for Phase 00.
+- **Status update 2026-11-18 (G10):** carried out in Phase 04. Git was initialized with `git init -b main` (G2, 2026-11-15) and has a repository-local identity (D-015). There are two commits: the baseline `38f5838` (G4, 2026-11-15 19:05) and the dependency commit `d254129` (G7, 2026-11-15). There is no remote, and nothing has been pushed.
 
 ## D-010 — Accept Phase 00 with documented deviations
 - **Status:** Accepted (owner decision, 2026-11-15)
 - **Context:** The final acceptance checklist showed every Phase 00 criterion passing except A2 ("no unrelated files modified"). A2 was met inside the project but not outside it, because of two agent-caused side effects on 2026-11-14: B1 (16 global npm cache metadata entries added) and B4 (4 CodeBilim npm logs permanently deleted).
 - **Decision:** Phase 00 is ACCEPTED WITH DOCUMENTED DEVIATIONS. A2 is recorded as PARTIAL. B1 and B4 remain documented as accepted historical deviations; they are not resolved, hidden, or removed.
 - **Consequences:** Historical records are preserved, including D-007 and the earlier "accepted" and "NOT ACCEPTED" entries. Phases 01–03 remain DONE under Option A, and their deliverables are unchanged. Phase 04 is next on the roadmap but requires a separate explicit `APPROVE PHASE 04`; this acceptance does not authorize it.
+
+## D-011 — Stay on ESLint 9 and TypeScript 5.9
+- **Status:** Accepted (owner decision, 2026-11-15, Phase 04)
+- **Context:** `eslint-plugin-react@7.37.5`, which is part of the `eslint-config-next@16.4.6` dependency tree, requires ESLint `^9.7`. The earlier `^9.0.0` range already resolved to 9.39.5, but it did not state that floor. ESLint 10 was not compatible with the `eslint-config-next` plugins at the time this was checked. During installation, npm marked `eslint@9.39.5` as "no longer supported".
+- **Decision:** Set `eslint` to `^9.7.0`, which resolves to 9.39.5. Keep `typescript` on `^5.9.0`, which resolves to 5.9.3. Newer TypeScript majors existed (7.0.2 was the latest on 2026-11-14), but none was evaluated in Phase 04. Applied in `package.json` in G5 and committed in G7 (`d254129`).
+- **Consequences:** The npm deprecation warning is a known maintenance risk. Revisit ESLint when Next's ESLint plugins support ESLint 10, and evaluate any TypeScript major upgrade as a separate decision.
+
+## D-012 — Self-hosted fonts: one `localFont()` call per subset, stacks defined in CSS
+- **Status:** Accepted (owner decision, 2026-11-15, Phase 04)
+- **Context:**
+  - The fonts come from Fontsource `@fontsource-variable/{manrope,inter,jetbrains-mono}` 5.3.0. The integrity hashes of all three archives matched the registry.
+  - A glyph check (G-C) read the actual character tables (`cmap`) of the font files. Inter covers all 72 checked Cyrillic letters (А–я, Ё ё, Ң ң, Ү ү, Ө ө). Manrope and JetBrains Mono lack **Ң ң** (U+04A2, U+04A3).
+  - A scratchpad `next build` test (G-B-run) showed that, under Turbopack, the `className` and CSS variable generated by `next/font` point to a family name that has no `@font-face`. They also add size-adjusted Arial fallback faces, so the headings would render in Arial.
+- **Decision:**
+  - Make one `localFont()` call per Fontsource subset (latin, latin-ext, cyrillic, cyrillic-ext), giving 12 calls in `src/app/fonts.ts`. Each call declares a shared custom family name with its own `unicode-range`: `Manrope Site`, `Inter Site` and `JetBrains Mono Site`.
+  - Set `adjustFontFallback: false`.
+  - Preload only the latin subsets of Manrope and Inter.
+  - Do not use the generated `className` or variable for styling. Define the font stacks by family name in `globals.css`:
+    - display: `'Manrope Site', 'Inter Site', Arial, sans-serif`. Inter supplies Ң ң per character.
+    - body: `'Inter Site', system-ui, Arial, sans-serif`.
+    - mono: `'JetBrains Mono Site', ui-monospace, Menlo, 'PT Mono', monospace`.
+- **Consequences:**
+  - No automatic layout-shift reduction while fonts load.
+  - Kyrgyz Ң ң in monospace text relies on system fonts. Menlo, SF Mono via `ui-monospace`, and PT Mono have the glyph on macOS. Coverage on other platforms is **UNVERIFIED**.
+  - At display sizes, Ң drawn from Inter may differ visually from the surrounding Manrope letters.
+  - G9 verified the build output: 12 `@font-face` rules, 2 preloads, and no generated fallback faces. `next start` and a `next dev` clone dry-run served both preloaded latin fonts. **Rendering in a real browser is UNVERIFIED.**
+
+## D-013 — Defer test frameworks: Vitest to Phase 06, Playwright to Phase 10
+- **Status:** Accepted (owner decision, 2026-11-15, Phase 04 plan)
+- **Context:** Phase 04 establishes the application foundation. Its acceptance checks are a type check, lint, a production build, and serving the app with `next start` and `next dev`. No unit or end-to-end test framework is needed for those.
+- **Decision:** Do not add Vitest or Playwright in Phase 04. Vitest is considered in Phase 06 and Playwright in Phase 10.
+- **Consequences:** `package.json` has no test script or test dependency. Phase 04 verification relies on the type check, lint, build, and the scripted server checks recorded in `PROJECT_STATUS.md`.
+
+## D-014 — Install strategy: replace `node_modules/` with an isolated `npm ci --ignore-scripts`
+- **Status:** Accepted (owner decision, 2026-11-15, Phase 04, step S5)
+- **Context:**
+  - The partial `node_modules/` (D-008) had truncated files, including two native binaries (S4).
+  - The lockfile flags 0 packages with install scripts. Downloading 8 packages to the scratchpad and reading them (G-A2) confirmed that none had a lifecycle script.
+  - An npm *update* of an existing lockfile added an unexpected `peer: true` flag to `eslint-plugin-import`. Fresh resolutions did not.
+- **Decision:**
+  - **REPLACE** rather than repair.
+  - Resolve the lockfile **fresh**, with no input lockfile. The project `package-lock.json` has SHA-256 `ce1c74737188180a88ca961c9013611ad44b484f423c54af5c729b2bd458051d`, and `package.json` has `8755e4dd910c615d43deb68a7924a92c116e594e573aed144c2ca500f2e1a44a`.
+  - Install with `npm ci --ignore-scripts --prefer-offline --no-audit --no-fund --fetch-timeout=600000 --fetch-retries=5`, with an isolated `HOME`, `--userconfig`, `--cache` and `--logs-dir` in the agent scratch directory, and `--update-notifier=false`.
+  - Run Next.js and native-package commands with command-scoped environment controls only, never in files or shell profiles:
+    - `NEXT_TELEMETRY_DISABLED=1`;
+    - `NEXT_IGNORE_INCORRECT_LOCKFILE=1`;
+    - `NEXT_DISABLE_SWC_WASM=1`;
+    - `NEXT_SWC_PATH`, `npm_config_logs_dir` and `npm_config_cache` set to scratch paths;
+    - `npm_config_update_notifier=false`;
+    - `SKIP_UNRS_RESOLVER_FALLBACK=1`.
+  - Before installing, back up the project files (G1).
+- **Consequences:**
+  - The G1 archive is `~/Desktop/ALISHER.DEV-backups/2026-11-15-pre-phase04.tar.gz`. It is 39,809 bytes, has SHA-256 `d1527ee290f8897a309d475f5d77b71577dbe5e8d0074e3d590ee10f52156112`, and holds 21 files without `node_modules`.
+  - The old partial `node_modules/` was deleted by `npm ci` and is not recoverable.
+  - The result was 350 packages and fingerprint `9b92a4a9 035cc0bc` (21,379 files, 451 MB). It matched the scratchpad reference file by file.
+  - The native SWC, sharp/libvips and unrs resolver binaries loaded natively in S17. `@img/sharp-wasm32` is installed but was not loaded.
+  - The native SWC download fallback inside Next.js cannot be disabled by an environment variable. It is mitigated by checking that the native binary loads first.
+
+## D-015 — Git: repository-local identity, no remote, separately approved operations
+- **Status:** Accepted (owner decision, 2026-11-15, Phase 04, G2-ID)
+- **Context:** D-009 deferred Git to Phase 04. Commits record author metadata permanently.
+- **Decision:**
+  - Set `user.name` and `user.email` only in the repository's `.git/config` (`--local`), using the owner-approved repository identity. The global Git configuration is not changed.
+  - Do not configure a remote.
+  - Approve each Git operation separately (`CLAUDE.md` §6.2): `git init`, every commit, remote changes, pushes, and destructive commands.
+  - Commit messages carry no `Co-Authored-By` trailer.
+- **Consequences:**
+  - The commits so far are `38f5838` (baseline, G4) and `d254129` (lockfile, fonts and Node engine, G7). Both are authored with the owner-approved repository identity.
+  - No remote exists and nothing has been pushed.
+  - The identity is stored in commit metadata; consider this before any repository is published.

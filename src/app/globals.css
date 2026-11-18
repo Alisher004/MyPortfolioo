@@ -8,9 +8,62 @@
   --color-border: #292929;
   --color-accent-primary: #c6ff4d;
   --color-accent-muted: #789b38;
-  --font-display: "Manrope", "Arial", sans-serif;
-  --font-body: "Inter", "Arial", sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", monospace;
+  --font-display: 'Manrope Site', 'Inter Site', Arial, sans-serif;
+  --font-body: 'Inter Site', system-ui, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Site', ui-monospace, Menlo, 'PT Mono', monospace;
+
+  /* Typography scale (DESIGN_SYSTEM.md §3) */
+  --text-eyebrow: 0.75rem;   --leading-eyebrow: 1.4;
+  --text-caption: 0.875rem;  --leading-caption: 1.5;
+  --text-body-sm: 0.9375rem; --leading-body-sm: 1.6;
+  --text-body: 1rem;         --leading-body: 1.65;
+  --text-lead: 1.25rem;      --leading-lead: 1.5;
+  --text-h3: 1.5625rem;      --leading-h3: 1.2;
+  --text-h2: 2rem;           --leading-h2: 1.15;
+  --text-h1: 2.5rem;         --leading-h1: 1.08;
+  --text-display: clamp(3rem, 8vw, 6.5rem); --leading-display: 1;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --measure: 68ch;
+
+  /* Spacing, 4px base (DESIGN_SYSTEM.md §4) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Layout (DESIGN_SYSTEM.md §5). Breakpoints for reference in media queries:
+     640px, 768px, 1024px, 1280px (CSS variables cannot be used inside @media). */
+  --container-max: 1240px;
+  --gutter-mobile: 20px;
+  --gutter-tablet: 24px;
+  --gutter-desktop: 24px;
+
+  /* Borders and radius (DESIGN_SYSTEM.md §6) */
+  --border-hairline: 1px solid var(--color-border);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Focus (DESIGN_SYSTEM.md §8) */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--color-accent-primary);
+
+  /* Motion (DESIGN_SYSTEM.md §9) */
+  --motion-fast: 120ms;
+  --motion-standard: 180ms;
+  --motion-reveal: 280ms;
+  --motion-distance: 8px;
+  --ease-out: ease-out;
+  --ease-in-out: ease-in-out;
 }
 
 * {
@@ -70,5 +123,14 @@ body {
   .foundation-shell {
     width: calc(100% - 40px);
     padding-block: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-standard: 0ms;
+    --motion-reveal: 0ms;
+    --motion-distance: 0px;
   }
 }

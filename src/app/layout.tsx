@@ -1,6 +1,37 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
+import {
+  manropeLatin,
+  manropeLatinExt,
+  manropeCyrillic,
+  manropeCyrillicExt,
+  interLatin,
+  interLatinExt,
+  interCyrillic,
+  interCyrillicExt,
+  jetbrainsMonoLatin,
+  jetbrainsMonoLatinExt,
+  jetbrainsMonoCyrillic,
+  jetbrainsMonoCyrillicExt,
+} from './fonts';
+
+// Applying each --nf-* variable class keeps every font's @font-face CSS in the bundle.
+// These variables are not used for styling; font stacks live in globals.css.
+const fontVariableClasses = [
+  manropeLatin.variable,
+  manropeLatinExt.variable,
+  manropeCyrillic.variable,
+  manropeCyrillicExt.variable,
+  interLatin.variable,
+  interLatinExt.variable,
+  interCyrillic.variable,
+  interCyrillicExt.variable,
+  jetbrainsMonoLatin.variable,
+  jetbrainsMonoLatinExt.variable,
+  jetbrainsMonoCyrillic.variable,
+  jetbrainsMonoCyrillicExt.variable,
+].join(' ');
 
 export const metadata: Metadata = {
   title: {
@@ -18,7 +49,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={fontVariableClasses}>
       <body>{children}</body>
     </html>
   );

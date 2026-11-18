@@ -3,10 +3,10 @@
 - **Project:** ALISHER.DEV
 - **Workspace:** `/Users/macintosh/Desktop/ALISHER.DEV`
 - **Governing instructions:** `CLAUDE.md` (D-007)
-- **Current phase:** 00 — Workspace Discovery and Project Control (governance update under the master instruction, Option A): **ACCEPTED WITH DOCUMENTED DEVIATIONS** by the owner on 2026-11-15. Criterion A2 is recorded as PARTIAL; B1 and B4 are accepted historical deviations. See "Phase 00 acceptance" below. Phase 04 is next on the roadmap and requires a separate `APPROVE PHASE 04`.
-- **Next phase on the roadmap:** 04 — Application Foundation: BLOCKED (foundation files drafted; partial `node_modules/` unresolved; npm registry reachable as of 2026-11-14, install not yet attempted in Phase 04). Resumes only on `APPROVE PHASE 04`.
-- **Progress:** Phases 01–03 treated as completed work under Option A; Phase 00 accepted with documented deviations (2026-11-15); no overall percentage claimed.
-- **Last updated:** 2026-11-15 (Asia/Bishkek)
+- **Current phase:** 04 — Application Foundation: **IN PROGRESS** (approved with `APPROVE PHASE 04` on 2026-11-15, 16:02 Asia/Bishkek). **Not complete.** Remaining: S20b-dev in the project (not run), G11 (commit), S24 (completion report). See "Phase 04 — execution log" below.
+- **Previous header (kept as history, superseded 2026-11-18):** "Current phase: 00 … ACCEPTED WITH DOCUMENTED DEVIATIONS … Phase 04 is next on the roadmap and requires a separate `APPROVE PHASE 04`" and "Next phase on the roadmap: 04 — Application Foundation: BLOCKED … Resumes only on `APPROVE PHASE 04`." Phase 00 remains ACCEPTED WITH DOCUMENTED DEVIATIONS (2026-11-15).
+- **Progress:** Phases 01–03 treated as completed work under Option A; Phase 00 accepted with documented deviations (2026-11-15); Phase 04 in progress; no overall percentage claimed.
+- **Last updated:** 2026-11-18 (Asia/Bishkek)
 
 ## Discovery
 - Workspace was empty at initial inspection.
@@ -41,6 +41,7 @@
 ## Phase 00 correction round — 2026-11-14 (owner accepted section 1 and items 5a–g)
 ### Read-only investigation results
 - **`node_modules/` cause (evidence-based, origin unconfirmed):** 262 package directories, 222 empty and 40 populated; all file timestamps 19:00:06–19:00:22; no `node_modules/.package-lock.json` (npm writes it only after a successful install); 1 zero-byte file; populated packages (e.g. `@typescript-eslint/*@8.72.2`) belong to this `package.json`'s dependency tree. Conclusion: an `npm install` for this project started at 19:00:06 and was interrupted after ~16 s. The command, error, and who ran it cannot be confirmed: no npm log for it was retained. Left untouched (D-008).
+  - **Correction 2026-11-18 (G10):** the counts "262 package directories, 222 empty and 40 populated" are wrong and are kept above as history. The counting loop skipped all scoped packages. The G-A0 re-inventory (2026-11-15) of the same, unchanged `node_modules/` counted **328 package directories** (262 unscoped + 66 scoped in 16 scopes): **46 with files** (44 with a `package.json`), **11 with only empty subfolders**, and **271 completely empty**. See the D-008 correction in `DECISIONS.md`.
 - **Registry:** `curl https://registry.npmjs.org/` → HTTP 200; `npm view` works; registry `https://registry.npmjs.org/`, no proxy, no `.npmrc`, offline mode off.
 - **Version ranges:** all resolve: `next` ^16.3.0 → 16.4.6; `react`/`react-dom` ^19.3.0 → 19.3.1; `eslint-config-next` ^16.3.0 → 16.4.6; `@types/react`/`@types/react-dom` ^19.0.0 → 19.3.0; `eslint` ^9.0.0 → 9.39.5 (latest 10.15.0); `typescript` ^5.9.0 → 5.9.3 (latest 7.0.2); `@types/node` ^24.0.0 → 24.19.2 (latest 26.6.6). Next 16 requires Node ≥ 20.9.0 (v24.13.0 present); `eslint-config-next@16.4.6` peers `eslint >=9.0.0`, `typescript >=3.3.1`, both satisfied.
 
@@ -184,6 +185,149 @@ The read-only final audit (2026-11-15) returned NOT READY with blockers B1–B4.
 - Earlier NOT ACCEPTED statements in this file, `DECISIONS.md`, and `CHANGELOG.md` are preserved as history and superseded by this entry (see D-010).
 - Phase 01–03 deliverables unchanged; those phases remain DONE under Option A. Phase 04 not started; it requires a separate `APPROVE PHASE 04`. Acceptance of Phase 00 does not authorize Phase 04.
 
+## Phase 04 — execution log (recorded 2026-11-18, G10)
+Owner command: `APPROVE PHASE 04`, 2026-11-15 16:02 (Asia/Bishkek), for Phase 04 plan v6. Every gate (G…) was approved separately, and each one stopped for review. All times are Asia/Bishkek.
+
+**Evidence source and limits.** All agent scratch files were in `/private/tmp/…/scratchpad`. They were deleted when macOS restarted on 2026-11-18, at about 16:43. The lost files are the gate scripts and runners, the network guards, the unit-suite evidence, the clones, the scratchpad lockfiles and caches, and all dry-run and run evidence directories. The results below come from the agent's reports in the session transcript. The original evidence files **can no longer be re-checked**. Hashes of files that are still in the project, in Git, or in the G1 backup archive can be checked again.
+
+### Preparation (2026-11-15, no project writes)
+| Step | Result |
+|---|---|
+| G-A0 `node_modules/` inventory | Corrected the D-008 counts: 328 / 46 / 11 / 271 (see D-008 correction) |
+| G-A1 lockfile resolution (scratchpad) | 397 packages (398 entries with the root), `next` 16.4.6, `react`/`react-dom` 19.3.1, `typescript` 5.9.3, `eslint` 9.39.5; 0 `hasInstallScript` |
+| G-A2 package inspection (8 packages) | Integrity MATCH; no lifecycle scripts. Runtime fallbacks found: `unrs-resolver` → network `npm install`; `sharp` → silent WASM fallback |
+| G-A3 (C3) Next SWC code reading | Fallback chain: native → download native → WASM → lockfile patch. The native download cannot be disabled by an environment variable |
+| S4 comparison (46 packages) | 41 exact matches; 5 had one truncated file each, including 2 native binaries → REPLACE |
+| G-A1b / fresh resolution | An incremental update added `peer: true` to `eslint-plugin-import`; a fresh resolution did not → fresh lockfile chosen |
+| G-C glyph check | Inter covers all 72 checked letters; Manrope and JetBrains Mono lack Ң ң (D-012) |
+| G-B / G-B-run (scratchpad build) | First run failed with npm `ETIMEDOUT`; the retry passed. The `next/font` generated class does not point to the font → D-012 |
+| G5-prep | Fresh lockfile for the final manifest: `ce1c7473…`, manifest `8755e4dd…` |
+
+### Project gates (2026-11-15)
+| Gate | Result | Key evidence |
+|---|---|---|
+| G1 backup | PASS | `~/Desktop/ALISHER.DEV-backups/2026-11-15-pre-phase04.tar.gz`, 39,809 B, SHA-256 `d1527ee290f8897a309d475f5d77b71577dbe5e8d0074e3d590ee10f52156112`, 21/21 files verified, no `node_modules` |
+| G1b `node_modules` archive | SKIPPED (owner) | The partial `node_modules/` is not recoverable |
+| G2 `git init -b main` | PASS | No identity, remote or index at creation |
+| G2-ID local identity | PASS (with an agent post-check false FAIL) | `.git/config` +3 lines; owner-approved repository identity (D-015); global config unchanged |
+| G3 `.gitignore` | PASS (with an agent post-check false FAIL) | +4 lines; SHA-256 `e3c76a5e…` |
+| G4 baseline commit | PASS (with an agent post-check false FAIL) | `38f5838e6a966ca2fd40b0bdeab8759441bb9831`, 21 files, 19:05:57 +0600, `git fsck` clean |
+| G5 manifest + lockfile | PASS (the dry-run had one agent post-check false FAIL) | `package.json` `8755e4dd…` (+7/−1), `package-lock.json` `ce1c7473…` (213,088 B) |
+| G6 `npm ci --ignore-scripts` | PASS | 350 packages; `node_modules` `9b92a4a9 035cc0bc` (21,379 files, 451 MB); file-by-file match with the scratchpad reference; 14/14 global categories unchanged |
+| G6-R native rebuild | NOT NEEDED | — |
+| S17 native smoke tests | PASS | SWC `transform` NATIVE-OK (`isWasm=false`); sharp 0.35.5 / libvips 8.18.7 resize + PNG/WebP NATIVE-OK; unrs resolver NATIVE-OK; 0 guard events |
+| G7 commit | PASS | `d254129f1eff9a1a45a6eff723a96964cbd99acf` (`package.json`, `package-lock.json`); tree equal to the clone dry-run |
+| G8 fonts in the app | PASS (not committed) | `src/app/fonts.ts` `54cc1946…` (new), `src/app/layout.tsx` `d027fa98…`, `src/app/globals.css` `a87010d7…` |
+| G5b | MERGED into G5 | — |
+
+### G9 / S20 — type check, lint, build (2026-11-15 to 2026-11-16)
+- **Self-tests.** The agent's global-snapshot helper self-test first returned 37 PASS / 1 FAIL, a defect in one test case. After the fix it passed 42/42. The scratchpad JS network guard (`netguard-net.js`) passed its own self-test (33/33) in every run.
+- **Clone dry-runs before the project run:**
+  - run 1 stopped: Next tried the npm advisories fetch during `next build` (AI-agent detection), and the guard blocked it. Fix: unset the agent detection variables for `next build` only; `next.config.ts` was unchanged.
+  - run 2 stopped: the agent's CSS analyser had 4 false FAILs.
+  - run 3 passed.
+- **Project run (2026-11-16, about 02:00): PASS, exit 0.**
+  - `tsc --noEmit` exit 0, ESLint exit 0 with 0 warnings, `next build` exit 0. Routes: `/` and `/_not-found`.
+  - Native SWC was used; 0 WASM modules were loaded; build guard log 0 bytes.
+  - CSS/font analysis 23/23: 12 `@font-face`, 2 preloads, no fallback faces.
+  - 7 snapshots; 14/14 global categories unchanged.
+- **Scope gap (agent error):** plan v6 S20 also required `next start` and `next dev`. The agent dropped them from G9 without explicit owner approval. They were reopened as S20b, and G9 counts as PASS only for its approved 10 steps.
+
+### S21 — side-effect audit (2026-11-16): PASS with one assumption
+- Global npm logs: the 11 new logs all belong to the separate CodeBilim project.
+- Update notifier, pip cache and Next telemetry: unchanged.
+- npm `_cacache`: 2 index and 3 content entries for `types-registry`, attributed to VS Code automatic type acquisition. This is an assumption **[A]**, not proven.
+
+### S20b-start — `next start` (2026-11-16 to 2026-11-17): PASS
+1. **Dry-run 1 (clone), 2026-11-16: STOP, exit 3.** The guard blocked the `dns.lookup("127.0.0.1")` that `listen()` makes for `-H 127.0.0.1`.
+2. **Guard Rev 8.3 (`netguard-start.js`).**
+   - It guards 99 API entries over 15 targets. Only the `127.0.0.1` lookup form is forwarded.
+   - Every guarded call throws; there is no "blocked" field in the log (L-2).
+   - Each process writes an exit report: `guardState`, `guardedApis`, `guardedLabels`, `loopbackLookupsForwarded`.
+3. **Unit suite (2026-11-17): PASS WITH LIMITATION.**
+   - The harness ran once, with exit 0 and the line `UNIT RESULT: PASS`.
+   - T24 (multicast) is classified as **CONTROL / NOT A GUARD VALIDATION**: the TypeError is raised by Node.js before any guard wrapper is reached.
+4. **Dry-run 2 (clone), 2026-11-17: PASS.**
+5. **Project run, 2026-11-17 about 15:56: PASS, exit 0.**
+   - `next start -H 127.0.0.1 -p 47310`; listener `127.0.0.1:47310` only.
+   - HTTP 200, `text/html`, title, `lang=en`.
+   - The 2 preloaded fonts (Inter and Manrope latin) returned 200 `font/woff2`, byte-identical to the `.next` files.
+   - One SIGTERM, exit 143, no SIGKILL; process group empty; port freed.
+   - Guard report `guardState=ready`, 99/99, `loopbackLookupsForwarded=1`, 0 guard events, `wasmModules=0`.
+   - 14/14 global categories unchanged.
+   - `.next` gained only 6 route-cache files (see "Build artefacts" below).
+
+### S20b-dev — `next dev` (2026-11-17): clone dry-run PASS WITH LIMITATION; project run NOT DONE
+- **r1, clone dry-run: STOP, exit 3.** The runner looked for `<link rel=preload as=font>`. In dev mode, fonts are announced as React Float `:HL[…,"font",…]` hints.
+- **r2, new clone dry-run: INCOMPLETE, exit 5.**
+  - Next sets `process.title` in the listener, so the run's environment marker was not visible to `ps -E`.
+  - The CLI wrote `.next/cache/_events_<pid>_<hex>.json` into the clone's **production** `.next/cache`. It did so because SIGTERM arrived before the CLI had received the dev `distDir`.
+  - Owner decision: production `.next` changes are not accepted in the project. The dev check therefore runs only in a clone made from the project.
+- **r3.1, clone `g9dev3` made with `rsync -a` from the project.**
+  - Preflight ALL PASS before the run:
+    - HEAD, Git status, worktree and `.git` equal to the project;
+    - production `.next` 179 files, `d48d5f1f…`;
+    - 23 symlinks, all one-hop inside the clone;
+    - 0 hard links.
+  - Single dry-run, 2026-11-17 about 23:40: exit 0, runner PASS.
+    - HTTP 200, title, `lang=en`.
+    - 2 `:HL` font hints → 200 `font/woff2`, byte-identical to the `fonts.ts` sources.
+    - Guard reports for the CLI (`next dev`), the listener (`start-server.js`) and the detached telemetry flush (`detached-flush.js dev`): each `ready`, 99 APIs / 99 labels, PID matching. 1 blocked fetch to the approved npm advisories URL.
+    - One SIGTERM, no SIGKILL; no leftover process; port freed.
+    - 0 `_events_*` files.
+    - Clone production `.next` byte-identical before and after (179 files, `d48d5f1f…`).
+    - `next-env.d.ts` restored and verified.
+    - Project content manifest (23,749 entries, 0 errors, two passes before and two after) identical in content, structure and mode/uid/gid.
+    - 14/14 global categories unchanged.
+  - **Status: PASS WITH LIMITATION**, owner decision 2026-11-18:
+    - No `lstart` was recorded for the detached-flush process; it is linked to the run only through its report in the run's own report directory. Its process identification is therefore incomplete.
+    - The listener is tracked by `lsof` and the process tree, not by the environment marker.
+    - The 229 evidence files of this run were lost in the 2026-11-18 reboot. The result rests on the transcript and cannot be re-checked from the original files.
+  - **The S20b-dev run in the project has not been performed.** The owner has not yet decided on it.
+
+### Network-guard facts and threat model (recorded as facts, not as a decision)
+- **Scope.** The guards are JavaScript preloads (`NODE_OPTIONS --require`). They catch accidental network use by Node code. They are **not a sandbox** against deliberate bypass, and they cannot see network calls made by native code.
+- **WASM.** No WASM module was seen (`wasmModules=0`), but its absence is **not claimed**: completeness of worker-thread reports cannot be proven, and the guard swallows report-write errors.
+- **Multicast.** dgram multicast methods (`addMembership`, `setMulticastTTL`, `setBroadcast`, etc.) are not blocked directly. Protection relies on blocking dgram socket creation (T11, T18, T25, T26 pass). This is not an absolute guarantee.
+- **L-1.** `Object.getPrototypeOf(<guarded constructor>)` returns `Function.prototype`.
+- **L-2.** There is no "blocked" field in guard log lines.
+- **Earlier guard flaw.** `netguard-net.js`, used in G9, checked `process.binding` names without converting them to a string. A `String` object or a `{toString}` argument could therefore bypass the blocklist. Such a bypass leaves no log entry, so whether it happened during G9 is **UNVERIFIED**. Rev 8.3 converts the name before checking it; unit test T30 covers this.
+- **Clone equivalence.** The `next dev` result comes from a clone that is equivalent to the project by content, but not identical (different absolute path). Whether to accept it as evidence for the project (proposed D-016) is **not decided** and is not recorded as a decision.
+- **`kill -9`.** A `kill -9` of the dev runner would leave `next-env.d.ts` unrestored.
+
+### Build artefacts in the project (2026-11-18 state; not cleaned)
+| Path | Origin | State | Why not cleaned now |
+|---|---|---|---|
+| `.next/` (production build, BUILD_ID `Q7BRhoVMZ26It-Q5Jr_cG`) | G9 `next build`, 2026-11-16 02:02 | 179 files, file-list hash `d48d5f1f…`; no `.next/dev` | `next start` needs it; `next-env.d.ts` imports `.next/types/…`, so `npm run typecheck` depends on it; remaining Phase 04 checks use it. Deleting needs separate approval (`CLAUDE.md` §6.1). |
+| 6 route-cache files under `.next/server/route-cache/APP_PAGE/c6377dd9…/$/` | S20b-start project run, `GET /`, 2026-11-17 15:56 | Added files only (173 → 179); the rest of `.next` unchanged | Next.js runtime cache, approved in advance. It would be regenerated; not deleted without approval. |
+| `next-env.d.ts` | G9 `next build` | SHA-256 `1862ac4b…` (production form) | Generated by Next for TypeScript; needed by the type check. `next dev` rewrites it, so the dev runner backs it up and restores it. |
+| `tsconfig.tsbuildinfo` | G9 `tsc --noEmit`, 2026-11-16 01:56 | SHA-256 `4d22383f…` | Incremental type-check cache only. |
+
+All four are ignored by Git, so they do not affect commits.
+
+### Incidents and agent errors in Phase 04 (CLAUDE.md: unexpected results are recorded)
+- **`.git` directory mtime, 2026-11-16 00:39:18.** A read-only check ran `git status` without `GIT_OPTIONAL_LOCKS=0`. It created and removed a temporary `index.lock`. No file inside `.git` changed. Later Git commands used `GIT_OPTIONAL_LOCKS=0`.
+- **`/tmp/.x` (2026-11-16).** A wrong redirect created an empty stray file outside the project and scratchpad. It was reported and deleted with owner approval.
+- **Other mistaken redirects.** Lines writing to `/tmp/../dev/null` and `/private/var/empty/x` failed; no file was created (verified).
+- **False FAILs from the agent's own post-check code** in G2-ID, G3, G4 and the G5 dry-run, plus several harmless check-script mistakes (zsh pattern quoting, bash 3.2 features, wrong expected values). The changes themselves were correct and were re-verified read-only.
+- **G-B code-reading prediction.** The prediction that the generated `next/font` class would use the custom family was wrong under Turbopack. Only the real build (G-B-run) showed this.
+- **S20 scope gap.** See G9 above.
+- **Scratchpad evidence loss, 2026-11-18.** See "Evidence source and limits".
+
+### Phase 04 checklist (2026-11-18)
+- [x] Dependencies installed reproducibly from a reviewed lockfile (G5, G6)
+- [x] Native binaries load natively (S17)
+- [x] Git initialized, baseline and dependency commits (G2–G4, G7)
+- [x] Fonts integrated (G8; D-012)
+- [x] `npm run typecheck`, `npm run lint`, `next build` pass (G9)
+- [x] `next start` serves HTTP 200 with the expected title and `lang`, and the font files return 200 (S20b-start, project run)
+- [ ] `next dev` serves HTTP 200 **in the project**. Only a clone dry-run is done: PASS WITH LIMITATION. Whether the clone result may stand in for a project run is an open owner decision (see clone equivalence above).
+- [x] Side-effect audit (S21)
+- [x] Documentation updated (G10, this entry)
+- [ ] G11: commit the G8 files and the G10 documentation (requires separate approval)
+- [ ] S24: completion report and owner acceptance
+- [ ] Browser rendering of fonts, including the Ң ң fallback: **UNVERIFIED** (no browser test in Phase 04)
+
 ## Phase tracking
 | Phase | Name | Status | Notes |
 |---|---|---|---|
@@ -191,7 +335,7 @@ The read-only final audit (2026-11-15) returned NOT READY with blockers B1–B4.
 | 01 | Product Strategy and Content Discovery | DONE | Strategy, sitemap, inventory, and content gaps documented. |
 | 02 | Visual Research and Design Direction | DONE | Direction documented from owner specification; no separate reference screenshots were available. |
 | 03 | Design System | DONE | Tokens, component rules, responsive system, states, and motion handoff documented. |
-| 04 | Application Foundation | BLOCKED | Next.js/React/TypeScript foundation drafted; npm registry reachable as of 2026-11-14, install not yet attempted in Phase 04; dependencies, font loading, dev server, type check, lint, and production build remain unverified. Partial `node_modules/` found (D-008); Git initialization added to scope (D-009). |
+| 04 | Application Foundation | IN PROGRESS (since 2026-11-15) | Approved by `APPROVE PHASE 04` on 2026-11-15. Verified: install (G6), native binaries (S17), type check, lint, build (G9), `next start` (S20b-start). `next dev`: clone dry-run PASS WITH LIMITATION only; project run not done. Remaining: S20b-dev decision, G11 commit, S24. Browser font rendering UNVERIFIED. See "Phase 04 — execution log". Earlier note (history, superseded 2026-11-18): "BLOCKED … install not yet attempted in Phase 04; dependencies, font loading, dev server, type check, lint, and production build remain unverified. Partial `node_modules/` found (D-008); Git initialization added to scope (D-009)." |
 | 05 | Core Design Implementation | NOT STARTED | — |
 | 06 | Projects and Case Study System | NOT STARTED | CodeBilim needs evidence review. |
 | 07 | Engineering Showcase | NOT STARTED | — |
@@ -206,6 +350,15 @@ See `CONTENT_FACTS.md`. In particular, CodeBilim's supplied stack and features a
 
 ## Current blockers
 Phase 04 was originally blocked by npm registry access: an online install waited without output and was stopped; an offline install confirmed required package metadata was not cached (`ENOTCACHED`). A partial, non-functional `node_modules/` now exists (D-008). As of 2026-11-14 19:09 (Asia/Bishkek) the registry is reachable (`curl` HTTP 200; `npm view` works); installation has not been attempted in Phase 04. Later case study and content claims depend on CodeBilim evidence, owner contribution details, screenshots, and owner-confirmed contact/experience facts.
+
+**Update 2026-11-18 (G10):** the paragraph above is kept as history. The registry and `node_modules/` blockers were resolved in Phase 04 (G6). The current open items for Phase 04 are:
+- the `next dev` check in the project; only a clone dry-run is done (PASS WITH LIMITATION), and the owner's decision is pending;
+- G11, the commit of the G8 files and these documents;
+- S24, the completion report;
+- browser font rendering, which is UNVERIFIED;
+- the Phase 04 scratch evidence, lost on 2026-11-18, which cannot be re-checked.
+
+The content dependencies above are unchanged.
 
 ## Phase 00 completion checklist
 - [x] Confirm workspace root and empty state
@@ -258,3 +411,10 @@ Phase 04 was originally blocked by npm registry access: an online install waited
 
 ## Next phase preview
 Phase 04 (Application Foundation, BLOCKED) resumes only on `APPROVE PHASE 04`: inspect state, confirm `node_modules/` cleanup with owner, check registry access and resolve real package versions, install to produce a lockfile, initialize Git, then verify dev server, type check, lint, and production build. Cleanup or deletion of `node_modules/` requires its own explicit owner approval within Phase 04. Phases 01–03 stay closed unless the owner requests corrections.
+
+**Update 2026-11-18 (G10):** the paragraph above is kept as history. Phase 04 is in progress. Its remaining steps are:
+1. the owner's decision on S20b-dev, the `next dev` check in the project;
+2. G11, the commit of the G8 source changes and the G10 documentation, which needs separate approval;
+3. S24, the completion report.
+
+Phase 04 is not complete until the owner accepts it. Phase 05 has not started.
