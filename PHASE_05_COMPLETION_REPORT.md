@@ -4,6 +4,7 @@
 - **Approval:** `APPROVE PHASE 05`, 2026-11-18 19:36 (Asia/Bishkek)
 - **Report date:** 2026-11-18
 - **Status:** The implementation is committed and this completion report is delivered. **Owner acceptance is pending.** This report does not declare Phase 05 accepted.
+- **Acceptance (added 2026-11-18):** the owner accepted Phase 05 with the decision `PHASE 05 ACCEPTED` (21:49 Asia/Bishkek). The status is recorded as **ACCEPTED WITH DOCUMENTED LIMITATIONS**. All three acceptance criteria remain PARTIAL, and the limitations and deferred sections below are unchanged.
 
 ## Scope (owner decisions D-017–D-021)
 - **Implemented:** Hero, Introduction and Selected work (CodeBilim preview), with a site header and footer.
@@ -106,9 +107,12 @@ Rows are in chronological order. The P5-E clone build ran before P5-F; the P5-E 
 4. External URLs (the CodeBilim live site and repository) were not checked for reachability.
 5. The production build in the project was verified at file level only (P5-I), not in a browser.
 6. Owner acceptance of Phase 05 is pending.
+   *Resolved 2026-11-18 21:49: the owner accepted Phase 05 (ACCEPTED WITH DOCUMENTED LIMITATIONS).*
 
 ## Next phase
 Phase 06 has not started. It requires owner acceptance of Phase 05 and then the exact command `APPROVE PHASE 06`. This report does not commit to any Phase 06 work.
+
+*Update 2026-11-18: Phase 05 was accepted with documented limitations. Phase 06 still requires `APPROVE PHASE 06` and has not started.*
 
 **Roadmap preview only** (`PROJECT_PLAN.md`, Phase 06 — Projects and Case Study System):
 - project overview;

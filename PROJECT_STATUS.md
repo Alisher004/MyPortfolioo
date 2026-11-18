@@ -3,10 +3,12 @@
 - **Project:** ALISHER.DEV
 - **Workspace:** `/Users/macintosh/Desktop/ALISHER.DEV`
 - **Governing instructions:** `CLAUDE.md` (D-007)
-- **Current phase:** 05 — Core Design Implementation: **IN PROGRESS**. Approved with `APPROVE PHASE 05` on 2026-11-18 at 19:36 (Asia/Bishkek).
-  - Done: P5-A through P5-F, and P5-G (documentation).
-  - Production build in the project (P5-E) PASS; post-build verification (P5-I) PASS. Both are recorded in "Phase 05 — execution log".
-  - Not done: the commit (separately approved) and the completion report.
+- **Current phase:** 05 — Core Design Implementation: **ACCEPTED WITH DOCUMENTED LIMITATIONS** (owner decision `PHASE 05 ACCEPTED`, 2026-11-18 21:49 Asia/Bishkek; approved with `APPROVE PHASE 05` on 2026-11-18 at 19:36).
+  - The status label follows the Phase 04 convention. It does **not** mean the acceptance criteria passed: all three remain **PARTIAL** as recorded.
+  - The limitations and the deferred sections (D-017) are unchanged. See "Phase 05 acceptance" below.
+  - Commits: `f2b3226a` (implementation and documentation), `e17e91de` (completion report). No remote, push or deploy.
+  - Phase 06 has not started; it requires `APPROVE PHASE 06`.
+  - *History (before acceptance): "**Current phase:** 05 — Core Design Implementation: **IN PROGRESS**. Approved with `APPROVE PHASE 05` on 2026-11-18 at 19:36 (Asia/Bishkek). Done: P5-A through P5-F, and P5-G (documentation). Production build in the project (P5-E) PASS; post-build verification (P5-I) PASS. Both are recorded in "Phase 05 — execution log". Not done: the commit (separately approved) and the completion report."*
   - *History (P5-G, superseded 2026-11-18): "P5-G (documentation) is in progress" and "Not done: the production `.next` in the project has not been rebuilt; the commit (P5-H) has not been made; the completion report has not been delivered."*
   - See "Phase 05 — execution log" below.
 - **Phase 04 (previous phase):** 04 — Application Foundation: **ACCEPTED WITH DOCUMENTED LIMITATIONS** (owner decision, 2026-11-18). **Not every acceptance criterion passed**:
@@ -18,7 +20,7 @@
 - **Earlier wording of the line above (S24, 2026-11-18, kept as history):** "COMPLETION REPORT DELIVERED, AWAITING OWNER ACCEPTANCE … Phase 04 is **not** declared complete."
 - **Earlier wording of the line above (G10, 2026-11-18, kept as history):** "IN PROGRESS … Not complete. Remaining: S20b-dev in the project (not run), G11 (commit), S24 (completion report)."
 - **Previous header (kept as history, superseded 2026-11-18):** "Current phase: 00 … ACCEPTED WITH DOCUMENTED DEVIATIONS … Phase 04 is next on the roadmap and requires a separate `APPROVE PHASE 04`" and "Next phase on the roadmap: 04 — Application Foundation: BLOCKED … Resumes only on `APPROVE PHASE 04`." Phase 00 remains ACCEPTED WITH DOCUMENTED DEVIATIONS (2026-11-15).
-- **Progress:** Phases 01–03 treated as completed work under Option A; Phase 00 accepted with documented deviations (2026-11-15); Phase 04 accepted with documented limitations (2026-11-18); Phase 05 in progress (since 2026-11-18); no overall percentage claimed.
+- **Progress:** Phases 01–03 treated as completed work under Option A; Phase 00 accepted with documented deviations (2026-11-15); Phase 04 accepted with documented limitations (2026-11-18); Phase 05 accepted with documented limitations (2026-11-18); no overall percentage claimed.
 - **Last updated:** 2026-11-18 (Asia/Bishkek)
 
 ## Discovery
@@ -660,6 +662,35 @@ The project's fingerprints were unchanged. In the clone, `next start` added 6 ro
 
 *Earlier open-items list (P5-G, kept as history):* 1. the decision on the production `.next` and `.next/dev`; 2. the commit (P5-H); 3. the completion report.
 
+*Update 2026-11-18 (acceptance):* the commit (`f2b3226a`) and the completion report (`e17e91de`) are done, and Phase 05 was accepted with documented limitations. Item 3 (the backup and `p5j/`) remains an open owner decision.
+
+## Phase 05 acceptance — 2026-11-18
+**Owner decision:** `PHASE 05 ACCEPTED` (21:49 Asia/Bishkek). The status is recorded as **ACCEPTED WITH DOCUMENTED LIMITATIONS**, following the Phase 04 convention. The label does not mean that the acceptance criteria passed.
+
+**Not every acceptance criterion passed.** This acceptance does not turn any limitation into a PASS.
+
+### Acceptance criteria at acceptance (`PROJECT_PLAN.md`, Phase 05)
+| Criterion | Status | Main limitation |
+|---|---|---|
+| Main sections work across viewport sizes | **PARTIAL** | Implemented sections only (D-017); Chromium and the clone build only |
+| Navigation is accessible | **PARTIAL** | Keyboard and focus checked in Chromium; no screen reader; contrast not measured |
+| No obvious visual/functional defects | **PARTIAL** | Chromium only; 1024×768 and 768×1024 by layout metrics only; no real devices; external URLs not checked |
+
+Evidence: `PHASE_05_COMPLETION_REPORT.md` ("Acceptance criteria").
+
+### Limitations carried forward (unchanged)
+- Deferred (D-017): Experience, About and Contact (phase to be approved separately); Engineering preview (Phase 07).
+- Not tested: Safari/WebKit, Firefox, real mobile devices and touch, screen readers, contrast measurement, reachability of the external URLs.
+- The project's production build was verified at file level only (P5-I), not in a browser.
+
+### Artefacts — no action taken
+- `.next/dev` (149 files, `684bf74388bbd15d`) is kept.
+- The production `.next` backup (`94b6196ad91491ef`) and the empty folder `p5j/` remain in the agent scratch directory.
+- Their handling is a separate owner decision.
+
+### Next phase
+Phase 06 — Projects and Case Study System has **not started**. It starts only with the exact command `APPROVE PHASE 06`.
+
 ## Phase tracking
 | Phase | Name | Status | Notes |
 |---|---|---|---|
@@ -668,7 +699,7 @@ The project's fingerprints were unchanged. In the clone, `next start` added 6 ro
 | 02 | Visual Research and Design Direction | DONE | Direction documented from owner specification; no separate reference screenshots were available. |
 | 03 | Design System | DONE | Tokens, component rules, responsive system, states, and motion handoff documented. |
 | 04 | Application Foundation | ACCEPTED WITH DOCUMENTED LIMITATIONS (2026-11-18) | Not every acceptance criterion passed: project `next dev` BLOCKED (clone-only PASS WITH LIMITATION); glyph criterion met only through a fallback (verified in Chromium on macOS only); `/tmp/.x` deviation. See "Phase 04 acceptance". Earlier status (S24, history): "COMPLETION REPORT DELIVERED — AWAITING OWNER ACCEPTANCE (2026-11-18)". Approved by `APPROVE PHASE 04` on 2026-11-15. Verified: install (G6), native binaries (S17), type check, lint, build (G9), `next start` (S20b-start). `next dev`: clone dry-run PASS WITH LIMITATION only; project run not done. G11 commit `e08db9a8`. S24 report delivered. Not declared complete. Browser font rendering UNVERIFIED. Earlier status (G10, 2026-11-18, history): "IN PROGRESS (since 2026-11-15) … Remaining: S20b-dev decision, G11 commit, S24." See "Phase 04 — execution log". Earlier note (history, superseded 2026-11-18): "BLOCKED … install not yet attempted in Phase 04; dependencies, font loading, dev server, type check, lint, and production build remain unverified. Partial `node_modules/` found (D-008); Git initialization added to scope (D-009)." |
-| 05 | Core Design Implementation | IN PROGRESS (since 2026-11-18) | Approved by `APPROVE PHASE 05` on 2026-11-18 at 19:36. Home page implemented in the project (uncommitted). Clone build and Chromium checks PASS. Production build in the project PASS (P5-E, BUILD_ID `VihWjTG9u-oz0jTVPqxj4`); post-build verification PASS (P5-I). Remaining: the commit and the completion report. See "Phase 05 — execution log". Earlier wording (P5-G, history): "P5-G (documentation) in progress … The project's production `.next` has **not** been rebuilt." Earlier status (history): "NOT STARTED". |
+| 05 | Core Design Implementation | ACCEPTED WITH DOCUMENTED LIMITATIONS (2026-11-18) | Owner decision `PHASE 05 ACCEPTED` (21:49). Acceptance criteria 3/3 PARTIAL (not PASS); deferred sections (D-017) and the untested areas unchanged. Commits `f2b3226a`, `e17e91de`; no push or deploy. See "Phase 05 acceptance". Earlier status (history): "IN PROGRESS (since 2026-11-18) | Approved by `APPROVE PHASE 05` on 2026-11-18 at 19:36. Home page implemented in the project (uncommitted). Clone build and Chromium checks PASS. Production build in the project PASS (P5-E, BUILD_ID `VihWjTG9u-oz0jTVPqxj4`); post-build verification PASS (P5-I). Remaining: the commit and the completion report. See "Phase 05 — execution log". Earlier wording (P5-G, history): "P5-G (documentation) in progress … The project's production `.next` has **not** been rebuilt." Earlier status (history): "NOT STARTED"." |
 | 06 | Projects and Case Study System | NOT STARTED | CodeBilim needs evidence review. |
 | 07 | Engineering Showcase | NOT STARTED | — |
 | 08 | Motion and Micro-interactions | NOT STARTED | — |
@@ -704,6 +735,8 @@ The content dependencies above are unchanged.
 The content gaps (Experience, About, Contact, screenshots, verified CodeBilim facts) remain, per D-017 and D-018.
 
 **Update 2026-11-18 (after P5-E/P5-I):** the production `.next` blocker is resolved: the project build passed (BUILD_ID `VihWjTG9u-oz0jTVPqxj4`) and the post-build verification passed. `.next/dev` is still kept unchanged. The P5-C files and the Phase 05 documentation are still uncommitted.
+
+**Update 2026-11-18 (acceptance):** Phase 05 is ACCEPTED WITH DOCUMENTED LIMITATIONS (owner decision `PHASE 05 ACCEPTED`; criteria PARTIAL). No Phase 05 blocker is pending. The content gaps (D-017, D-018) remain.
 
 ## Phase 00 completion checklist
 - [x] Confirm workspace root and empty state
@@ -769,6 +802,8 @@ Phase 04 is not complete until the owner accepts it. Phase 05 has not started.
 **Update 2026-11-18 (acceptance):** Phase 04 was accepted with documented limitations, and S20b-dev was settled by option (a). Next: Phase 05 — Core Design Implementation, only with the exact command `APPROVE PHASE 05`. It has not started.
 
 **Update 2026-11-18 (after P5-E/P5-I):** the production `.next` was rebuilt and verified (PASS). The remaining Phase 05 steps are the commit (separately approved) and the completion report. Phase 06 has not started. The P5-G list below is kept as history.
+
+**Update 2026-11-18 (acceptance):** Phase 05 was accepted with documented limitations (owner decision `PHASE 05 ACCEPTED`). Next: Phase 06 — Projects and Case Study System, only with the exact command `APPROVE PHASE 06`. It has not started.
 
 **Update 2026-11-18 (P5-G):** Phase 05 was approved at 19:36 and is in progress. Remaining:
 - the decision on the project's production `.next` and `.next/dev`;

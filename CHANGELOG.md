@@ -194,3 +194,9 @@ Meaningful project-control and product changes, in chronological order (oldest f
   - No file changed during the audit.
 - This entry updates `PROJECT_STATUS.md` and this file only. `DECISIONS.md` is unchanged: no new decision was needed, because D-021 already requires the separate approval that this build received.
 - No commit, push or deploy. Phase 05 remaining steps: the commit and the completion report.
+
+## 2026-11-18 — Phase 05 accepted with documented limitations
+- Owner decision `PHASE 05 ACCEPTED` (21:49 Asia/Bishkek), after commits `f2b3226a` (implementation and documentation) and `e17e91de` (completion report). The status is recorded as ACCEPTED WITH DOCUMENTED LIMITATIONS, as for Phase 04; this does not mean the criteria passed.
+- All three acceptance criteria remain PARTIAL. The deferred sections (D-017) and the untested areas (other browsers, real devices, screen readers, contrast, external URLs, browser check of the project build) are unchanged.
+- `.next/dev`, the production `.next` backup and the empty scratch folder `p5j/` are unchanged; no action was taken.
+- Only the documentation changed. No remote, push or deploy. Phase 06 has not started.
