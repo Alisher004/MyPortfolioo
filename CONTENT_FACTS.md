@@ -32,6 +32,39 @@ These are supplied content directions; confirm final copy during the content pha
 - **Live URL:** not checked (**NOT VERIFIED**).
 - **Owner's role:** the owner states that they built CodeBilim alone. This is owner-stated and **NOT VERIFIED**.
 - **Result:** no CodeBilim fact above is verified. CodeBilim is unpublished in the portfolio (D-022).
+  *Superseded 2026-11-19 by D-024; see the next section.*
+
+## Owner-supplied facts — Job-ready V1 (2026-11-19)
+The owner supplied the facts below as the source of truth for the portfolio. They are **owner-stated**: none was verified from source code. Link reachability was checked on 2026-11-19 with HTTP requests, with no sign-in or personal data.
+
+- **Positioning:** "Frontend Developer | React | Next.js". The owner is growing toward senior-level work and is not presented as senior.
+- **Experience:**
+  - Edubot, Sep 2024 – Jan 2025: joined as an intern; Team Lead from the second month; led a team of 10.
+  - Okurmen IT Academy, Jan 2025 – Aug 2026: programming / IT instructor; taught more than 180 students; some former students found IT jobs or freelance work (owner's report).
+  - IT-Adis, Aug 2026 – Nov 2026: programming instructor.
+- **CodeBilim** (`codebilim.com`, active and evolving):
+  - created independently; React frontend; the owner also built the backend;
+  - the owner bought and connected the domain and set up Google indexing;
+  - courses in programming fundamentals, frontend, Python, Django and databases, mainly in Kyrgyz and Russian, with free and paid content; more are planned.
+- **AdBook** (`adbook-mu.vercel.app`, in progress, not in production): a social network for book lovers built with Next.js; the owner first built the frontend alone and now leads both frontend and backend.
+- **Smaller websites:** Tour, Test Okurmen, Lovio and Bahatactical. Role and stack are not stated.
+- **Contact:** email, LinkedIn and GitHub as supplied by the owner (values in `src/content/profile.ts`).
+
+**Link checks (2026-11-19):**
+
+| Link | Result |
+|---|---|
+| `codebilim.com` | HTTP 200, title "КодБилим". The page carries a `google-site-verification` meta tag. `/robots.txt` and `/sitemap.xml` return the app's HTML page, not robots or sitemap files |
+| `adbook-mu.vercel.app` | HTTP 200, redirects to `/login` |
+| `learning.edubot.it.com` | HTTP 200 |
+| `test-okurmen.vercel.app` | HTTP 200 |
+| `tour-three-phi.vercel.app` | HTTP 200 |
+| `lovio-azure.vercel.app` | HTTP 200 |
+| GitHub profile | HTTP 200 |
+| `bahatactical.com` | Connection failed; listed without a link |
+| LinkedIn | HTTP 999 (blocks automated requests); **NOT VERIFIED** and kept as supplied |
+
+**Not yet supplied:** project screenshots; the portfolio's public URL.
 
 ## Verified by local workspace inspection
 - Initial project workspace was empty.

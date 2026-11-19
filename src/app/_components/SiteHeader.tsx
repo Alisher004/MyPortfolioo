@@ -1,25 +1,29 @@
 // Site header (D-020): wordmark + primary navigation. Server Component, no client JS.
-// The Work link appears only when at least one project is published (P6-REPLAN).
+// Navigation lists only destinations with real content (P6-REPLAN, Job-ready V1); on narrow screens the
+// links wrap below the wordmark instead of using a JavaScript disclosure menu (D-023).
 import Link from 'next/link';
-import { getPublishedProjects } from '@/content/projects';
+import { getNavLinks } from '@/content/sections';
+import { site } from '@/content/site';
 
 export function SiteHeader() {
-  const hasPublishedProjects = getPublishedProjects().length > 0;
+  const navLinks = getNavLinks();
 
   return (
     <header className="site-header">
       <div className="container site-header__inner">
         <Link className="wordmark" href="/">
-          ALISHER.DEV
+          {site.name}
         </Link>
-        {hasPublishedProjects ? (
+        {navLinks.length > 0 ? (
           <nav className="site-nav" aria-label="Primary">
             <ul className="site-nav__list">
-              <li>
-                <Link className="text-link" href="/projects">
-                  Work
-                </Link>
-              </li>
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link className="text-link" href={link.href}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
         ) : null}

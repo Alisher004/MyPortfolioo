@@ -3,7 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPublishedProject, getPublishedProjects } from '@/content/projects';
-import { ProjectLinks, ProjectMedia } from '../../_components/ProjectFeature';
+import { canonicalFor } from '@/content/site';
+import { ProjectFacts, ProjectLinks, ProjectMedia } from '../../_components/ProjectFeature';
 
 // Case study (Phase 06). Only published projects get a page; sections without content are not rendered.
 type CaseStudyPageProps = {
@@ -20,7 +21,9 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
   const { slug } = await params;
   const project = getPublishedProject(slug);
 
-  return project ? { title: project.title, description: project.summary } : {};
+  return project
+    ? { title: project.title, description: project.summary, alternates: canonicalFor(`/projects/${project.slug}`) }
+    : {};
 }
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
@@ -37,8 +40,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         <Link className="text-link" href="/projects">
           All projects
         </Link>
+        {project.status ? (
+          <p className="project__meta case-study__status">
+            <span className="project__status">{project.status}</span>
+          </p>
+        ) : null}
         <h1 className="case-study__title">{project.title}</h1>
         {project.summary ? <p className="intro__text">{project.summary}</p> : null}
+        <ProjectFacts project={project} />
         <ProjectLinks project={project} />
         <div className="case-study__media">
           <ProjectMedia project={project} sizes="(min-width: 1240px) 1240px, 100vw" />

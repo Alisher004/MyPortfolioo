@@ -2,7 +2,7 @@
 // genuine image, or a labeled placeholder; never a synthetic screenshot. Server Component.
 import Image from 'next/image';
 import Link from 'next/link';
-import type { Project } from '@/content/projects';
+import { additionalWork, type Project } from '@/content/projects';
 
 // Preview image, or the neutral placeholder when no owner-supplied image exists.
 export function ProjectMedia({ project, sizes }: { project: Project; sizes: string }) {
@@ -39,7 +39,7 @@ export function ProjectLinks({ project }: { project: Project }) {
       {project.liveUrl ? (
         <li>
           <a className="text-link" href={project.liveUrl}>
-            Live demo
+            {project.liveLabel ?? 'Live demo'}
           </a>
         </li>
       ) : null}
@@ -51,6 +51,58 @@ export function ProjectLinks({ project }: { project: Project }) {
         </li>
       ) : null}
     </ul>
+  );
+}
+
+// Role and confirmed stack, shown on the card and the case study.
+export function ProjectFacts({ project }: { project: Project }) {
+  if (!project.role && !project.stack?.length) {
+    return null;
+  }
+
+  return (
+    <dl className="project__facts">
+      {project.role ? (
+        <div>
+          <dt>Role</dt>
+          <dd>{project.role}</dd>
+        </div>
+      ) : null}
+      {project.stack?.length ? (
+        <div>
+          <dt>Stack</dt>
+          <dd>{project.stack.join(', ')}</dd>
+        </div>
+      ) : null}
+    </dl>
+  );
+}
+
+// Compact list of smaller website work (no case studies). Renders nothing when empty.
+export function AdditionalWorkList() {
+  if (additionalWork.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="additional-work">
+      <h3 className="additional-work__title">Additional work</h3>
+      <p className="additional-work__intro">Smaller websites and landing pages built to order.</p>
+      <ul className="additional-work__list">
+        {additionalWork.map((item) => (
+          <li key={item.title}>
+            {item.url ? (
+              <a className="text-link" href={item.url}>
+                {item.title}
+              </a>
+            ) : (
+              <span className="additional-work__unlinked">{item.title}</span>
+            )}
+            {item.note ? <span className="additional-work__note">{item.note}</span> : null}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -68,6 +120,7 @@ export function ProjectFeature({ project, index, headingLevel: Heading }: Projec
       <div className="project__body">
         <p className="project__meta">
           <span>Project {index}</span>
+          {project.status ? <span className="project__status">{project.status}</span> : null}
         </p>
         <Heading id={titleId} className="project__title">
           {/* Stretched link: the whole card opens the case study without nesting links. */}
@@ -76,6 +129,7 @@ export function ProjectFeature({ project, index, headingLevel: Heading }: Projec
           </Link>
         </Heading>
         {project.summary ? <p className="project__purpose">{project.summary}</p> : null}
+        <ProjectFacts project={project} />
         <ProjectLinks project={project} />
       </div>
       <div className="project__media">

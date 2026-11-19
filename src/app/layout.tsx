@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
+import { profile } from '@/content/profile';
+import { site } from '@/content/site';
 import { SiteFooter } from './_components/SiteFooter';
 import { SiteHeader } from './_components/SiteHeader';
 import {
@@ -35,13 +37,24 @@ const fontVariableClasses = [
   jetbrainsMonoCyrillicExt.variable,
 ].join(' ');
 
+const defaultTitle = `${site.name} — ${profile.role}`;
+
+// `metadataBase` is set only once `site.url` is configured (src/content/site.ts). Canonical URLs are
+// set per page (canonicalFor), so 404 pages and other routes never point at the home page.
 export const metadata: Metadata = {
+  ...(site.url ? { metadataBase: new URL(site.url) } : {}),
   title: {
-    default: 'ALISHER.DEV — Frontend Developer',
-    template: '%s — ALISHER.DEV',
+    default: defaultTitle,
+    template: `%s — ${site.name}`,
   },
-  description:
-    'Frontend developer focused on building meaningful digital products through thoughtful engineering, clean architecture, and purposeful design.',
+  description: profile.introduction,
+  openGraph: {
+    type: 'website',
+    siteName: site.name,
+    title: defaultTitle,
+    description: profile.introduction,
+    locale: 'en',
+  },
 };
 
 export const viewport: Viewport = {

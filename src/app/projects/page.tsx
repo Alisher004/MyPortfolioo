@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getPublishedProjects } from '@/content/projects';
-import { ProjectFeature } from '../_components/ProjectFeature';
+import { canonicalFor } from '@/content/site';
+import { AdditionalWorkList, ProjectFeature } from '../_components/ProjectFeature';
 
 // Projects index (Phase 06). Not shown while no project is published (P6-REPLAN).
 // Keep the 404 title explicit when the projects index is unavailable.
 export function generateMetadata(): Metadata {
   return getPublishedProjects().length > 0
-    ? { title: 'Projects' }
+    ? { title: 'Projects', alternates: canonicalFor('/projects') }
     : { title: 'Page not found' };
 }
 
@@ -32,6 +33,7 @@ export default function ProjectsPage() {
             />
           ))}
         </div>
+        <AdditionalWorkList />
       </div>
     </main>
   );

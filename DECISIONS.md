@@ -236,3 +236,42 @@ Record important product, design, and technical decisions with context and statu
   - The public site shows no project.
   - Phase 06 builds and browser checks ran only in the scratch copy, each separately approved, with the D-014 and D-021 controls (`build.sb`, `serve.sb`, `env -i`). D-021 is not widened by this decision.
   - The unpublished CodeBilim entry is included in the server-side bundle, not in browser-delivered files.
+
+## D-023 — Job-ready V1: one workstream, content files and no-JS navigation
+- **Status:** Accepted (owner authorisation "JOB-READY V1 — EXECUTION AUTHORIZED", 2026-11-19).
+- **Context:**
+  - The owner needs a job-application-ready portfolio quickly.
+  - The remaining essential work spans Phases 06, 07, 09, 10, 11 and 12.
+- **Decision:**
+  - **Workstream:** the essential remaining work is done as one approved workstream (Job-ready V1). Ordinary implementation, test and documentation tasks inside it need no per-step approval.
+  - **Still separately approved:** commit, push, deploy, remote and hosting changes, and rebuilding the project's production `.next`. This keeps D-015 and D-021 in force.
+  - **Scope:** no CMS, admin UI or database. CodeBilim stays outside the workstream and unpublished (D-022).
+  - **Content files:** personal and site content lives in typed files under `src/content/`:
+    - `profile.ts`: name, role, headline, introduction, about, experience, contact;
+    - `projects.ts`;
+    - `engineering.ts`;
+    - `site.ts`: public URL.
+
+    Pages derive what to show from them (`sections.ts`). Empty content hides its section and navigation link, and no placeholder text stands in for missing facts.
+  - **Navigation:** the header lists only destinations with content. Under 640px the links wrap below the wordmark. This replaces the JavaScript disclosure menu suggested in `DESIGN_SYSTEM.md` and keeps D-020's "no client-side JavaScript".
+  - **SEO:** `metadataBase`, canonical URLs and sitemap entries are emitted only when `site.url` is set. Canonical URLs are per page.
+  - **Tests (D-013):** Vitest and Playwright are deferred beyond Job-ready V1. Verification uses type check, lint, build and scripted Chromium checks. This was approved as deferrable in the Job-ready V1 plan.
+- **Consequences:**
+  - Until the owner supplies content, the public site still shows only the hero, Introduction and footer.
+  - Phases 07–12 are not declared complete by this decision.
+
+## D-024 — Owner-supplied facts as the content source; CodeBilim and AdBook published
+- **Status:** Accepted (owner instruction "JOB-READY V1 — WORKSTREAM 2", 2026-11-19). It supersedes the **publication** part of D-022 for CodeBilim.
+- **Context:**
+  - The owner supplied their positioning, experience timeline, contact details and project facts, and asked that they be used as the source of truth.
+  - The CodeBilim source code is still not accessible, and no AdBook source was provided.
+- **Decision:**
+  - **Profile:** positioning "Frontend Developer | React | Next.js". The owner is not presented as senior. About, Experience (Edubot, Okurmen IT Academy, IT-Adis) and Contact (email, LinkedIn, GitHub) come from the owner's statement.
+  - **CodeBilim:** `published: true` and `featured: true`, status "Active product", at its new domain `codebilim.com`. AdBook is also published and featured, with status "In progress", and its preview link is labelled as requiring sign-in.
+  - **Stack:** only technologies stated by the owner are listed (CodeBilim: React; AdBook: Next.js). Backend technologies are not named.
+  - **Smaller websites:** Tour, Lovio and Bahatactical are listed compactly as "Additional work", with no case studies and no role or stack claims. Test Okurmen is linked from the Okurmen IT Academy entry instead of being repeated. Bahatactical is listed without a link because it could not be reached on 2026-11-19.
+  - **Engineering notes:** limited to owner-stated facts, namely end-to-end ownership of CodeBilim and the frontend-to-full-stack path on AdBook. No architecture, security or performance claims are made without source evidence.
+  - **Screenshots:** none supplied yet. The placeholder stays, and no screenshot is invented.
+- **Consequences:**
+  - The facts are **owner-stated**, not independently verified from source code. `CONTENT_FACTS.md` records them as such.
+  - D-022's other rules stay in force: unverified or unreachable links are not shown; images need alt text and dimensions; the same-tab rule of D-020 applies.

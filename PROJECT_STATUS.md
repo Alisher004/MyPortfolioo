@@ -3,9 +3,11 @@
 - **Project:** ALISHER.DEV
 - **Workspace:** `/Users/macintosh/Desktop/ALISHER.DEV`
 - **Governing instructions:** `CLAUDE.md` (D-007)
+- **Current work:** **Job-ready V1** (owner authorisation 2026-11-19; D-023): one approved workstream that combines the remaining essential work of Phases 06, 07, 09, 10, 11 and 12. See "Job-ready V1 — execution log". Commit, push, deploy, remote and hosting changes still need separate approval.
 - **Current phase:** 06 — Projects and Case Study System: **IN PROGRESS** (approved with `APPROVE PHASE 06` on 2026-11-18).
-  - Done: P6-G (implementation, 8 files, uncommitted), the P6-H0 synchronisations, the P6-H1–H4 checks in the scratch copy (final runs PASS, 2026-11-18), and P6-K (this documentation update, 2026-11-19).
-  - Not done: P6-L (final audit, READ-ONLY), P6-M (commit, separately approved), the Phase 06 completion report and owner acceptance.
+  - Done: P6-G, the P6-H0 synchronisations, the P6-H1–H4 checks in the scratch copy (final runs PASS, 2026-11-18), P6-K, P6-L (final audit, PASS), P6-M (commit `2e066e0`, 2026-11-19) and the P6-H1 negative type test (PASS, 2026-11-19). The published-project path was verified in Job-ready V1 (scratch fixture, 2026-11-19).
+  - Not done: the Phase 06 completion report and owner acceptance.
+  - *History (P6-K wording, superseded 2026-11-19): "Done: P6-G (implementation, 8 files, uncommitted), the P6-H0 synchronisations, the P6-H1–H4 checks in the scratch copy (final runs PASS, 2026-11-18), and P6-K (this documentation update, 2026-11-19). Not done: P6-L (final audit, READ-ONLY), P6-M (commit, separately approved), the Phase 06 completion report and owner acceptance."*
   - CodeBilim is unpublished (`published: false`, `featured: false`); no project is shown publicly. The criterion "Accurate, structured case studies" is **NOT MET** by owner decision (P6-REPLAN).
   - See "Phase 06 — execution log" below.
 - **Phase 05 (previous phase):** 05 — Core Design Implementation: **ACCEPTED WITH DOCUMENTED LIMITATIONS** (owner decision `PHASE 05 ACCEPTED`, 2026-11-18 21:49 Asia/Bishkek; approved with `APPROVE PHASE 05` on 2026-11-18 at 19:36). *(Until P6-K this line was labelled "**Current phase:**".)*
@@ -701,6 +703,8 @@ Phase 06 — Projects and Case Study System has **not started**. It starts only 
 ## Phase 06 — execution log (recorded 2026-11-19, P6-K)
 Phase 06 was approved with `APPROVE PHASE 06` on 2026-11-18. Every step below was approved separately. Nothing in Phase 06 is committed; no push, deploy or remote.
 
+*Update 2026-11-19:* the sentence above describes the state at P6-K. The 8 code files and the P6-K documents were committed in `2e066e0` (P6-M). No push, deploy or remote.
+
 ### P6-A and P6-REPLAN — owner decisions
 Recorded as D-022 (`DECISIONS.md`). In short:
 - CodeBilim is `published: false` and `featured: false`. It is not shown in the public interface, and `/projects/codebilim` is not published.
@@ -804,6 +808,92 @@ All checks ran in the scratch copy under `sandbox-exec` (`build.sb` or `serve.sb
 3. The Phase 06 completion report and owner acceptance.
 4. Untested: Safari/WebKit, Firefox, real devices, screen readers, contrast measurement beyond the computed wordmark and text ratios.
 
+### P6-L, P6-M and the negative type test (2026-11-19)
+- **P6-L** final audit (READ-ONLY): PASS, commit-ready. It noted that the `published: true` path had never been rendered (closed by the Job-ready V1 fixture check below).
+- **P6-M** commit `2e066e006c7b551ad51b39dd6b47fd9af4b97c6a` (`feat(portfolio): add phase 06 projects architecture`): exactly the 12 audited files; staged blobs matched the audited SHA-256 values; no Co-Authored-By; no push.
+- **P6-H1 negative type test:** PASS.
+  - A temporary scratch file with two `@ts-expect-error` cases was type-checked once with `tsc --noEmit --incremental false` (sandboxed): exit 0, no output.
+  - The cases were an image without `imageAlt`/`imageWidth`/`imageHeight`, and a gallery image without `alt`. Both directives were consumed, so both errors are enforced, and the complete object compiled.
+  - The fixture was removed and the scratch source manifest returned to `cf60b212676f5d2b`.
+- **Remaining:** items 1 and 2 above are done. Item 3 (completion report, acceptance) remains open; item 4 is unchanged.
+
+## Job-ready V1 — execution log (2026-11-19)
+- **Authorisation:**
+  - The owner authorised the Job-ready V1 workstream as one continuous scope: profile sections, data-driven projects, Engineering, polish, SEO essentials, QA and deployment readiness (D-023).
+  - Commit, push, deploy, remote and hosting changes are excluded and need separate approval.
+  - CodeBilim is outside this workstream and stays unpublished (D-022).
+- **Workstream 1 — profile, About, Experience, Contact (uncommitted):**
+  - New `src/content/profile.ts` is the single source for name, role, headline, introduction, `about`, `experience` and `contact`. The existing owner-supplied copy moved there unchanged from `page.tsx`, `layout.tsx` and `SiteFooter.tsx`.
+  - `about`, `experience` and `contact` are empty: no owner content has been supplied yet.
+  - New `src/content/sections.ts` derives the visible home sections and the header links from the content. A section and its link appear only when real content exists. Section labels are numbered in order of display.
+  - The home page renders Introduction, Selected work, Engineering, About, Experience and Contact from the content files. The header and footer read from the same files.
+- **Workstream 3 — Engineering (structure only):** new `src/content/engineering.ts` (empty). A note links to a case study only when that project is published.
+- **Workstream 5 — SEO essentials:**
+  - new `src/content/site.ts`, with `url` unset until hosting is decided;
+  - `metadataBase` and per-page canonical URLs are set only when `url` is set; 404 pages have no canonical;
+  - Open Graph site name, title and description;
+  - `robots.txt` (sitemap line only with a URL), `sitemap.xml` (empty without a URL; published pages only), and `icon.svg` (a simple monogram, not product imagery).
+- **Workstream 4 — polish:**
+  - Shared `.home-section` styles; entry, prose and contact-list styles use the existing tokens.
+  - On screens under 640px the header links wrap below the wordmark instead of a JavaScript disclosure menu (D-023).
+- **Checks (scratch copy, sandboxed, no external network; code/config manifest equal to the project, 25/25):**
+  - TypeScript and ESLint: exit 0, no output.
+  - `next build`: exit 0. Routes: `/`, `/_not-found`, `/icon.svg`, `/projects`, `/projects/[slug]`, `/robots.txt`, `/sitemap.xml`.
+  - **Fixture run** (clearly labelled fake data, scratch only, removed afterwards). The content was About, two Experience entries, a contact email and two links, two Engineering notes, two published fixture projects (one with a `next/image` preview and gallery) and a site URL. Chromium, 6 routes × 3 viewports:
+    - all sections and header links rendered;
+    - the stretched card link and the external links were clickable (hit-test);
+    - `/_next/image` returned 200;
+    - the per-page canonical URLs were correct; robots and sitemap listed only published pages;
+    - CodeBilim stayed 404 and invisible;
+    - 0 JavaScript errors; no horizontal overflow, clipping or off-screen elements;
+    - the keyboard tab order followed the header links.
+
+    The first fixture run found that every page's canonical pointed at `/`. It was fixed by setting canonical per page, then re-verified.
+  - **Real-content run** (after restoring the project files): 4 routes × 3 viewports. The behaviour equals Phase 06: `/` 200, the three 404 routes with the custom page and "Page not found — ALISHER.DEV", no navigation (no content yet), 0 JavaScript errors, no overflow.
+  - Screenshots reviewed by eye:
+    - fixture home page at 390 and 1440, in the first fixture run (before the canonical fix and the narrower mobile link gap);
+    - real home page at 390.
+
+    All other screenshots were checked by metrics only.
+- **Not done or limits:**
+  - The project's production `.next` was not rebuilt (it is the Phase 05 build). Vercel builds from the repository, and the scratch build used identical code.
+  - Safari, Firefox, real devices and screen readers are not tested.
+  - On mobile, five header links wrap to two rows (header 133px with all sections present).
+- **Owner content still needed:** projects (title, summary, role, stack, status, public links, screenshots), About text, Experience entries, contact email or links, the public URL, and whether the positioning stays "Frontend Developer". See `RELEASE_CHECKLIST.md`.
+  *Update (Workstream 2): all supplied except screenshots and the public URL.*
+
+### Workstream 2 — real content (2026-11-19, uncommitted)
+- **Content:** owner-supplied facts entered in the content files (D-024; facts in `CONTENT_FACTS.md`):
+  - positioning "Frontend Developer | React | Next.js";
+  - About (3 paragraphs);
+  - Experience: IT-Adis, Okurmen IT Academy ("180+ students taught"), and Edubot ("Intern → Team Lead · team of 10");
+  - Contact: email, LinkedIn and GitHub.
+- **Projects:**
+  - CodeBilim (Active product) and AdBook (In progress) are published and featured, each with a case study (Overview, My role, Status);
+  - "Additional work" lists Tour, Lovio, and Bahatactical (no link: unreachable on 2026-11-19);
+  - two Engineering notes are based on owner-stated facts only.
+- **Model additions** (no new routes, no hardcoded project pages):
+  - project `status`, `role`, `stack` and `liveLabel`, plus an `additionalWork` list;
+  - experience `keyFact` and `link`.
+  - Case studies show the status, role and stack. Without a screenshot, the case-study placeholder is kept smaller.
+- **Link reachability** was checked by HTTP (results in `CONTENT_FACTS.md`). LinkedIn could not be verified (HTTP 999).
+- **Checks** (scratch, sandboxed; manifest 25/25 equal to the project):
+  - TypeScript and ESLint: exit 0.
+  - `next build`: exit 0, with `/projects/codebilim` and `/projects/adbook` statically generated.
+  - Chromium, 6 routes × 3 viewports:
+    - `/`, `/projects` and both case studies return 200; `/projects/unknown-slug` and `/not-a-real-route` return 404 with "Page not found — ALISHER.DEV";
+    - layout: no horizontal overflow, clipping or off-screen elements; background `#090909` everywhere;
+    - interactions: header links (Work → `/projects`, Contact → `#contact`), a card click opens the case study, external links are clickable above the stretched link, "All projects" and "Back to home" work, and both Engineering notes link to their case studies;
+    - 0 JavaScript errors and warnings, no external requests;
+    - `robots.txt`, `sitemap.xml` and `icon.svg` return 200.
+  - A first hit-test reported the AdBook link as covered. The cause was a harness limit (the link was outside the viewport); after scrolling it into view, the link tested clickable.
+- **Screenshots reviewed by eye:** home at 1440 and 390, the CodeBilim case study at 1440 (before the placeholder size change) and the AdBook case study at 390. Others were checked by metrics.
+- **Remaining:**
+  - project screenshots (the placeholder is shown);
+  - `site.url` once hosting is decided (canonical URLs and the sitemap stay empty until then);
+  - Bahatactical's link once it is reachable;
+  - commit, remote, push and deploy (each separately approved).
+
 ## Phase tracking
 | Phase | Name | Status | Notes |
 |---|---|---|---|
@@ -813,7 +903,7 @@ All checks ran in the scratch copy under `sandbox-exec` (`build.sb` or `serve.sb
 | 03 | Design System | DONE | Tokens, component rules, responsive system, states, and motion handoff documented. |
 | 04 | Application Foundation | ACCEPTED WITH DOCUMENTED LIMITATIONS (2026-11-18) | Not every acceptance criterion passed: project `next dev` BLOCKED (clone-only PASS WITH LIMITATION); glyph criterion met only through a fallback (verified in Chromium on macOS only); `/tmp/.x` deviation. See "Phase 04 acceptance". Earlier status (S24, history): "COMPLETION REPORT DELIVERED — AWAITING OWNER ACCEPTANCE (2026-11-18)". Approved by `APPROVE PHASE 04` on 2026-11-15. Verified: install (G6), native binaries (S17), type check, lint, build (G9), `next start` (S20b-start). `next dev`: clone dry-run PASS WITH LIMITATION only; project run not done. G11 commit `e08db9a8`. S24 report delivered. Not declared complete. Browser font rendering UNVERIFIED. Earlier status (G10, 2026-11-18, history): "IN PROGRESS (since 2026-11-15) … Remaining: S20b-dev decision, G11 commit, S24." See "Phase 04 — execution log". Earlier note (history, superseded 2026-11-18): "BLOCKED … install not yet attempted in Phase 04; dependencies, font loading, dev server, type check, lint, and production build remain unverified. Partial `node_modules/` found (D-008); Git initialization added to scope (D-009)." |
 | 05 | Core Design Implementation | ACCEPTED WITH DOCUMENTED LIMITATIONS (2026-11-18) | Owner decision `PHASE 05 ACCEPTED` (21:49). Acceptance criteria 3/3 PARTIAL (not PASS); deferred sections (D-017) and the untested areas unchanged. Commits `f2b3226a`, `e17e91de`; no push or deploy. See "Phase 05 acceptance". Earlier status (history): "IN PROGRESS (since 2026-11-18) | Approved by `APPROVE PHASE 05` on 2026-11-18 at 19:36. Home page implemented in the project (uncommitted). Clone build and Chromium checks PASS. Production build in the project PASS (P5-E, BUILD_ID `VihWjTG9u-oz0jTVPqxj4`); post-build verification PASS (P5-I). Remaining: the commit and the completion report. See "Phase 05 — execution log". Earlier wording (P5-G, history): "P5-G (documentation) in progress … The project's production `.next` has **not** been rebuilt." Earlier status (history): "NOT STARTED"." |
-| 06 | Projects and Case Study System | IN PROGRESS (since 2026-11-18) | Approved by `APPROVE PHASE 06`. P6-G implemented (8 files, uncommitted); P6-H1–H4 final runs PASS in the scratch copy (BUILD_ID `kidQ17zK7q5_Lp6SyTYjE`); P6-K documentation done. CodeBilim unpublished; "Accurate, structured case studies" NOT MET (owner decision). Remaining: P6-L audit, P6-M commit, completion report. See "Phase 06 — execution log". Earlier note (history): "NOT STARTED — CodeBilim needs evidence review." |
+| 06 | Projects and Case Study System | IN PROGRESS (since 2026-11-18) | *Update 2026-11-19:* P6-L PASS; P6-M commit `2e066e0`; negative type test PASS; published path verified by fixture in Job-ready V1. Remaining: completion report and acceptance. *P6-K note (history):* Approved by `APPROVE PHASE 06`. P6-G implemented (8 files, uncommitted); P6-H1–H4 final runs PASS in the scratch copy (BUILD_ID `kidQ17zK7q5_Lp6SyTYjE`); P6-K documentation done. CodeBilim unpublished; "Accurate, structured case studies" NOT MET (owner decision). Remaining: P6-L audit, P6-M commit, completion report. See "Phase 06 — execution log". Earlier note (history): "NOT STARTED — CodeBilim needs evidence review." |
 | 07 | Engineering Showcase | NOT STARTED | — |
 | 08 | Motion and Micro-interactions | NOT STARTED | — |
 | 09 | Content Completion | NOT STARTED | Owner facts/links may be required. |
@@ -855,6 +945,8 @@ The content gaps (Experience, About, Contact, screenshots, verified CodeBilim fa
 - CodeBilim evidence: the repository was not reachable without sign-in (P6-C), and the live site was not inspected. CodeBilim stays unpublished (D-022).
 - The 8 Phase 06 code files and the P6-K documents are uncommitted; P6-L and P6-M are pending.
 - The project's production `.next` is the Phase 05 build; the Phase 06 code was built and checked only in the scratch copy.
+
+**Update 2026-11-19 (Job-ready V1):** Phase 06 code is committed (`2e066e0`). The blockers for a job-ready release are owner content (projects, About, Experience, Contact), the public URL, and the hosting/remote/deploy decisions. See "Job-ready V1 — execution log".
 
 ## Phase 00 completion checklist
 - [x] Confirm workspace root and empty state
@@ -924,6 +1016,8 @@ Phase 04 is not complete until the owner accepts it. Phase 05 has not started.
 **Update 2026-11-18 (acceptance):** Phase 05 was accepted with documented limitations (owner decision `PHASE 05 ACCEPTED`). Next: Phase 06 — Projects and Case Study System, only with the exact command `APPROVE PHASE 06`. It has not started.
 
 **Update 2026-11-19 (P6-K):** Phase 06 was approved and is in progress. Remaining: P6-L (final audit, READ-ONLY), P6-M (commit, separately approved), the completion report and owner acceptance. Phase 07 has not started and requires `APPROVE PHASE 07`.
+
+**Update 2026-11-19 (Job-ready V1):** P6-L and P6-M are done. The owner authorised Job-ready V1 (D-023), which covers the essential remaining work of Phases 06, 07, 09, 10, 11 and 12 as one workstream instead of separate `APPROVE PHASE NN` steps. Phases 07–12 are not separately approved or completed.
 
 **Update 2026-11-18 (P5-G):** Phase 05 was approved at 19:36 and is in progress. Remaining:
 - the decision on the project's production `.next` and `.next/dev`;

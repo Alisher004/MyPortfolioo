@@ -239,11 +239,11 @@ a:focus-visible {
   display: block;
 }
 
-/* ---------- Introduction and work sections ---------- */
-.intro,
-.work {
+/* ---------- Home sections (Introduction, Selected work, Engineering, About, Experience, Contact) ---------- */
+.home-section {
   padding-block: var(--space-20);
   border-top: var(--border-hairline);
+  scroll-margin-top: var(--space-4);
 }
 
 .intro__text {
@@ -251,6 +251,101 @@ a:focus-visible {
   margin: 0;
   font-size: var(--text-lead);
   line-height: var(--leading-lead);
+}
+
+/* About paragraphs */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose p {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Engineering notes and experience entries */
+.entry-list {
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  max-width: var(--measure);
+  padding-top: var(--space-6);
+  border-top: var(--border-hairline);
+}
+
+.entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  letter-spacing: 0.08em;
+}
+
+.entry__title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-h3);
+  letter-spacing: -0.01em;
+}
+
+.entry__text {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.entry__highlights {
+  margin: 0;
+  padding-left: var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.entry__highlights li + li {
+  margin-top: var(--space-2);
+}
+
+/* One emphasised, owner-supplied fact per entry (e.g. team size, students taught). */
+.entry__key {
+  margin: 0 0 var(--space-3);
+  color: var(--color-accent-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  letter-spacing: 0.04em;
+}
+
+.entry__link {
+  margin-top: var(--space-2);
+}
+
+/* Contact links */
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-lead);
 }
 
 /* ---------- Project card (D-018, Phase 06) ---------- */
@@ -304,6 +399,88 @@ a:focus-visible {
   color: var(--color-text-secondary);
   font-size: var(--text-body);
   line-height: var(--leading-body);
+}
+
+/* Status marker: text plus border, so it does not rely on colour alone. */
+.project__status {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-accent-muted);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent-primary);
+}
+
+.project__facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+}
+
+.project__facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+
+.project__facts dt {
+  min-width: 3.5rem;
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-body-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project__facts dd {
+  margin: 0;
+}
+
+/* Additional work: compact list below the project cards */
+.additional-work {
+  margin-top: var(--space-16);
+  padding-top: var(--space-8);
+  border-top: var(--border-hairline);
+}
+
+.additional-work__title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-h3);
+}
+
+.additional-work__intro {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.additional-work__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.additional-work__list li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+  min-height: 44px;
+}
+
+.additional-work__note {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.04em;
 }
 
 .project__links {
@@ -361,12 +538,26 @@ a:focus-visible {
   letter-spacing: -0.02em;
 }
 
+.case-study__status {
+  margin: var(--space-8) 0 0;
+}
+
+.case-study__status + .case-study__title {
+  margin-top: var(--space-3);
+}
+
 .case-study .intro__text {
   margin-bottom: var(--space-6);
 }
 
 .case-study__media {
   margin-top: var(--space-12);
+}
+
+/* Without a screenshot, keep the placeholder modest so it does not dominate the case study. */
+.case-study__media .placeholder {
+  max-width: 760px;
+  aspect-ratio: 16 / 7;
 }
 
 .case-study__section {
@@ -434,15 +625,28 @@ a:focus-visible {
     font-size: clamp(2.5rem, 11vw, 3.5rem);
   }
 
-  .intro,
-  .work {
+  .home-section {
     padding-block: var(--space-16);
+  }
+
+  /* Navigation wraps below the wordmark instead of a JavaScript disclosure menu (D-023). */
+  .site-header__inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .site-nav__list {
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+  }
+
+  .contact-list {
+    flex-direction: column;
   }
 }
 
 @media (min-width: 1024px) {
-  .intro,
-  .work {
+  .home-section {
     padding-block: var(--space-24);
   }
 

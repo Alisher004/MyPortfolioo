@@ -226,3 +226,34 @@ Meaningful project-control and product changes, in chronological order (oldest f
   - `next start` route-cache writes were not anticipated.
 - The project's production `.next` (Phase 05 build) was not rebuilt.
 - `PROJECT_STATUS.md`, `DECISIONS.md`, `CONTENT_FACTS.md` and this file were updated (P6-K). No commit, push, deploy or remote. Remaining: P6-L audit, P6-M commit, the completion report.
+
+## 2026-11-19 — Phase 06 committed; Job-ready V1 workstream started (uncommitted)
+- P6-L final audit passed. P6-M committed the Phase 06 work as `2e066e0`, so the entry above is no longer "uncommitted". The P6-H1 negative type test passed.
+- The owner authorised Job-ready V1 as one workstream (D-023). Commit, push and deploy are still separately approved.
+- New content files under `src/content/`:
+  - `profile.ts` (the owner-supplied hero and introduction copy moved here unchanged; About, Experience and Contact are empty until the owner supplies them);
+  - `engineering.ts` (empty);
+  - `site.ts` (public URL unset);
+  - `sections.ts` (derives the visible sections and header links).
+- Home, header and footer now read from these files. Sections and links appear only with real content.
+- SEO essentials:
+  - Open Graph basics;
+  - per-page canonical and `metadataBase` once a URL is set;
+  - `robots.txt`, `sitemap.xml` and an SVG icon.
+- On narrow screens the header links wrap below the wordmark (no JavaScript).
+- Checks in the scratch copy: TypeScript and ESLint passed; `next build` passed.
+  - A fixture run with fake, labelled content verified every new section, the published project path (cards, case studies, `next/image`, links) and SEO output in Chromium at 3 viewports. A canonical bug (every page pointed at `/`) was found and fixed.
+  - A real-content run matched Phase 06 behaviour.
+- New `RELEASE_CHECKLIST.md`: how to add content, and the owner-controlled deploy steps.
+
+## 2026-11-19 — Job-ready V1 Workstream 2: owner content added (uncommitted)
+- Owner-supplied facts entered as the source of truth (D-024; `CONTENT_FACTS.md`):
+  - positioning "Frontend Developer | React | Next.js";
+  - About;
+  - Experience: Edubot (Intern → Team Lead, team of 10), Okurmen IT Academy (180+ students), IT-Adis;
+  - Contact: email, LinkedIn, GitHub.
+- CodeBilim (`codebilim.com`, Active product) and AdBook (In progress, sign-in preview) are published with case studies. CodeBilim's publication under D-022 is superseded by D-024.
+- Smaller websites are listed compactly as "Additional work". Two Engineering notes use owner-stated facts only. No project screenshots yet.
+- The project model gained `status`, `role`, `stack`, `liveLabel` and `additionalWork`; experience entries gained `keyFact` and `link`.
+- Link reachability was checked by HTTP: `bahatactical.com` was unreachable (listed without a link); LinkedIn could not be verified automatically.
+- Checks in the scratch copy: TypeScript, ESLint and `next build` passed. Chromium QA (6 routes × 3 viewports) passed: 0 JavaScript errors, no overflow, navigation and links working.
