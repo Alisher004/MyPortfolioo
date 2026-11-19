@@ -275,3 +275,110 @@ Record important product, design, and technical decisions with context and statu
 - **Consequences:**
   - The facts are **owner-stated**, not independently verified from source code. `CONTENT_FACTS.md` records them as such.
   - D-022's other rules stay in force: unverified or unreachable links are not shown; images need alt text and dimensions; the same-tab rule of D-020 applies.
+
+## D-025 — Visual upgrade: minimal client JavaScript, fixed header, Skills, icons and motion
+- **Status:** Accepted (owner request "ALISHER.DEV — VISUAL & FUNCTIONAL UPGRADE", 2026-11-19). It amends D-020 ("no client-side JavaScript") and the no-JS mobile navigation of D-023.
+- **Decision:**
+  - **Client components:** exactly two small ones.
+    - `MobileNav` (burger menu under 768px): `aria-expanded`/`aria-controls`; Escape closes and returns focus; page scroll is locked while open; the menu closes on a link, a route change or a wide viewport.
+    - `Reveal` (scroll reveal): one IntersectionObserver. It never hides blocks already on screen and does nothing with `prefers-reduced-motion`.
+
+    Everything else stays a Server Component, and no animation library is added.
+  - **Header:** fixed on every screen. The page offset and in-page scroll padding match its 64px height.
+  - **Skills:** `src/content/skills.ts` holds the owner's skills in three owner-stated levels (Advanced, Intermediate, Basic). "Frontend development instructor" is shown with Experience, not as a skill.
+  - **Icons:** a local inline-SVG set (`Icon.tsx`, one stroke style, no dependency). Mail, GitHub and LinkedIn follow Feather outlines (MIT); skill icons are generic category icons, not brand logos. No Vercel profile link is shown, because none was supplied.
+  - **Motion:** only `opacity`/`transform` (hero entrance, page fade, scroll reveal, hover lifts, burger and menu transitions); all of it is off with reduced motion.
+  - **Hero illustration:** the owner's `Coding.gif` (150×150, transparent, 614 KB) is kept as the fallback. An animated WebP (274 KB, alpha kept) is served first, and a still frame (2.8 KB) for reduced motion. Its size is fixed, so there is no layout shift. WebM/MP4 were not used because they lose transparency.
+  - **Role text:** the role is "Frontend Developer"; React and Next.js appear in Skills (owner request).
+  - **Project images:** they live in `public/images/projects/<slug>/` and are referenced as `/images/projects/<slug>/<file>`.
+  - **Update (owner request, 2026-11-19):**
+    - **Hero:** the illustration is a 300px animated WebP prepared at 2× from the 150px GIF (Lanczos, 53 frames, 302 KB), shown up to 380px on desktop. The GIF stays as fallback.
+    - **About:** the section shows the owner's `icon.svg` illustration (My-Portfolio-V2) beside the text, with a typing animation on its screen. It is served as an animated WebP (960px, 28 KB), with a GIF fallback (480px) and a still frame for reduced motion.
+- **Consequences:**
+  - The site now ships a small amount of client JavaScript.
+  - *Update (D-026):* the burger is used under 1024px (was 768px), so the navigation and the language switcher fit in every language.
+  - `DESIGN_SYSTEM.md`'s mobile disclosure guidance is now implemented, except focus trapping: the menu covers the page and closes with Escape, but Tab is not trapped.
+
+## D-026 — Three languages (en, ru, ky), brand skill logos, footer project links
+- **Status:** Accepted (owner request "Additional Upgrade: Skill Logos, Footer Projects & Multilingual Support", 2026-11-19). The owner did not fix a default language and asked for a proposal.
+- **Languages and routing:**
+  - Every page lives under `/en`, `/ru` or `/ky`: `app/[locale]/…` with a per-language root layout and `<html lang>`, generated statically.
+  - `src/proxy.ts` (Next 16 "proxy", formerly middleware) redirects unprefixed URLs, such as `/` and old links like `/projects`, with 307 to the remembered language (cookie `NEXT_LOCALE`), else the browser's preferred language, else the default. It also sets the cookie whenever a language URL is opened, so the choice persists.
+  - **Default `en` (proposal):** the site was English, international employers read English, and Kyrgyz and Russian visitors are routed by their browser language. Changing it is a single constant (`defaultLocale` in `src/i18n/config.ts`).
+  - Unknown paths under a language hit `app/[locale]/[...rest]` and the language's 404. `global-not-found` was not used, because it needs a `next.config.ts` change.
+  - **404 title:** `not-found` gets no params, so it reads the language from the URL and sets the tab title on the client.
+    *Superseded by D-027: the title now comes from server-side `generateMetadata`.*
+- **Translations:**
+  - Interface text lives in `src/i18n/dictionaries.ts`. English defines the shape, so a missing `ru`/`ky` key fails the type check.
+  - Content files hold `{ en, ru, ky }` side by side (`Localized<T>`). Facts, dates and numbers are identical in all languages, and month names are localized.
+  - Product and brand names are not translated.
+- **SEO:** localized title, description, `og:locale`/alternates. Once `site.url` is set, there are also per-language canonical URLs, `hreflang` alternates with `x-default` and a sitemap of all languages.
+- **Switcher:** `KY / RU / EN` in the header on every screen (a small client component that reads the current path). It links to the same page in the other language.
+  *Superseded by D-027: a native select with full language names.*
+- **Skill logos:** official marks from Simple Icons v16.38.0 (CC0), copied as path data into `brandIcons.ts`; no dependency.
+  - Brand colours too dark for the theme (Next.js, GitHub, Vercel) are shown in the primary text colour.
+  - Simple Icons has no separate CSS3 mark, so CSS and CSS3 both use the current CSS logo.
+  - Concepts without a brand (semantic HTML, Flexbox/Grid, responsive layout, DOM, events, modules, REST API, web programming) keep neutral icons.
+- **Footer:** the case-studies column also lists Tour, Lovio and Bahatactical as external links, with an icon and a screen-reader note.
+  - Bahatactical is linked at the owner's explicit request although `bahatactical.com` had no DNS record on 2026-11-19. This overrides D-024's "not shown while unreachable" for this link, and the same link now appears in Additional work.
+- **Consequences:**
+  - The site now needs a server for the proxy; the pages themselves stay static. Vercel supports this without configuration.
+  - Old unprefixed URLs keep working through the redirect.
+
+## D-027 — Hero copy, additional-work cards, language select, project covers, server-side 404 metadata
+- **Status:** Accepted (owner: "Phase 0 Decisions + Implementation Instructions" and `APPROVE PHASE 1`, 2026-11-19).
+- **Hero:** two lines, owner-approved in all three languages:
+  - EN «I build web products — / from idea to launch.»;
+  - RU «Разрабатываю веб-продукты — / от идеи до запуска.»;
+  - KY «Веб-продуктуларды идеядан баштап / ишке киргизүүгө чейин иштеп чыгам.» ("продуктуларды", consistent with the rest of the site).
+- **Additional work:**
+  - `AdditionalWork` gains optional `description`, `role`, `kind` (`commission` / `teamPractice` / `collaboration`), `stack` and `unavailable`. Items with a description are shown as short cards (type, title, description, role, confirmed stack, "Visit site" link, status). The others stay a compact link list. None gets a case study.
+  - **Bilim Ordo:** commission; Frontend Developer in a team of four; no backend was used. Stack React / Create React App, from the site's own meta tag.
+  - **Online Shop:** team TypeScript practice with one other frontend developer, not a commission. Features listed are only those visible on the site. Stack React, TypeScript, Vite, from the page title and the owner.
+  - **anonymous.org:** two-person collaboration; the owner did the frontend and a partner did the backend. Marked "Deployment currently unavailable" in all three languages, on the card and in the footer, and the link stays. Stack and product description were not supplied, so neither is shown.
+  - The intro line changed from "built to order" to "Commissions, team projects and smaller websites", because not all items are commissions.
+- **Footer:** the column heading "Case studies" became "Projects" (`footer.projectLinks`). It lists CodeBilim and AdBook (case studies), then six external links. anonymous.org carries a visible "unavailable" note.
+- **Language switcher:** a native `<select>` with full names (Кыргызча / Русский / English) and a visually hidden label. It has a visible focus ring and opens the system picker on phones. Choosing a language opens the same page in that language through the router, and the proxy cookie remembers it. Without JavaScript, `<noscript>` links do the same job. Replaces the `KY / RU / EN` links of D-026.
+- **Covers:**
+  - The owner's screenshots, with the macOS browser frame cropped (x 116–2987, y 256–1559 of 3104×1796), are served as WebP 1600×726 in `public/images/projects/{codebilim,adbook}/cover.webp` (37 KB and 21 KB).
+  - The originals were moved, unchanged (same SHA-256), to `assets/originals/`, so they are no longer publicly served.
+  - The AdBook cover, its sign-in page, is **temporary** until the owner supplies a product screenshot.
+- **404 metadata:**
+  - The `[...rest]` catch-all and the case-study page now return a localized title, description and `robots: noindex, follow` from `generateMetadata` (`notFoundMetadata` in `src/content/site.ts`).
+  - The case-study route uses `dynamicParams = true`, so unknown slugs reach that code; it still calls `notFound()`.
+  - The client-side `document.title` effect in `not-found.tsx` was removed.
+  - **Limitation found:**
+    - Next 16 sends every `notFound()` response under the `[locale]` root layout as an error shell (`<html id="__next_error__">`): no `lang`, and the layout's default `<title>` and description in the raw HTML. The 404 metadata reaches the page in the RSC payload and is applied in the browser.
+    - An experiment in the scratch copy confirmed this also happens with a nested server `not-found.tsx`, so it is not specific to this code.
+    - The HTTP status is 404 and the raw HTML carries `noindex`.
+    - A full fix needs `global-not-found` (`experimental.globalNotFound` in `next.config.ts`, which is not to be changed) or a different root-layout structure. It is left for an owner decision.
+- **Not changed:** `site.url` stays unset (no invented domain); canonical, hreflang and sitemap entries remain omitted until it is set.
+
+## D-028 — Experience highlights, uniform additional-work cards, footer project links without icons
+- **Status:** Accepted (owner: "Phase 2: Experience, Additional Work & Footer Visual Fixes", 2026-11-19).
+- **Experience:**
+  - From 1024px, the list is on the left (7/12) and a "Key highlights" block is on the right (5/12, sticky under the header). Below 1024px the block follows the list: three columns on tablet, one on mobile.
+  - The block repeats only owner-supplied facts already in the experience entries (`profile.keyHighlights`):
+    - 10, the team the owner led as Team Lead at Edubot;
+    - 180+, students taught at Okurmen IT Academy;
+    - "Programming education", instructor at Okurmen IT Academy and IT-Adis.
+
+    No new claims.
+  - Chosen over two columns of entries: three entries of very different length would leave uneven columns, and the right side now carries the owner's most important numbers.
+- **Additional work:**
+  - All six items use one card design: the same padding, border, radius, type and hover (border and background), and the whole card is clickable.
+  - In each card, the type (or "Website"), the title, the description, the role and the stack appear only when known. The site address and the link sit at the bottom, so cards in a row line up; the grid stretches them to equal height per row.
+  - Tour, Lovio and Bahatactical get no invented role, stack or description.
+  - **Bahatactical:** `bahatactical.com` again had no DNS record on 2026-11-19, so it is marked `unavailable`: a status badge, muted dashed link text "Link (currently unavailable)", and a note in the footer.
+  - External links keep opening in the same tab (D-020). There is no `target="_blank"`, so `rel="noopener"` is not needed.
+- **Footer:** the external-link icons next to the "Projects" links were removed. The screen-reader note "(opens the project site)" stays. The icons of the contact links (Email, LinkedIn, GitHub) are unchanged.
+
+## D-029 — Footer without status notes, Tour/Lovio/Bahatactical details, larger mobile hero image
+- **Status:** Accepted (owner request, 2026-11-19).
+- **Footer:** the "currently unavailable" notes under anonymous.org and Bahatactical were removed. The status stays on their cards in Additional work. This supersedes D-027 and D-028 on footer notes.
+- **Tour, Lovio, Bahatactical (owner-stated):** commissions the owner built alone, all with Firebase. They now show the type "Commission", the role "Built on my own" and a stack:
+  - **Tour:** React, Vite (from its page title "Vite + React") and Firebase;
+  - **Lovio** and **Bahatactical:** Firebase only.
+  - The descriptions of Tour and Lovio describe only what their pages showed on 2026-11-19.
+  - Bahatactical could not be opened (no DNS record), so its description repeats the owner's statement only. What the site does is **UNKNOWN**.
+- **Hero image on phones:** the width rule changed from `clamp(180px, 50vw, 280px)` to `clamp(200px, 64vw, 300px)`: 250px instead of 195px at 390px, and 300px on tablets. The asset is 300px, so it is never upscaled beyond its file.

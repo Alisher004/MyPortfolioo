@@ -64,7 +64,58 @@ The owner supplied the facts below as the source of truth for the portfolio. The
 | `bahatactical.com` | Connection failed; listed without a link |
 | LinkedIn | HTTP 999 (blocks automated requests); **NOT VERIFIED** and kept as supplied |
 
-**Not yet supplied:** project screenshots; the portfolio's public URL.
+**Not yet supplied:** the portfolio's public URL. *(Project screenshots: supplied 2026-11-19, see D-027.)*
+
+**Update 2026-11-19 (visual upgrade, owner-stated):**
+- **Skill levels:**
+  - Advanced: HTML5, semantic HTML, CSS, CSS3, Flexbox/Grid, responsive layout, Bootstrap, JavaScript, DOM, events, modules, REST API, React, Git, GitHub, Vercel.
+  - Intermediate: TypeScript, SCSS, Next.js, Vue.js, web programming, Node.js, Firebase, Supabase, Redux.
+  - Basic: Python.
+- **Teaching:** frontend development instructor.
+- **Role text:** shown as "Frontend Developer"; React and Next.js appear in Skills.
+- **Hero illustration:** `Coding.gif` taken from the owner's repository `Alisher004/My-Portfolio-V2`.
+
+**Update 2026-11-19 (D-026):**
+- **Translations:** all facts are shown in English, Russian and Kyrgyz. The translations were written by the agent from the owner's English and Kyrgyz statements, with facts, dates and numbers unchanged. They have not yet been reviewed by the owner.
+- **Bahatactical:** `bahatactical.com` had no DNS record on 2026-11-19 (re-checked). It is linked at the owner's explicit request.
+
+**Update 2026-11-19 (D-027, owner-stated unless marked as checked):**
+- **Hero:** «I build web products — from idea to launch.» in three owner-approved versions (`src/content/profile.ts`).
+- **Bilim Ordo** (`okurmenpro.github.io/bilim-ordo-frontend/`):
+  - a commission; the owner was Frontend Developer in a team of four and built the frontend together with the team; no backend was used. It is not presented as solo work.
+  - *Checked 2026-11-19:* HTTP 200, title "Bilim Ordo", meta description "Web site created using create-react-app" (stack shown: React, Create React App). The page shows a course catalogue with categories and sign-in/registration screens.
+- **Online Shop** (`online-shop-beta-ecru.vercel.app`):
+  - not a commission; a TypeScript practice project built with one other frontend developer.
+  - *Checked 2026-11-19:* HTTP 200, title "Vite + React + TS". The site shows a catalogue, a cart and sign-in/registration. Only these features are listed.
+- **anonymous.org:**
+  - a two-person project; the owner built the frontend and a partner built the backend; it was deployed earlier;
+  - the server is now off because the hosting payment expired. The site shows "Deployment currently unavailable" and never presents it as live.
+  - *Checked 2026-11-19:* DNS resolves; HTTPS timed out; HTTP returned 200 with an empty page.
+  - **UNKNOWN:** stack and what the product does (not shown).
+- **Screenshots:**
+  - `codebilim.png` and `adbook.png` (3104×1796) are the owner's own browser screenshots. They were cropped to the page area and are kept unchanged in `assets/originals/`.
+  - The AdBook cover is its sign-in page and is temporary.
+
+**Update 2026-11-19 (D-028):**
+- **Key highlights** reuse owner facts already recorded above: a team of 10 at Edubot; 180+ students at Okurmen IT Academy; programming instructor at Okurmen IT Academy and IT-Adis. No new facts.
+- **Link re-check (2026-11-19, HTTP, no personal data):**
+
+  | Link | Result |
+  |---|---|
+  | Tour | 200 |
+  | Lovio | 200 |
+  | Bilim Ordo | 200 |
+  | Online Shop | 200 |
+  | `bahatactical.com` | no DNS record; now marked unavailable |
+  | `anonymous.org` | TLS error; already marked unavailable |
+
+- **Tour, Lovio, Bahatactical:** role, stack and description are **not supplied** and are not shown.
+  *Superseded 2026-11-19 (D-029):*
+  - **Owner:** all three were commissions the owner built alone, with Firebase.
+  - **Checked 2026-11-19:**
+    - Tour is a travel-agency site (page title "Vite + React"): tour search by city, destination and dates, hot tours, a request button.
+    - Lovio is an interactive greeting page ("Привет… Продолжить").
+    - Bahatactical could not be opened (no DNS record); its content is **UNKNOWN**.
 
 ## Verified by local workspace inspection
 - Initial project workspace was empty.

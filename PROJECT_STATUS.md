@@ -28,7 +28,7 @@
 - **Earlier wording of the line above (G10, 2026-11-18, kept as history):** "IN PROGRESS … Not complete. Remaining: S20b-dev in the project (not run), G11 (commit), S24 (completion report)."
 - **Previous header (kept as history, superseded 2026-11-18):** "Current phase: 00 … ACCEPTED WITH DOCUMENTED DEVIATIONS … Phase 04 is next on the roadmap and requires a separate `APPROVE PHASE 04`" and "Next phase on the roadmap: 04 — Application Foundation: BLOCKED … Resumes only on `APPROVE PHASE 04`." Phase 00 remains ACCEPTED WITH DOCUMENTED DEVIATIONS (2026-11-15).
 - **Progress:** Phases 01–03 treated as completed work under Option A; Phase 00 accepted with documented deviations (2026-11-15); Phase 04 accepted with documented limitations (2026-11-18); Phase 05 accepted with documented limitations (2026-11-18); Phase 06 in progress (2026-11-18); no overall percentage claimed.
-- **Last updated:** 2026-11-19 (Asia/Bishkek)
+- **Last updated:** 2026-11-19 (Asia/Bishkek; D-027 to D-029 local changes, uncommitted)
 
 ## Discovery
 - Workspace was empty at initial inspection.
@@ -893,6 +893,160 @@ All checks ran in the scratch copy under `sandbox-exec` (`build.sb` or `serve.sb
   - `site.url` once hosting is decided (canonical URLs and the sitemap stay empty until then);
   - Bahatactical's link once it is reachable;
   - commit, remote, push and deploy (each separately approved).
+  *Update: committed as `92bf1a0`, remote `origin` added and `main` pushed to `Alisher004/Alisher-dev` (each separately approved, 2026-11-19). Not deployed.*
+
+### Visual and functional upgrade (2026-11-19, uncommitted; D-025)
+- **Implemented:**
+  - a fixed header and a burger menu under 768px;
+  - a Skills section from `src/content/skills.ts`;
+  - an inline-SVG icon set;
+  - a new footer (site map, case studies, contacts with icons);
+  - the hero coding illustration (animated WebP, GIF fallback, still frame for reduced motion);
+  - the project image folder `public/images/projects/<slug>/`;
+  - a placeholder with the project name;
+  - a unified section spacing token;
+  - `opacity`/`transform` motion (hero entrance, page fade, scroll reveal, hover);
+  - the role text "Frontend Developer".
+- **Checks (scratch copy, sandboxed, manifest 34/34):**
+  - TypeScript and ESLint: exit 0 (0 warnings after removing one unused disable comment).
+  - `next build`: exit 0.
+  - Chromium, 5 routes × 3 viewports (1440, 768, 390) plus interaction tests:
+    - layout: no overflow, clipping or off-screen elements;
+    - CLS 0;
+    - header: fixed and 64px, content starting at 64px; after scrolling 2000px the header is still at top 0;
+    - anchors: a `#skills` target lands 80px from the top, below the 64px header;
+    - burger:
+      - opens by click and by keyboard (Enter);
+      - focus moves to the first link; scroll lock is on while open;
+      - Escape closes it and returns focus to the button;
+      - choosing a hash link or a route closes it;
+    - the card hover applies `scale(1.015)`;
+    - reduced motion: still frame, no animations, smooth scroll off;
+    - 0 JavaScript errors or warnings; no external requests.
+- **Checker fixes:** the first run reported 5 blocks still hidden by the reveal and a burger that did not open from the keyboard. Both came from the checker (smooth scrolling did not reach the bottom; the synthetic Enter key lacked a `text` value) and passed after fixing it. A real 1px overlap (header 65px vs 64px offset) was fixed in CSS.
+- **Screenshots reviewed by eye:** home at 1440 (twice), 768 (viewport) and 390; the burger menu open at 390; the CodeBilim case study at 390. Others were checked by metrics.
+- **Limits:**
+  - the hero illustration is 150px at source, shown at up to 240px, so it is slightly soft on large screens;
+  - the menu does not trap Tab focus;
+  - skill icons are generic, not brand logos;
+  - Safari, Firefox and real devices are not tested.
+
+### About illustration and larger hero (2026-11-19, uncommitted)
+- **About:** the owner's SVG (`My-Portfolio-V2/public/icon.svg`) was turned into an animated WebP. It was rendered from the SVG with `sharp` and encoded with `img2webp`: 960px, 57 stored frames, 27.8 KB. The animation types in the screen's code lines with a lime cursor.
+  - A GIF (480px, 1.2 MB) is kept as fallback only; it is much larger than the WebP.
+  - A still frame (23.7 KB) is used for reduced motion.
+  - Layout: text left and illustration right (up to 540px) from 1024px; stacked below that.
+- **Hero:**
+  - No higher-resolution source exists: the source repository has only the 150px `Coding.gif`.
+  - The frames were upscaled 2× with Lanczos, without sharpening (sharpened 3× variants were 0.5–1.6 MB), and every second frame was kept at double duration. Result: 300px, 302 KB.
+  - Displayed at 380 / 280 / ~195px (desktop / tablet / phone), stacked above the text under 1024px.
+- **Checks** (scratch, sandboxed; manifest 38/38):
+  - TypeScript, ESLint and `next build`: exit 0.
+  - Chromium, 5 routes × 3 viewports:
+    - hero image 380 / 280 / 195px and About image 497 / 440 / 350px, both loaded as WebP;
+    - no overlap with the text; no overflow; CLS 0;
+    - reduced motion serves both still frames;
+    - burger and fixed-header tests still pass; 0 JavaScript errors.
+- **Screenshots reviewed by eye:** Hero and About at 1440, 768 and 390.
+- **Limits:**
+  - the hero illustration is an upscale, so it is not truly sharp; its GIF transparency is 1-bit, so edges are slightly jagged at 380px;
+  - `working.gif` is 1.2 MB (served only if WebP is unsupported).
+- **Observation:** the owner's own `next dev` server (port 3000, started 18:25) was running in the project during these checks. The agent did not use or stop it. It writes to the project's `.next/dev`.
+
+### Three languages, brand logos, footer projects (2026-11-19, uncommitted; D-026)
+- **Architecture:**
+  - `app/[locale]/` holds the root layout (per-language `lang`), `page.tsx`, `projects/…`, `not-found.tsx` (client, localized) and a `[...rest]` catch-all. The pages were moved from `app/`; `globals.css`, `fonts.ts`, `_components/`, `robots.ts`, `sitemap.ts` and `icon.svg` stay in `app/`.
+  - `src/i18n/config.ts` holds the locales and default; `src/i18n/dictionaries.ts` holds the interface text.
+  - `src/proxy.ts` handles redirects and the cookie.
+  - `next.config.ts` is unchanged.
+- **Default language:** `en` was proposed and implemented, with browser-language and cookie routing (D-026). The owner may change it with one constant.
+- **Translated:** header, navigation, hero, Introduction, Selected work (cards, statuses, roles, links), Additional work, Engineering, Skills (level names and concept skills), Experience (roles, key facts, summaries, highlights, dates), About, Contact, footer, case studies (all sections), 404, menu and skip-link labels, and metadata (title, description, `og:locale`).
+- **Checks (scratch, sandboxed; manifest 45/45):**
+  - TypeScript, ESLint and `next build`: exit 0. Routes: `/en`, `/ru`, `/ky`; projects; 6 case-study pages; dynamic `[...rest]`; proxy.
+  - Chromium, 3 languages × 6 routes × 4 viewports = 72 checks, 0 problems:
+    - layout: no overflow, clipping or header overflow; CLS 0;
+    - language: no leftover English interface strings on `ru`/`ky`; `lang` correct;
+    - status: 200 for pages, 404 for an unknown slug and an unknown path.
+  - Redirects:
+    - `/` → `/en` by default, `/ru` or `/ky` by `Accept-Language`;
+    - the cookie beats the header;
+    - old `/projects…` URLs → `/en/projects…`.
+  - Switcher: `/ru/projects/codebilim` → KY → `/ky/projects/codebilim`, and the cookie is saved.
+  - Mobile menu in Kyrgyz: labels and links are localized; it closes after a route change.
+  - 404 titles are localized. Logos: 18 brand logos and 8 neutral icons.
+  - 0 JavaScript errors; no external requests.
+- **First-run finding (fixed):** at 768px the desktop navigation and the switcher overflowed the header (6 elements off-screen in Kyrgyz). The burger now applies under 1024px, and 1024px was added to the checks.
+- **Screenshots reviewed by eye:** Kyrgyz home (1440, full page and viewport), Russian home (390, full page), the Kyrgyz mobile menu (390), the Russian CodeBilim case study (768) and the English home (1024). Others were checked by metrics.
+- **Limits:**
+  - the 404 tab title is set on the client (the HTML first carries the default title);
+  - the Kyrgyz translation was written by the agent and should be read by a native speaker;
+  - Bahatactical is linked although its domain did not resolve;
+  - the language prefix changes all URLs (old ones redirect);
+  - Safari, Firefox and real devices are not tested.
+
+### Hero, additional work, language select, covers, 404 metadata (2026-11-19, uncommitted; D-027)
+- **Approval:** the owner's Phase 0 decisions and `APPROVE PHASE 1` (2026-11-19). No commit, push or deploy.
+- **Changed code:**
+  - `src/content/profile.ts` (hero), `src/content/projects.ts` (model, three projects, covers), `src/content/sections.ts` (footer note), `src/content/site.ts` (`notFoundMetadata`), `src/i18n/dictionaries.ts`;
+  - `src/app/_components/ProjectFeature.tsx` (cards), `LanguageSwitcher.tsx` (select), `SiteFooter.tsx`;
+  - `src/app/[locale]/[...rest]/page.tsx`, `projects/page.tsx`, `projects/[slug]/page.tsx`, `not-found.tsx`;
+  - `src/app/globals.css`.
+- **Images:**
+  - new `public/images/projects/codebilim/cover.webp` and `adbook/cover.webp`, 1600×726;
+  - originals moved to `assets/originals/`, SHA-256 unchanged.
+- **Checks (scratch, sandboxed; manifest 49/49):**
+  - TypeScript, ESLint and `next build`: exit 0 (final BUILD_ID `jqTBxmNIeGy6u4REX-AwI`).
+  - Chromium, 3 languages × 7 routes × 4 viewports = 84 checks, 0 problems. The routes include an unknown slug, an unknown path and a deeper unknown path.
+  - HTTP: 48 pages 200 and 36 pages 404; 0 JavaScript errors; no external requests.
+  - The select is reached by Tab with a visible focus ring. Changing it keeps the page (`/ru/projects/codebilim` → `/ky/projects/codebilim`), saves the cookie and makes `/` redirect to `/ky`.
+  - The `<noscript>` fallback links are in the raw HTML.
+  - Covers load through `next/image` (WebP 1600×726 from the optimizer); `/images/projects/*.png` return 404.
+- **Screenshots reviewed by eye:**
+  - home hero in ky (1440, 390) and en (1440);
+  - ky projects page (1440) and ru projects page (390);
+  - footer in ru (1440) and ky (390);
+  - ky 404 (390);
+  - select focus (390);
+  - both crops.
+- **Finding:** 404 responses under the `[locale]` root layout are rendered by Next 16 as an error shell. The raw HTML has no `lang` and carries the layout's default title, with `noindex`. The localized title is applied in the browser.
+  - This was already the case with D-026, where the client title effect hid it.
+  - A scratch experiment with a nested server `not-found.tsx` showed the same behaviour.
+  - Fix options need an owner decision: `global-not-found` (a `next.config.ts` change) or another root-layout structure.
+- **Open:**
+  - the native-speaker review of the ky and ru text of the three new projects;
+  - the anonymous.org stack and product description (UNKNOWN);
+  - a real AdBook product screenshot;
+  - `site.url`;
+  - Safari, Firefox and real devices.
+
+### Experience highlights, uniform cards, footer icons (2026-11-19, uncommitted; D-028)
+- **Approval:** owner request "Phase 2: Experience, Additional Work & Footer Visual Fixes" (2026-11-19). No commit, push or deploy.
+- **Changed:**
+  - `src/content/profile.ts` (`keyHighlights`) and `src/content/projects.ts` (Bahatactical `unavailable`);
+  - `src/i18n/dictionaries.ts` (`experience.highlights`, `projects.visitUnavailable`, `projects.website`);
+  - `src/app/[locale]/page.tsx` (experience layout), `src/app/_components/ProjectFeature.tsx` (cards) and `SiteFooter.tsx` (icons removed);
+  - `src/app/globals.css`.
+- **Checks (scratch, sandboxed; manifest 49/49; BUILD_ID `Oz5M0OT--xrMWlss4UWgg`):**
+  - TypeScript, ESLint and build: exit 0.
+  - Chromium, 84 page checks: 0 problems after one fix (768 px word overflow, see CHANGELOG).
+  - Cards: 6 on the home and projects pages, the same style, equal height per row (for example 409/409/409 and 208/208/208 at 1440 in English). The card link is hit at the card centre (6/6 at 1440, 768 and 390). A click on Lovio requested `https://lovio-azure.vercel.app/`; the external request was blocked by the sandbox proxy, as intended.
+  - Footer: 0 icons in the projects column and 3 contact icons.
+- **Screenshots reviewed by eye:**
+  - Russian Experience (1440, 768, 390) and Russian cards (1440, 390);
+  - the Kyrgyz footer (390) and the English footer (1440).
+
+### Footer notes, Tour/Lovio/Bahatactical details, mobile hero (2026-11-19, uncommitted; D-029)
+- **Changed:**
+  - `src/content/projects.ts` and `src/content/sections.ts`;
+  - `src/app/_components/SiteFooter.tsx`;
+  - `src/app/globals.css`.
+- **Checks (scratch; manifest 49/49; BUILD_ID `F8HtjbcDJWp1zDzlBKkIF`):**
+  - TypeScript, ESLint and build: exit 0.
+  - Chromium, 84 page checks: 0 problems; 0 JavaScript errors.
+  - Cards: equal height per row; links hit 6/6 at 1440, 768 and 390.
+  - Footer: 0 project icons, 3 contact icons, no status notes.
+- **Screenshots reviewed by eye:** the Russian hero at 390 and the Russian cards at 1440.
+- **Open:** Bahatactical's content is UNKNOWN.
 
 ## Phase tracking
 | Phase | Name | Status | Notes |

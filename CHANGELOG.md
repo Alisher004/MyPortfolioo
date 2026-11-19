@@ -257,3 +257,106 @@ Meaningful project-control and product changes, in chronological order (oldest f
 - The project model gained `status`, `role`, `stack`, `liveLabel` and `additionalWork`; experience entries gained `keyFact` and `link`.
 - Link reachability was checked by HTTP: `bahatactical.com` was unreachable (listed without a link); LinkedIn could not be verified automatically.
 - Checks in the scratch copy: TypeScript, ESLint and `next build` passed. Chromium QA (6 routes × 3 viewports) passed: 0 JavaScript errors, no overflow, navigation and links working.
+
+## 2026-11-19 — Visual and functional upgrade (uncommitted; D-025)
+- **Header and navigation:**
+  - The header is fixed on every screen, with a matching page offset and anchor scroll padding.
+  - Desktop navigation has an animated underline.
+  - Under 768px a burger menu (client component) opens a full-screen menu. It has animated open and close, Escape, scroll lock, closes on link or route change, and returns focus.
+- **Skills:** new `src/content/skills.ts` and a Skills section. It shows three owner-stated levels with distinct dot, icon and border cues, and 26 skills with category icons. "Frontend development instructor" is shown as a Teaching note in Experience.
+- **Icons:** local inline-SVG set (`Icon.tsx`) for email, GitHub, LinkedIn and skills, with no dependency. Contact links now show icons in the Contact section and the footer.
+- **Footer:** identity, a site map of real routes, case studies, contact links with icons, copyright and back to top.
+- **Hero:** the owner's coding illustration sits next to the text. It is served as an animated WebP (274 KB, from the 614 KB GIF, which is kept as fallback) with a still frame for reduced motion; no layout shift. The CTA is now a lime button. The role text is "Frontend Developer" (React and Next.js are in Skills).
+- **Projects:**
+  - images go in `public/images/projects/<slug>/` (documented);
+  - the placeholder now shows the project name;
+  - cards lift the media slightly on hover;
+  - Engineering notes use two columns on desktop.
+- **Spacing:** one section rhythm token (`--section-space`, 64–96px).
+- **Motion:** hero entrance, page fade, scroll reveal and hover lifts, using `opacity`/`transform` only. Everything is disabled with `prefers-reduced-motion`.
+- **Checks in the scratch copy** (manifest 34/34): TypeScript and ESLint passed (0 warnings); `next build` passed. Chromium checked 5 routes × 3 viewports plus interaction tests:
+  - the header stays fixed after scrolling (top 0);
+  - the anchor target lands below the header;
+  - the burger opens by click and by keyboard, closes with Escape (focus returns), after a link and after a route change;
+  - CLS 0; no overflow; reveal completes;
+  - reduced motion serves the still frame and no animation;
+  - 0 JavaScript errors.
+
+## 2026-11-19 — About illustration and larger hero illustration (uncommitted)
+- **About:**
+  - The owner's `icon.svg` (from `Alisher004/My-Portfolio-V2`) is shown large beside the text on desktop and below it on smaller screens.
+  - A minimal typing animation was added on the illustration's screen: the code lines type in and a lime cursor blinks. The original artwork and proportions are unchanged.
+  - Files, all in `public/images/about/`: `working.webp` (animated, 960×904, 27.8 KB, used), `working.gif` (480×452, 1.2 MB, fallback only), `working-still.webp` (23.7 KB, reduced motion) and `working-source.svg` (original).
+- **Hero:**
+  - The illustration was re-prepared at 2× (300×300, Lanczos, 53 frames, 302 KB).
+  - It is now shown at 380px on desktop (was 240px), 280px on tablet and about 195px on phones. Under 1024px it sits above the text.
+- **Checks in the scratch copy:** TypeScript, ESLint and `next build` passed. Chromium at 1440, 768 and 390:
+  - images load (WebP; still frames with reduced motion);
+  - the images do not overlap the text;
+  - no overflow; CLS 0; 0 JavaScript errors.
+
+## 2026-11-19 — Three languages, brand skill logos, footer project links (uncommitted; D-026)
+- **Languages:** English, Russian and Kyrgyz. All pages moved under `app/[locale]/` (`/en`, `/ru`, `/ky`), with:
+  - a per-language `<html lang>`;
+  - localized metadata (title, description, `og:locale`);
+  - a `KY / RU / EN` switcher in the header that stays on the same page;
+  - `src/proxy.ts`, which redirects unprefixed and old URLs to the saved, browser or default (`en`) language and remembers the choice in a cookie;
+  - a localized 404 for unknown paths (`[...rest]` catch-all).
+- **Translations:**
+  - interface text in `src/i18n/dictionaries.ts`;
+  - content as `{ en, ru, ky }` in the content files;
+  - facts, dates and numbers unchanged; month names localized.
+- **Skills:** 18 official brand logos from Simple Icons v16.38.0 (CC0), copied as path data with no dependency. Eight concept skills keep neutral icons.
+- **Footer:** the case-studies column lists CodeBilim, AdBook, Tour, Lovio and Bahatactical (the last three as external links). Bahatactical is linked at the owner's request; its domain did not resolve on 2026-11-19.
+- **Layout:** the burger menu is now used under 1024px. Kyrgyz and Russian hero headlines use a slightly smaller display size.
+- **Checks in the scratch copy** (manifest 45/45): TypeScript, ESLint and `next build` passed. Chromium checked 3 languages × 6 routes × 4 viewports (1440, 1024, 768, 390):
+  - 72 page checks with 0 overflow, clipping or header overflow; no leftover English interface text on `ru`/`ky`;
+  - correct `lang` and HTTP status (200 and 404) everywhere; CLS 0; 0 JavaScript errors;
+  - redirects (browser language, cookie priority, old URLs) work;
+  - the switcher keeps the page and the language is remembered;
+  - the localized 404 titles and the mobile menu in Kyrgyz work.
+
+## 2026-11-19 — Hero copy, additional-work cards, language select, project covers, 404 metadata (uncommitted; D-027)
+- **Hero:** new two-line headline in all three languages ("I build web products — from idea to launch.").
+- **Additional work:**
+  - Bilim Ordo (commission, team of four), Online Shop (team TypeScript practice) and anonymous.org (collaboration, deployment currently unavailable) are shown as short cards with type, role, confirmed stack and link.
+  - Tour, Lovio and Bahatactical stay a compact link list.
+- **Footer:** the "Case studies" heading is now "Projects", with 8 links; anonymous.org is marked unavailable.
+- **Language switcher:** a native select with full names (Кыргызча / Русский / English), a hidden label and a focus ring. It falls back to links without JavaScript.
+- **Covers:**
+  - CodeBilim and AdBook show the owner's screenshots, cropped (no browser frame) and served as WebP 1600×726. The AdBook cover is temporary.
+  - The original PNGs were moved to `assets/originals/` and are no longer public.
+- **404:** localized title, description and `noindex` come from server-side `generateMetadata`; the client title effect was removed. Unknown case-study slugs are rendered on request (`dynamicParams = true`).
+- **Checks in the scratch copy** (manifest 49/49): TypeScript, ESLint and `next build` passed. Chromium checked 3 languages × 7 routes × 4 viewports:
+  - 84 page checks with 0 problems: no overflow, clipping or header overflow; CLS 0; no leftover English text on `ru`/`ky`;
+  - HTTP status 200 (48 pages) and 404 (36 pages); 0 JavaScript errors; no external requests;
+  - the select is reached by Tab and shows a focus ring; changing it keeps the page; the cookie is saved and `/` redirects to the chosen language;
+  - covers load through `next/image`; the old PNG URLs return 404;
+  - the redirects, the mobile menu and reduced motion still work.
+- **Known limitation:** the raw HTML of 404 responses is Next's error shell, with the default title and no `lang`; the localized 404 title is applied in the browser (D-027).
+
+## 2026-11-19 — Experience highlights, uniform additional-work cards, footer without project icons (uncommitted; D-028)
+- **Experience:** a "Key highlights" block (10 / 180+ / Programming education) beside the list from 1024px. It sits below the list on tablet (three columns) and on mobile (one column). The facts are the same owner-supplied ones as the entries.
+- **Additional work:**
+  - all six items are cards of one design, and the whole card is clickable;
+  - Tour, Lovio and Bahatactical show only the title, the address and the link;
+  - Bahatactical is marked "currently unavailable" (no DNS record, re-checked 2026-11-19).
+- **Footer:** no icons next to project links; the contact icons stay.
+- **Checks in the scratch copy** (manifest 49/49): TypeScript, ESLint and `next build` passed. Chromium checked 3 languages × 7 routes × 4 viewports:
+  - 84 page checks with 0 problems; HTTP 200 (48) and 404 (36); 0 JavaScript errors;
+  - the cards in each row have equal height and the same style;
+  - a centre click on each card hits its link at 1440, 768 and 390 px;
+  - Experience sits side by side from 1024 px and stacked below;
+  - footer project icons 0, contact icons 3;
+  - reduced motion, the language select and the mobile menu still work.
+- **First-run finding (fixed):** at 768 px the Russian and Kyrgyz word "программированию" / "Программалоону" did not fit a third of the width. The text value now uses a smaller size on tablet.
+
+## 2026-11-19 — Footer without status notes, Tour/Lovio/Bahatactical details, larger mobile hero (uncommitted; D-029)
+- **Footer:** the "currently unavailable" notes were removed; the cards keep the status.
+- **Additional work:** Tour, Lovio and Bahatactical are shown as commissions built by the owner alone with Firebase. Tour and Lovio have descriptions of what their sites show; Bahatactical's content is unknown.
+- **Hero:** the illustration is larger on phones (250px at 390px, up from 195px).
+- **Checks in the scratch copy** (manifest 49/49): TypeScript, ESLint and `next build` passed. Chromium checked 84 pages with 0 problems:
+  - HTTP 200 (48) and 404 (36); 0 JavaScript errors;
+  - the cards have equal height per row and the same style, and each card's link is hit;
+  - the footer has 0 project icons and 3 contact icons;
+  - reduced motion works.
