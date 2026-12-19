@@ -47,52 +47,68 @@ export type Profile = {
 // is not repeated with them (owner, 2026-11-19).
 export const profile: Profile = {
   name: 'Alisher',
-  role: { en: 'Frontend Developer', ru: 'Frontend-разработчик', ky: 'Frontend-иштеп чыгуучу' },
+  role: {
+    en: 'Full-Stack Developer',
+    ru: 'Full-Stack-разработчик',
+    ky: 'Full-Stack иштеп чыгуучу',
+  },
   headline: {
     en: ['I build web products —', 'from idea to launch.'],
     ru: ['Разрабатываю веб-продукты —', 'от идеи до запуска.'],
     ky: ['Веб-продуктуларды идеядан баштап', 'ишке киргизүүгө чейин иштеп чыгам.'],
   },
   introduction: {
-    en: 'Frontend developer focused on building meaningful digital products through thoughtful engineering, clean architecture, and purposeful design.',
-    ru: 'Frontend-разработчик, создающий осмысленные цифровые продукты: продуманная инженерия, чистая архитектура и целесообразный дизайн.',
-    ky: 'Ойлонулган инженерия, таза архитектура жана максаттуу дизайн аркылуу маанилүү санариптик продуктуларды түзгөн frontend-иштеп чыгуучумун.',
+    en: 'Full-Stack developer focused on building meaningful digital products through thoughtful engineering, clean architecture, and purposeful design.',
+    ru: 'Full-Stack-разработчик, создающий осмысленные цифровые продукты: продуманная инженерия, чистая архитектура и целесообразный дизайн.',
+    ky: 'Ойлонулган инженерия, таза архитектура жана максаттуу дизайн аркылуу маанилүү санариптик продуктуларды түзгөн Full-Stack иштеп чыгуучумун.',
   },
   about: {
     en: [
-      'I am a frontend developer working with React and Next.js. I build my own products end to end: CodeBilim, an IT education platform that I created and run on both the frontend and the backend, and AdBook, a social network for book lovers that is close to completion.',
-      'I have also led a team: at Edubot I joined as an intern and became Team Lead from the second month, coordinating a team of ten. Since then I have taught programming to more than 180 students.',
-      'I am looking for a frontend developer role where I can keep growing toward senior-level engineering.',
+      'I am a Full-Stack developer working with React, Next.js and modern backend technologies. I build my own products end to end: CodeBilim, an IT education platform that I created and run on both the frontend and backend, and AdBook, a social network for book lovers that is close to completion.',
+      'I have also led a team: at Edubot I joined as an intern and became Team Lead from the second month, coordinating a team of ten. I have also taught frontend development to more than 180 students and taught React Native.',
+      'I am looking for a Full-Stack Developer role where I can keep growing toward senior-level engineering.',
     ],
     ru: [
-      'Я frontend-разработчик, работаю с React и Next.js. Свои продукты делаю от начала до конца: CodeBilim — образовательную IT-платформу, которую я создал и веду сам, и фронтенд, и бэкенд, — и AdBook, социальную сеть для любителей книг, которая близка к завершению.',
-      'У меня есть опыт руководства командой: в Edubot я пришёл стажёром и со второго месяца стал тимлидом, координируя команду из десяти человек. С тех пор я обучил программированию более 180 студентов.',
-      'Ищу позицию frontend-разработчика, где смогу расти до уровня senior-инженера.',
+      'Я Full-Stack-разработчик, работаю с React, Next.js и современными backend-технологиями. Свои продукты делаю от начала до конца: CodeBilim — образовательную IT-платформу, которую я создал и веду самостоятельно как frontend, так и backend, — и AdBook, социальную сеть для любителей книг, которая близка к завершению.',
+      'У меня есть опыт руководства командой: в Edubot я пришёл стажёром и со второго месяца стал тимлидом, координируя команду из десяти человек. Также я обучил более 180 студентов frontend-разработке и преподавал React Native.',
+      'Ищу позицию Full-Stack-разработчика, где смогу расти до уровня senior-инженера.',
     ],
     ky: [
-      'Мен React жана Next.js менен иштеген frontend-иштеп чыгуучумун. Өз продуктуларымды башынан аягына чейин өзүм түзөм: CodeBilim — мен түзгөн жана frontend менен backend бөлүгүн өзүм жүргүзгөн IT билим берүү платформасы, ал эми AdBook — китеп сүйүүчүлөр үчүн социалдык тармак, аны бүтүрүүгө аз калды.',
-      'Команданы жетектөө тажрыйбам да бар: Edubot’ко стажёр болуп келип, экинчи айдан баштап он кишиден турган команданын тимлиди болдум. Андан бери 180ден ашык студентке программалоону окуттум.',
-      'Senior деңгээлдеги инженерге чейин өсө ала турган frontend-иштеп чыгуучу кызматын издеп жатам.',
+      'Мен React, Next.js жана заманбап backend технологиялары менен иштеген Full-Stack иштеп чыгуучумун. Өз продуктуларымды башынан аягына чейин түзөм: CodeBilim — өзүм негиздеген жана frontend менен backend бөлүктөрүн жүргүзгөн IT билим берүү платформасы, ал эми AdBook — китеп сүйүүчүлөр үчүн социалдык тармак, аны бүтүрүүгө аз калды.',
+      'Команданы жетектөө тажрыйбам да бар: Edubot’ко стажёр болуп келип, экинчи айдан баштап он кишиден турган команданын тимлиди болдум. Ошондой эле 180ден ашык студентке frontend иштеп чыгууну жана React Native үйрөттүм.',
+      'Senior деңгээлдеги инженерге чейин өсө ала турган Full-Stack Developer кызматын издеп жатам.',
     ],
   },
   teaching: {
-    en: 'Frontend development instructor',
-    ru: 'Преподаватель frontend-разработки',
-    ky: 'Frontend-иштеп чыгуу боюнча окутуучу',
+    en: 'Frontend Development & React Native Instructor',
+    ru: 'Преподаватель Frontend-разработки и React Native',
+    ky: 'Frontend иштеп чыгуу жана React Native боюнча окутуучу',
   },
   experience: [
     {
       organization: 'IT-Adis',
-      role: { en: 'Programming Instructor', ru: 'Преподаватель программирования', ky: 'Программалоо окутуучусу' },
+      role: {
+        en: 'React Native Instructor',
+        ru: 'Преподаватель React Native',
+        ky: 'React Native окутуучусу',
+      },
       start: '2026-08',
       end: '2026-11',
     },
     {
       organization: 'Okurmen IT Academy',
-      role: { en: 'Programming / IT Instructor', ru: 'Преподаватель программирования / IT', ky: 'Программалоо / IT окутуучусу' },
+      role: {
+        en: 'Frontend Development Instructor',
+        ru: 'Преподаватель Frontend-разработки',
+        ky: 'Frontend иштеп чыгуу боюнча окутуучу',
+      },
       start: '2025-01',
       end: '2026-08',
-      keyFact: { en: '180+ students taught', ru: 'Обучил 180+ студентов', ky: '180+ студент окутулду' },
+      keyFact: {
+        en: '180+ students taught',
+        ru: 'Обучил 180+ студентов',
+        ky: '180+ студент окутулду',
+      },
       highlights: {
         en: ['Some of my former students have since found IT jobs or freelance work.'],
         ru: ['Некоторые мои бывшие студенты уже нашли работу в IT или фриланс-заказы.'],
@@ -142,7 +158,11 @@ export const profile: Profile = {
       },
     },
     {
-      value: { en: 'Programming education', ru: 'Обучение программированию', ky: 'Программалоону окутуу' },
+      value: {
+        en: 'Frontend & React Native',
+        ru: 'Frontend и React Native',
+        ky: 'Frontend жана React Native',
+      },
       label: {
         en: 'Instructor at Okurmen IT Academy and IT-Adis',
         ru: 'Преподаватель в Okurmen IT Academy и IT-Adis',

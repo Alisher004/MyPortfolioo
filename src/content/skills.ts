@@ -26,6 +26,7 @@ export const skillGroups: readonly SkillGroup[] = [
       { name: 'CSS3', logo: 'css' },
       { name: 'Flexbox / Grid', icon: 'grid' },
       { name: { en: 'Responsive layout', ru: 'Адаптивная вёрстка', ky: 'Адаптивдүү верстка' }, icon: 'devices' },
+      { name: { en: 'Cross-browser layout', ru: 'Кроссбраузерная вёрстка', ky: 'Кроссбраузердик верстка' }, icon: 'globe' }, // NEW
       { name: 'Bootstrap', logo: 'bootstrap' },
       { name: 'JavaScript', logo: 'javascript' },
       { name: 'DOM', icon: 'tree' },
@@ -36,6 +37,8 @@ export const skillGroups: readonly SkillGroup[] = [
       { name: 'Git', logo: 'git' },
       { name: 'GitHub', logo: 'github' },
       { name: 'Vercel', logo: 'vercel' },
+      { name: 'Vite', icon: 'zap' }, // NEW
+      { name: 'npm', icon: 'box' }, // NEW
     ],
   },
   {
@@ -50,10 +53,21 @@ export const skillGroups: readonly SkillGroup[] = [
       { name: 'Firebase', logo: 'firebase' },
       { name: 'Supabase', logo: 'supabase' },
       { name: 'Redux', logo: 'redux' },
+      { name: 'Redux Toolkit', logo: 'redux' }, // NEW
+      { name: 'React Native', icon: 'devices' }, // NEW
+      { name: 'Axios', icon: 'api' }, // NEW
+      { name: 'Prisma', icon: 'box' }, // NEW
+      { name: 'PostgreSQL', icon: 'box' }, // NEW
+      { name: 'CI/CD', icon: 'zap' }, // NEW
+      { name: 'Postman', icon: 'api' }, // NEW
     ],
   },
   {
     level: 'basic',
-    skills: [{ name: 'Python', logo: 'python' }],
+    skills: [
+      { name: 'Python', logo: 'python' },
+      { name: 'Docker', icon: 'box' }, // NEW
+      { name: 'Nginx', icon: 'globe' }, // NEW
+    ],
   },
 ];
